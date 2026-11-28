@@ -810,7 +810,29 @@ async function loadNews(){
       var pinB=/^Underoath/i.test(b.titulo||"")?3:0;
       return pinB-pinA||dateValue(b)-dateValue(a);
     });
-    items=items.slice(0,7);list.innerHTML="";
+    // Selección equilibrada: hasta 2 por género; si faltan géneros,
+    // reparte las 8 plazas por igual entre los géneros disponibles.
+    function genreOf(n){
+      var t=(n.titulo+" "+(n.resumen||"")+" "+(n.categoria||"")).toLowerCase();
+      if(/metal|thrash|death|doom|grind|metalcore|heavy|kreator|anthrax|slayer|sacred reich|mötley crüe|motley crue|edguy|tesla|d.?rum/.test(t))return "metal";
+      if(/hardcore|post-hardcore|metalcore/.test(t))return "hardcore";
+      if(/ska|oi!|street.?punk|skank/.test(t))return "ska-oi";
+      return "punk";
+    }
+    var buckets={metal:[],punk:[],hardcore:[],"ska-oi":[]};
+    items.forEach(function(n){buckets[genreOf(n)].push(n);});
+    var active=Object.keys(buckets).filter(function(k){return buckets[k].length>0;});
+    var balanced=[],positions={metal:0,punk:0,hardcore:0,"ska-oi":0};
+    while(balanced.length<8){
+      var added=false;
+      active.forEach(function(k){
+        if(balanced.length<8&&positions[k]<buckets[k].length){
+          balanced.push(buckets[k][positions[k]++]);added=true;
+        }
+      });
+      if(!added)break;
+    }
+    items=balanced;list.innerHTML="";
     if(!items.length){list.innerHTML="<li>No hay noticias verificadas recientes.</li>";status.textContent="0 noticias recientes.";return;}
     items.forEach(function(n,index){
       var durum=/^DÜRÜM lanza «Francoland»/i.test(n.titulo||"");
@@ -835,7 +857,7 @@ async function loadNews(){
       }else{li.appendChild(number);li.appendChild(tag);li.appendChild(a);li.appendChild(summary);li.appendChild(meta);}
       list.appendChild(li);
     });
-    status.textContent=items.length+"/7 noticias · 1 destacada + selección editorial · "+(new Date()).toLocaleDateString("es-ES");
+    status.textContent=items.length+"/8 noticias · selección equilibrada por género · "+(new Date()).toLocaleDateString("es-ES");
   }
   // Mostrar primero el contenido publicado en el repositorio: no depender de servicios RSS externos.
   renderNews(fallback);
