@@ -62,7 +62,7 @@ footer{padding:20px;text-align:center;border-top:3px solid var(--red);color:#aaa
    group.items.forEach(n=>{
     const article=document.createElement('article');article.className='news';
     const tag=document.createElement('span');tag.className='tag';tag.textContent=n.categoria||'RADIKAL SONORO';
-    const title=document.createElement('h2'),link=document.createElement('a');link.textContent=n.titulo;link.href=(n.video||n.escucha)?'noticia-durum.html':(n.url||'#');
+    const title=document.createElement('h2'),link=document.createElement('a');link.textContent=n.titulo;link.href=n.url||'#';
     const external=/^https?:\/\//i.test(link.href);
     if(external){link.target='_blank';link.rel='noopener noreferrer';}
     title.appendChild(link);
