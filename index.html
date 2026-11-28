@@ -91,6 +91,8 @@ button:hover,.chip:hover,.cta:hover{background:var(--yellow);color:#111!importan
 #conciertos .concert-poster,#conciertos .concert-placeholder{width:100%;height:100%;min-height:126px;max-height:170px;object-fit:cover;aspect-ratio:3/4}
 #conciertos .concert-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px;background:repeating-linear-gradient(135deg,#333 0 2px,#090909 2px 8px);color:var(--yellow)}
 #conciertos .concert-placeholder strong{font:900 20px/.95 var(--display);color:#fff}#conciertos .concert-placeholder span{font:9px var(--mono)}
+#conciertos .concert-poster-link{display:block;min-width:0;min-height:126px}
+#conciertos .concert-poster-fallback{display:flex;min-height:126px;height:100%;align-items:center;justify-content:center;padding:8px;background:repeating-linear-gradient(135deg,#333 0 2px,#090909 2px 8px);color:var(--yellow);font:900 11px var(--mono);text-align:center}
 #conciertos .concert-card-body{min-width:0;padding:10px;display:flex;flex-direction:column;gap:5px}
 #conciertos .concert-date{display:block;width:fit-content;max-width:100%;margin:0 0 4px;padding:6px 9px;background:var(--red);color:#fff;font:900 16px/1.15 "Barlow Condensed";letter-spacing:.03em;overflow-wrap:anywhere}
 #conciertos .concert-date small{display:block;margin-bottom:3px;color:#fff;font:800 8px/1.2 var(--body);letter-spacing:.12em}
@@ -653,9 +655,9 @@ footer{padding:20px 15px}
 
 </script>
 
-<section id="noticias"><div class="section-head"><h2>Últimas noticias</h2><small>Prioridad estatal · Sin fronteras</small></div><p class="small">Nueve historias seleccionadas de la escena estatal e internacional: punk, hardcore, ska, metal y cultura alternativa. Varias fuentes, cero relleno.</p><div id="news-status" role="status" aria-live="polite">Buscando noticias recientes…</div><ul class="list" id="news-list"><li>Conectando con las fuentes…</li></ul>
+<section id="noticias"><div class="section-head"><h2>Últimas noticias</h2><small>Prioridad estatal · Sin fronteras</small></div><p class="small">Siete historias: una destacada y seis noticias más de la escena punk, hardcore, ska, metal y underground.</p><div id="news-status" role="status" aria-live="polite">Buscando noticias recientes…</div><ul class="list" id="news-list"><li>Conectando con las fuentes…</li></ul>
 <p class="archive-entry"><a href="archivo-noticias.html">VER TODAS LAS NOTICIAS ↗</a></p><p class="small">Fuentes consultadas: Maneras de Vivir, Insonoro, Esquirlas de Metal, MariskalRock, RockZone y prensa musical. Cada noticia enlaza a su publicación original.</p></section>
-<section id="conciertos"><div class="section-head"><h2>Agenda de conciertos</h2><small>Próximas fechas</small></div><p class="small">Todos los conciertos próximos, agrupados por salas y fechas. Madrid y alrededores primero; después, el resto de la escena estatal. Solo se publican conciertos con cartel oficial visible.</p><p class="small">Salas y agendas colaboradoras: <a href="https://primeralineavkbar.com/index.php/trinchera/" target="_blank" rel="noopener noreferrer">La Trinchera · Primera Línea VK Bar</a> · <a href="https://www.tomaticket.es/es-es/recintos/sala-lets-go-rock-bar-parla" target="_blank" rel="noopener noreferrer">Let’s Go Rock Bar · Parla</a>.</p><div id="concert-news-status" role="status" aria-live="polite">Buscando anuncios de conciertos…</div><ul class="list" id="concert-news-list"><li>Conectando con las fuentes…</li></ul><p class="small">¿Organizas un concierto o tocas en una banda? Envíanos la información para revisarla.</p>
+<section id="conciertos"><div class="section-head"><h2>Agenda de conciertos</h2><small>Próximas fechas</small></div><p class="small">Conciertos de Madrid, agrupados por salas y fechas. Solo se publican eventos con cartel oficial y enlace de información.</p><p class="small">Salas y agendas colaboradoras: <a href="https://primeralineavkbar.com/index.php/trinchera/" target="_blank" rel="noopener noreferrer">La Trinchera · Primera Línea VK Bar</a> · <a href="https://www.tomaticket.es/es-es/recintos/sala-lets-go-rock-bar-parla" target="_blank" rel="noopener noreferrer">Let’s Go Rock Bar · Parla</a>.</p><div id="concert-news-status" role="status" aria-live="polite">Buscando anuncios de conciertos…</div><ul class="list" id="concert-news-list"><li>Conectando con las fuentes…</li></ul><p class="small">¿Organizas un concierto o tocas en una banda? Envíanos la información para revisarla.</p>
 <button class="concert-submit-open" id="open-concert-form" type="button">＋ PUBLICAR CONCIERTO</button>
 <dialog id="concert-dialog" aria-labelledby="concert-dialog-title">
   <div class="concert-dialog-head"><h3 id="concert-dialog-title">PUBLICA TU CONCIERTO</h3><button class="concert-dialog-close" id="close-concert-form" type="button" aria-label="Cerrar">✕</button></div>
@@ -808,7 +810,7 @@ async function loadNews(){
       var pinB=/^Underoath/i.test(b.titulo||"")?3:0;
       return pinB-pinA||dateValue(b)-dateValue(a);
     });
-    items=items.slice(0,9);list.innerHTML="";
+    items=items.slice(0,7);list.innerHTML="";
     if(!items.length){list.innerHTML="<li>No hay noticias verificadas recientes.</li>";status.textContent="0 noticias recientes.";return;}
     items.forEach(function(n,index){
       var durum=/^DÜRÜM lanza «Francoland»/i.test(n.titulo||"");
@@ -817,27 +819,23 @@ async function loadNews(){
       var li=document.createElement("li"),a=document.createElement("a"),summary=document.createElement("p"),meta=document.createElement("div"),tag=document.createElement("span"),number=document.createElement("span");
       li.className="news-card"+(pinned?" featured-news":"");li.setAttribute("data-number",String(index+1).padStart(2,"0"));
       tag.className="news-tag";tag.textContent=n.categoria||(durum?"METAL / ALTERNATIVA":/metal|thrash|death|doom|grind/i.test(n.titulo+" "+(n.resumen||""))?"METAL":/ska/i.test(n.titulo+" "+(n.resumen||""))?"SKA":/hardcore/i.test(n.titulo+" "+(n.resumen||""))?"HARDCORE":"PUNK / ALTERNATIVA");
-      a.href=(n.video||n.escucha)?"noticia-durum.html":n.url;var external=/^https?:\/\//i.test(a.href);if(external){a.target="_blank";a.rel="noopener noreferrer";}else{a.removeAttribute("target");a.removeAttribute("rel");}a.textContent=n.titulo;
+      a.href=n.url;var external=/^https?:\/\//i.test(a.href);if(external){a.target="_blank";a.rel="noopener noreferrer";}else{a.removeAttribute("target");a.removeAttribute("rel");}a.textContent=n.titulo;
       summary.textContent=n.resumen||"Consulta la información completa en la fuente original.";
       meta.className="small news-meta";meta.textContent=(n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):"Actualidad")+" · Fuente: "+(n.fuente||n._tag||"Fuente original");
       number.className="news-number";number.textContent=String(index+1).padStart(2,"0");
       if(dateValue(n)>now-7*24*60*60*1000){var fresh=document.createElement("span");fresh.className="rs-new-sticker";fresh.textContent="NEW";li.appendChild(fresh);}
-      if(pinned){
+      if(underoath){
         var visual=document.createElement("div"),copy=document.createElement("div"),stamp=document.createElement("div"),cta=document.createElement("a");
         visual.className="featured-visual";
         visual.style.cssText="display:flex;min-height:230px;align-items:center;justify-content:center;padding:22px;background:repeating-linear-gradient(135deg,#181818 0 5px,#080808 5px 12px);border:2px solid #d7192d";
         stamp.textContent="UNDEROATH · MADRID 2027";stamp.style.cssText="padding:12px;background:#d7192d;color:#fff;font:900 30px Anton,Impact,sans-serif;text-align:center";
         visual.appendChild(stamp);copy.className="featured-copy";copy.appendChild(tag);copy.appendChild(a);copy.appendChild(summary);copy.appendChild(meta);
-        if(durum){
-          cta.href="https://youtu.be/-KmmfMvEaWw";cta.target="_blank";cta.rel="noopener noreferrer";cta.className="featured-cta";cta.textContent="VER VIDEOCLIP «FRANCOLAND» ↗";copy.appendChild(cta);
-        }else{
-          cta.href=n.url;cta.target="_blank";cta.rel="noopener noreferrer";cta.className="featured-cta";cta.textContent="LEER NOTICIA COMPLETA ↗";copy.appendChild(cta);
-        }
+        cta.href=n.url;cta.target="_blank";cta.rel="noopener noreferrer";cta.className="featured-cta";cta.textContent="LEER NOTICIA COMPLETA ↗";copy.appendChild(cta);
         li.appendChild(visual);li.appendChild(copy);
       }else{li.appendChild(number);li.appendChild(tag);li.appendChild(a);li.appendChild(summary);li.appendChild(meta);}
       list.appendChild(li);
     });
-    status.textContent=items.length+"/9 noticias · selección editorial · "+(new Date()).toLocaleDateString("es-ES");
+    status.textContent=items.length+"/7 noticias · 1 destacada + selección editorial · "+(new Date()).toLocaleDateString("es-ES");
   }
   // Mostrar primero el contenido publicado en el repositorio: no depender de servicios RSS externos.
   renderNews(fallback);
@@ -937,8 +935,10 @@ async function loadConcertNews(){
         posterLink.className="concert-poster-link";posterLink.href=ev.cartel;posterLink.target="_blank";posterLink.rel="noopener noreferrer";posterLink.setAttribute("aria-label","Abrir cartel original de "+(ev.evento||"este concierto"));
         img.className="concert-poster";img.src=ev.cartel;img.alt="Cartel original: "+(ev.evento||ev.artistas||"concierto");img.loading="lazy";
         img.onerror=function(){
-          card.remove();
-          if(!cards.querySelector(".concert-card"))group.remove();
+          var fallback=document.createElement("span");
+          fallback.className="concert-poster-fallback";
+          fallback.textContent="VER CARTEL ORIGINAL";
+          posterLink.replaceChild(fallback,img);
         };
         posterLink.appendChild(img);card.appendChild(posterLink);
       }else{
