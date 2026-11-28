@@ -1135,8 +1135,15 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
   close.addEventListener("click",closePopup);
   popup.addEventListener("click",function(e){if(e.target===popup)closePopup();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closePopup();});
-  // Mostrar el cartel en cada nueva visita/carga de la web durante esta semana.
-  setTimeout(function(){popup.classList.add("is-open");},900);
+  // Mostrar solo durante los siete días previos a la emisión y hasta que termine.
+  var programStart=new Date(2026,11,2,20,0,0);
+  var popupStart=new Date(programStart.getTime()-7*86400000);
+  var now=new Date();
+  var poster=popup.querySelector("img");
+  if(poster)poster.addEventListener("error",function(){popup.remove();});
+  if(now>=popupStart&&now<=new Date(programStart.getTime()+2*60*60*1000)){
+    setTimeout(function(){popup.classList.add("is-open");},900);
+  }
 })();
 </script>
 
