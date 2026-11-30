@@ -30,6 +30,29 @@ h2{font:900 clamp(34px,4vw,52px)/.9 var(--display);text-transform:uppercase;marg
 .news{margin-top:16px;background:var(--paper);color:#111;border-top:6px solid var(--red);padding:18px;box-shadow:5px 5px #000}
 .news h2{color:#111;border-color:#111}.newsgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}.story{min-height:170px;padding:14px;background:#111;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}.story.feature{background:linear-gradient(0deg,#000e,#0002),url('https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=700&q=80') center/cover}.story h3{font:900 27px/.95 var(--display);text-transform:uppercase;margin:5px 0}.story small{font:10px var(--mono);color:var(--yellow)}.new{position:absolute;right:8px;top:8px;background:var(--red);color:white;padding:5px 8px;font:10px var(--mono);transform:rotate(4deg)}
 .lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.launch{background:#151515}.launch h2{color:var(--yellow)}.launchitem{border-bottom:1px dashed #777;padding:12px 0;font:900 24px var(--display);text-transform:uppercase}.about{background:#151515}.yellow{color:var(--yellow)}footer{margin-top:24px;border-top:5px solid var(--red);padding:18px;text-align:center;font:10px var(--mono);color:#bbb}
+
+.real-news-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px}
+.real-story{min-height:190px;padding:14px;background:#111;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border:2px solid #111;text-decoration:none}
+.real-story.feature{min-height:250px;grid-row:span 2;background-position:center;background-size:cover}
+.real-story h3{font:900 25px/.98 var(--display);text-transform:uppercase;margin:7px 0}
+.real-story p{font-size:11px;margin:5px 0;color:#e5e0d8}.real-story small{font:10px var(--mono);color:var(--yellow)}
+.real-story .new{z-index:1}
+.real-concerts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.real-venue{border:1px solid #777;background:#111;padding:10px}
+.real-venue h3{font:900 25px var(--display);color:var(--yellow);margin:0 0 9px;border-bottom:2px solid var(--red);padding-bottom:6px}
+.real-concert{display:grid;grid-template-columns:105px 1fr;gap:10px;margin:0 0 10px;padding:8px;background:#eeeae1;color:#111;border-bottom:4px solid var(--red)}
+.real-concert img{width:105px;height:135px;object-fit:cover;background:#222}
+.real-concert strong{display:block;font:900 19px/1 var(--display);text-transform:uppercase}
+.real-concert small{display:block;font:10px var(--mono);margin:5px 0}
+.real-concert a{display:inline-block;margin-top:5px;color:#b20b1d;font:10px var(--mono);font-weight:bold}
+.real-launch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.real-launch{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:10px;background:#090909;border:1px solid #655;text-decoration:none}
+.real-launch img{width:90px;height:90px;object-fit:cover}
+.real-launch h3{margin:0 0 5px;font:900 22px/1 var(--display);color:#fff}
+.real-launch p{margin:3px 0;font-size:10px}.data-note{font:10px var(--mono);color:#bbb;margin-top:10px}
+@media(max-width:850px){.real-news-grid{grid-template-columns:1fr 1fr}.real-story.feature{grid-row:auto;grid-column:1/-1}.real-concerts{grid-template-columns:1fr}}
+@media(max-width:480px){.real-news-grid,.real-launch-grid{grid-template-columns:1fr}.real-story.feature{grid-column:auto}.real-concert{grid-template-columns:86px 1fr}.real-concert img{width:86px;height:116px}}
+
 @media(max-width:850px){.grid,.lower{grid-template-columns:1fr}.newsgrid{grid-template-columns:1fr 1fr}.story.feature{grid-column:1/-1}.stamp{position:static;display:inline-block;margin-top:12px}.players{grid-template-columns:1fr}.player+.player{border-left:0;border-top:1px solid #877}}
 @media(max-width:480px){nav a{font-size:13px;padding:8px}.posterwall,.newsgrid{grid-template-columns:1fr 1fr}.poster{min-height:150px}.brand{font-size:54px}.story h3{font-size:22px}}
 </style></head>
@@ -38,9 +61,30 @@ h2{font:900 clamp(34px,4vw,52px)/.9 var(--display);text-transform:uppercase;marg
 <nav><a href="#radio">Radio</a><a href="#noticias">Noticias</a><a href="#agenda">Agenda</a><a href="#lanzamientos">Lanzamientos</a><a href="#podcast">Podcasts</a><a href="#quienes">Quiénes somos</a></nav>
 <main>
 <div class="grid"><section class="panel radio" id="radio"><h2>Radio · Entra en la escena</h2><div class="players"><div class="player"><h3>Música 24H</h3><p>Punk, hardcore, ska y sonidos sin domesticar.</p><a class="play" href="https://stream.zeno.fm/pxp41f9kwzzuv" target="_blank" rel="noopener">▶ ESCUCHAR RADIO</a></div><div class="player"><h3>Radikal Sonoro Radio Show</h3><p>Miércoles · 20:00–22:00 h</p><p>Ágora Sol Radio · Podcast disponible después de la emisión.</p><a class="play" href="https://www.agorasolradio.org/podcast/radikalsonoro/" target="_blank" rel="noopener">▶ ESCUCHAR PODCAST</a></div></div></section>
-<section class="panel agenda" id="agenda"><h2>Agenda · Madrid</h2><p class="tagline">Conciertos por salas · Carteles originales</p><div class="posterwall"><div class="poster"><small>LA TRINCHERA</small><b>RUIDO<br>Y ACTITUD</b><small>VER CARTEL</small></div><div class="poster"><small>SALA MON</small><b>SONIDO<br>CRUDO</b><small>VER CARTEL</small></div><div class="poster"><small>WURLITZER</small><b>NO<br>FUTURE</b><small>VER CARTEL</small></div><div class="poster"><small>LET'S GO · PARLA</small><b>ESCENA<br>VIVA</b><small>VER CARTEL</small></div></div><p class="tagline">Diseño de muestra: los carteles definitivos serán los originales verificados de cada concierto.</p></section></div>
-<section class="news" id="noticias"><h2>Últimas noticias · Parte de guerra</h2><div class="newsgrid"><article class="story feature"><span class="new">NUEVO</span><small>DESTACADA · ESCENA ESTATAL</small><h3>La escena sigue haciendo ruido</h3><p>La noticia principal de Radikal Sonoro.</p></article><article class="story"><small>PUNK / OI!</small><h3>Noticias sin relleno</h3><p>Actualidad contrastada.</p></article><article class="story"><small>HARDCORE / METAL</small><h3>Desde el underground</h3><p>Fuentes originales y enlaces.</p></article></div></section>
-<div class="lower"><section class="panel launch" id="lanzamientos"><h2>Lanzamientos</h2><div class="launchitem">Discos nuevos · Punk</div><div class="launchitem">Hardcore · Ska · Oi!</div><div class="launchitem">Metal · Alternativa</div><p class="tagline">Selección editorial de novedades.</p></section><section class="panel" id="podcast"><h2>Podcasts</h2><p>Escucha los programas de Radikal Sonoro después de cada emisión.</p><a class="play" href="https://open.spotify.com/show/3ZeFOmui57GFb4Ufwgxrr3" target="_blank" rel="noopener">SPOTIFY</a> <a class="play" href="https://www.agorasolradio.org/podcast/radikalsonoro/" target="_blank" rel="noopener">ÁGORA SOL RADIO</a></section></div>
+<section class="panel agenda" id="agenda"><h2>Agenda · Madrid</h2><p class="tagline">Conciertos por salas · Carteles originales</p><div id="real-concerts" class="real-concerts"><p class="tagline">Cargando conciertos con cartel oficial…</p></div><p class="data-note">Solo conciertos futuros de Madrid con cartel original disponible. Fechas y carteles enlazados a sus fuentes.</p></section></div>
+<section class="news" id="noticias"><h2>Últimas noticias · Parte de guerra</h2><div id="real-news" class="real-news-grid"><p>Recuperando las últimas noticias…</p></div><p class="data-note">Noticias reales de la base editorial de Radikal Sonoro · Máximo 7: una destacada y seis más.</p></section>
+<div class="lower"><section class="panel launch" id="lanzamientos"><h2>Lanzamientos</h2><div id="real-launches" class="real-launch-grid"><p class="tagline">Cargando portadas y lanzamientos…</p></div><p class="data-note">Portadas y enlaces oficiales de escucha.</p></section><section class="panel" id="podcast"><h2>Podcasts</h2><p>Escucha los programas de Radikal Sonoro después de cada emisión.</p><a class="play" href="https://open.spotify.com/show/3ZeFOmui57GFb4Ufwgxrr3" target="_blank" rel="noopener">SPOTIFY</a> <a class="play" href="https://www.agorasolradio.org/podcast/radikalsonoro/" target="_blank" rel="noopener">ÁGORA SOL RADIO</a></section></div>
 <section class="panel about" id="quienes" style="margin-top:16px"><h2>Quiénes somos</h2><p>Un espacio independiente para la música y la cultura que no pide permiso. Radio, noticias, agenda y voces de la escena.</p><p class="yellow tagline">RADIKAL SONORO · LA ESCENA NO SE CALLA</p></section>
 <footer>PROPUESTA VISUAL INDEPENDIENTE · NO MODIFICA LA PORTADA PUBLICADA · RADIKAL SONORO</footer>
-</main></body></html>
+</main>
+<script>
+(async function(){
+ const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'});
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{
+  const [news,concerts]=await Promise.all([fetch('../data/noticias.json').then(r=>r.json()),fetch('../data/conciertos.json').then(r=>r.json())]);
+  const fresh=news.filter(n=>n.fecha>='2026-11-23').sort((a,b)=>b.fecha.localeCompare(a.fecha)).slice(0,7);
+  document.getElementById('real-news').innerHTML=fresh.map((n,i)=>'<a class="real-story '+(i===0?'feature':'')+'" href="'+esc(n.url)+'" '+(i===0?'style="background-image:linear-gradient(0deg,#000e,#0002),url(https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=700&q=80)"':'')+'><span class="new">'+(i===0?'DESTACADA':'NUEVO')+'</span><small>'+esc(n.categoria||'ESCENA UNDERGROUND')+' · '+fmt(n.fecha)+'</small><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.resumen)+'</p><small>FUENTE: '+esc(n.fuente)+'</small></a>').join('') || '<p>No hay noticias recientes en la selección.</p>';
+  const events=concerts.filter(c=>c.fecha>='2026-11-30'&&c.ciudad==='Madrid'&&c.cartel).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const venues=[...new Set(events.map(c=>c.sala))];
+  document.getElementById('real-concerts').innerHTML=venues.map(v=>'<section class="real-venue"><h3>'+esc(v)+'</h3>'+events.filter(c=>c.sala===v).map(c=>'<article class="real-concert"><a href="'+esc(c.cartel)+'" target="_blank" rel="noopener"><img src="'+esc(c.cartel)+'" alt="Cartel oficial: '+esc(c.evento)+'" loading="lazy"></a><div><small>'+fmt(c.fecha)+(c.hora?' · '+esc(c.hora):'')+'</small><strong>'+esc(c.evento)+'</strong><small>'+esc(c.ciudad)+'</small><a href="'+esc(c.url)+'" target="_blank" rel="noopener">INFO / ENTRADAS ↗</a></div></article>').join('')+'</section>').join('') || '<p>No hay próximos conciertos con cartel oficial.</p>';
+  const launches=[
+   {name:'ANGELUS APATRIDA – THE RECKONING',genre:'THRASH METAL · ALBACETE',desc:'EP de tres temas, incluida una versión de «Propaganda» de Sepultura.',img:'https://www.hellpress.com/wp-content/uploads/2026/08/angelus-apatrida-the-reckoning-600x600.jpg',url:'https://angelusapatrida.bandcamp.com/album/the-reckoning'},
+   {name:'RATTENKRIEG – DEMO',genre:'PUNK / HARDCORE · VALLADOLID',desc:'Siete cortes de hardcore punk y street punk autogestionado.',img:'https://f4.bcbits.com/img/a2396217033_16.jpg',url:'https://rattenkriegvalladolor.bandcamp.com/album/demo'},
+   {name:'NO ENEMY – HARDCORE SPEEDROCK',genre:'PUNK / HARDCORE · GRANADA',desc:'Single debut de tres canciones, grabado en FJR Estudios.',img:'https://f4.bcbits.com/img/a808361324_16.jpg',url:'https://noenemyhcsr.bandcamp.com/album/hardcore-speedrock'},
+   {name:'COLOSSUS B – WOODS',genre:'DEATH / DOOM / GOTHIC METAL',desc:'EP de cuatro temas y 25 minutos.',img:'https://f4.bcbits.com/img/a221726244_2.jpg',url:'https://colossusb.bandcamp.com/album/woods'}
+  ];
+  document.getElementById('real-launches').innerHTML=launches.map(x=>'<a class="real-launch" href="'+x.url+'" target="_blank" rel="noopener"><img src="'+x.img+'" alt="Portada de '+esc(x.name)+'" loading="lazy"><div><h3>'+esc(x.name)+'</h3><p class="yellow">'+esc(x.genre)+'</p><p>'+esc(x.desc)+'</p><p class="yellow">ESCUCHAR ↗</p></div></a>').join('');
+ }catch(e){document.getElementById('real-news').textContent='No se han podido cargar las noticias.';document.getElementById('real-concerts').textContent='No se ha podido cargar la agenda.';document.getElementById('real-launches').textContent='No se han podido cargar los lanzamientos.';}
+})();
+</script></body></html>
