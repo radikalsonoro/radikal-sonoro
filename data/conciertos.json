@@ -1,5 +1,168 @@
 [
   {
+    "fecha": "2026-11-19",
+    "hora": "20:00",
+    "evento": "Brujería + Murdery",
+    "artistas": "Brujería + Murdery",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.madnesslive.es/es/conciertos-en-madrid/1963-comprar-entrada-brujeria-murdery-madrid.html",
+    "cartel": "https://conciertos.revi.live/wp-content/uploads/2026/10/Brujeria-240x300.jpg"
+  },
+  {
+    "fecha": "2026-11-20",
+    "hora": "",
+    "evento": "Fabio Lione’s Dawn of Victory",
+    "artistas": "Fabio Lione’s Dawn of Victory",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://conciertos.revi.live/",
+    "cartel": "https://conciertos.revi.live/wp-content/uploads/2026/10/Fabio-Lione-nov26-300x300.jpg"
+  },
+  {
+    "fecha": "2026-11-21",
+    "hora": "13:00",
+    "evento": "Activos Tóxicos + Desmayo — sesión vermut",
+    "artistas": "Activos Tóxicos + Desmayo",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/2026/11/05/sabado-21-de-noviembre-vermut-activos-toxicosmadrid-desmayo-alicante/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/21.11-sabado-vermut.png"
+  },
+  {
+    "fecha": "2026-11-21",
+    "hora": "17:00",
+    "evento": "Sujeto K + Guillotina",
+    "artistas": "Sujeto K + Guillotina",
+    "sala": "Sala Barracudas",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://barracudasrockbar.com/event/sujeto-k-guillotina/",
+    "cartel": "https://barracudasrockbar.com/wp-content/uploads/SUJETO-K-GUILLOTINA.jpg"
+  },
+  {
+    "fecha": "2026-11-21",
+    "hora": "20:00",
+    "evento": "Discerptus + Vertebrae",
+    "artistas": "Discerptus + Vertebrae",
+    "sala": "Revi Space (Revi Live)",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://conciertos.revi.live/",
+    "cartel": "https://conciertos.revi.live/wp-content/uploads/2026/10/Discerptus-169x300.jpg"
+  },
+  {
+    "fecha": "2026-11-21",
+    "hora": "20:00",
+    "evento": "Yacopsae + Rageous Intent + Hedor",
+    "artistas": "Yacopsae + Rageous Intent + Hedor",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/2026/11/05/sabado-21-de-noviembre-yacopsae-rageuos-intent-hedor/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/21.11-sabado-noche-.png"
+  },
+  {
+    "fecha": "2026-11-24",
+    "hora": "19:30",
+    "evento": "Astio + Tres Cruces + Cardenales",
+    "artistas": "Astio + Tres Cruces + Cardenales",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/trinchera/"
+  },
+  {
+    "fecha": "2026-11-25",
+    "hora": "",
+    "evento": "Rats in the Temple — Flotsam & Jetsam",
+    "artistas": "Flotsam & Jetsam",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://conciertos.revi.live/",
+    "cartel": "https://conciertos.revi.live/wp-content/uploads/2026/10/FlotsanJetsam-26-212x300.jpg"
+  },
+  {
+    "fecha": "2026-11-27",
+    "hora": "20:30",
+    "evento": "The Afónicos + Monterrey",
+    "artistas": "The Afónicos + Monterrey",
+    "sala": "Sala Barracudas",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://barracudasrockbar.com/event/the-afonicos-monterrey/",
+    "cartel": "https://barracudasrockbar.com/wp-content/uploads/THE-AFONICOS-MONTEREY.jpg"
+  },
+  {
+    "fecha": "2026-11-27",
+    "hora": "21:00",
+    "evento": "Corteza Inhumana + Dioivo + Mugre",
+    "artistas": "Corteza Inhumana + Dioivo + Mugre",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/trinchera/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/27.11-sabado-noche-150x150.jpeg"
+  },
+  {
+    "fecha": "2026-11-28",
+    "hora": "",
+    "evento": "XXII Feria del Disco de Metal Extremo",
+    "artistas": "Tsjuder + Baxaxaxa + The Great Observer + Regent Death",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://conciertos.revi.live/",
+    "cartel": "https://conciertos.revi.live/wp-content/uploads/2026/10/XXII-feria-metal-extremo-225x300.jpg"
+  },
+  {
+    "fecha": "2026-11-28",
+    "hora": "12:30",
+    "evento": "Regulars — sesión vermut",
+    "artistas": "Regulars",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/trinchera/"
+  },
+  {
+    "fecha": "2026-11-28",
+    "hora": "21:00",
+    "evento": "Zutaten + Urban Cookies + Preachers of Distortion",
+    "artistas": "Zutaten + Urban Cookies + Preachers of Distortion",
+    "sala": "Sala Barracudas",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://barracudasrockbar.com/event/zutaten-urban-cookies-preachers-of-distortion/",
+    "cartel": "https://barracudasrockbar.com/wp-content/uploads/ZUTANTEN-URBAN-COOKIES-PREACHERS-OF-DISTORTION.jpg"
+  },
+  {
+    "fecha": "2026-11-28",
+    "hora": "21:30",
+    "evento": "CJ4Madres + Los Danger",
+    "artistas": "CJ4Madres + Los Danger",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/trinchera/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/28.11-sabado-noche-150x150.jpeg"
+  },
+  {
+    "fecha": "2026-11-29",
+    "hora": "12:00",
+    "evento": "Hosten + The Art of War — sesión vermut",
+    "artistas": "Hosten + The Art of War",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/trinchera/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/29.11-domingo-vermut-150x150.jpeg"
+  },
+  {
     "fecha": "2026-11-30",
     "hora": "21:00",
     "evento": "Liturgy + Simón del Desierto",
@@ -37,7 +200,8 @@
     "sala": "La Trinchera",
     "ciudad": "Madrid",
     "pais": "España",
-    "url": "https://primeralineavkbar.com/index.php/trinchera/"
+    "url": "https://primeralineavkbar.com/index.php/trinchera/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/03.12-jueves-150x150.jpeg"
   },
   {
     "fecha": "2026-12-04",
@@ -47,7 +211,8 @@
     "sala": "La Trinchera",
     "ciudad": "Madrid",
     "pais": "España",
-    "url": "https://primeralineavkbar.com/index.php/trinchera/"
+    "url": "https://primeralineavkbar.com/index.php/trinchera/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/04.12-viernes-150x150.png"
   },
   {
     "fecha": "2026-12-04",
@@ -67,7 +232,8 @@
     "sala": "La Trinchera",
     "ciudad": "Madrid",
     "pais": "España",
-    "url": "https://primeralineavkbar.com/index.php/trinchera/"
+    "url": "https://primeralineavkbar.com/index.php/trinchera/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/05.12-sabado-noche-150x150.jpeg"
   },
   {
     "fecha": "2026-12-07",
@@ -108,5 +274,70 @@
     "ciudad": "Madrid",
     "pais": "España",
     "url": "https://salaelsol.com/eventos/perri-xmas-lust-homesick-code-revenge/"
+  },
+  {
+    "fecha": "2027-01-28",
+    "hora": "",
+    "evento": "Negative Approach — European Winter 2027",
+    "artistas": "Negative Approach",
+    "sala": "Wurlitzer Ballroom",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://tickets.hfmncrew.com/web/?item=64170&menu=1162&pagina=entradas&siteID=hfmncrew",
+    "cartel": "https://musikazepro.com/upload/usrs/02013/fotos/item_67870/NA_MADRID_2027.jpg",
+    "fecha_publicacion": "2026-11-28",
+    "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-02-11",
+    "hora": "19:15",
+    "evento": "GBH + bandas invitadas por confirmar",
+    "artistas": "GBH",
+    "sala": "Sala Mon",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://movingtickets.com/Entradas-GBH-concierto-Sala-Mon-Madrid/",
+    "cartel": "https://movingtickets.com/media/imagenes_eventos/home/2026/08/GBH_concierto_Madrid.jpg",
+    "fecha_publicacion": "2026-11-28",
+    "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-03-22",
+    "hora": "",
+    "evento": "Anthrax + Kerry King + Sacred Reich — Cursum Perficio Tour 2027",
+    "artistas": "Anthrax + Kerry King + Sacred Reich",
+    "sala": "La Riviera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.resurrectionfest.es/route/anthrax-tour-2027/",
+    "cartel": "https://www.resurrectionfest.es/wp-content/uploads/2026/11/RR27-Anthrax-Post-1080x1350px-819x1024.jpg",
+    "fecha_publicacion": "2026-11-28",
+    "prioridad_radikal": true,
+    "categoria": "METAL / THRASH METAL"
+  },
+  {
+    "fecha": "2027-04-30",
+    "hora": "18:00",
+    "evento": "Underoath + Saosin + I Promised The World",
+    "artistas": "Underoath + Saosin + I Promised The World",
+    "pais": "España",
+    "url": "https://www.madnesslive.es/es/pagina/390-underoath-con-la-participacion-de-saosin-y-i-promised-the-world-en-abril-de-2027",
+    "cartel": "https://www.madnesslive.es/img/cms/posters/uo_2027_web.jpg",
+    "sala": "La Riviera",
+    "ciudad": "Madrid",
+    "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-05-23",
+    "hora": "",
+    "evento": "Reconstruction Tour 2027 — Pennywise + Descendents + Haywire + End It",
+    "artistas": "Pennywise + Descendents + Haywire + End It",
+    "sala": "La Riviera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://tickets.hfmncrew.com/web/?item=64032&menu=1162&pagina=entradas&siteID=hfmncrew",
+    "cartel": "https://images.hoobaweb.com/3525/img-480-480/cartel-del-madrid-reconstruction-tour.png",
+    "fecha_publicacion": "2026-11-28",
+    "prioridad_radikal": true
   }
 ]
