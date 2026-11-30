@@ -11,10 +11,10 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);line-height:1.45}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#fff .7px,transparent .8px);background-size:4px 4px;z-index:-1}
 a{color:inherit} .stripe{height:9px;background:repeating-linear-gradient(135deg,var(--red) 0 22px,var(--paper) 22px 25px,var(--ink) 25px 45px)}
-header{padding:26px clamp(18px,5vw,70px) 30px;background:linear-gradient(100deg,#050505f5,#080808b5),url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1800&q=85') center 45%/cover;border-bottom:7px solid var(--paper);position:relative}
-.logo{position:absolute;left:clamp(16px,4vw,55px);top:20px;z-index:2}.logo img{display:block;width:clamp(88px,11vw,138px);height:clamp(88px,11vw,138px);object-fit:contain;filter:grayscale(1) contrast(1.2) drop-shadow(4px 4px 0 var(--red))}.brand{font:900 clamp(48px,8vw,108px)/.82 var(--display);letter-spacing:-.02em;text-transform:uppercase;text-shadow:5px 5px var(--red);margin:18px 0 10px 145px}.brand span{color:var(--red);-webkit-text-stroke:1px var(--paper)}
+header{padding:132px clamp(18px,5vw,70px) 30px;background:linear-gradient(100deg,#050505f5,#080808b5),url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1800&q=85') center 45%/cover;border-bottom:7px solid var(--paper);position:relative}
+.logo{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:2}.logo img{display:block;width:clamp(88px,11vw,138px);height:clamp(88px,11vw,138px);object-fit:contain;filter:grayscale(1) contrast(1.2) drop-shadow(4px 4px 0 var(--red))}.brand{font:900 clamp(48px,8vw,108px)/.82 var(--display);letter-spacing:-.02em;text-transform:uppercase;text-shadow:5px 5px var(--red);margin:10px auto 10px;text-align:center}.brand span{color:var(--red);-webkit-text-stroke:1px var(--paper)}
 .kicker{display:inline-block;background:var(--red);padding:6px 10px;font:10px var(--mono);letter-spacing:.13em}
-.tagline{font:800 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;max-width:620px;margin-left:145px}
+.tagline{font:800 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;max-width:620px;margin:0 auto;text-align:center}
 .stamp{position:absolute;right:5%;top:24px;transform:rotate(5deg);background:var(--yellow);color:#111;padding:12px;border:3px solid #111;box-shadow:5px 5px var(--red);font:900 18px var(--display)}
 nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:9px;background:#080808;border-bottom:5px solid var(--red)}
 nav a{padding:9px 13px;border:1px solid #51483e;text-decoration:none;font:900 16px var(--display);text-transform:uppercase}nav a:hover{background:var(--red)}
@@ -64,7 +64,7 @@ h2{font:900 clamp(34px,4vw,52px)/.9 var(--display);text-transform:uppercase;marg
 @media(max-width:480px){.real-news-grid,.real-launch-grid{grid-template-columns:1fr}.real-story.feature{grid-column:auto}.real-concert{grid-template-columns:86px 1fr}.real-concert img{width:86px;height:116px}}
 
 @media(max-width:850px){.grid,.lower{grid-template-columns:1fr}.newsgrid{grid-template-columns:1fr 1fr}.story.feature{grid-column:1/-1}.stamp{position:static;display:inline-block;margin-top:12px}.players{grid-template-columns:1fr}.player+.player{border-left:0;border-top:1px solid #877}}
-@media(max-width:480px){nav a{font-size:13px;padding:8px}.posterwall,.newsgrid{grid-template-columns:1fr 1fr}.poster{min-height:150px}.brand{font-size:54px;margin-left:105px}.tagline{margin-left:105px}.logo img{width:88px;height:88px}.story h3{font-size:22px}}
+@media(max-width:480px){header{padding-top:112px}nav a{font-size:13px;padding:8px}.posterwall,.newsgrid{grid-template-columns:1fr 1fr}.poster{min-height:150px}.brand{font-size:54px;margin:10px auto;text-align:center}.tagline{margin:0 auto;text-align:center}.logo img{width:88px;height:88px}.story h3{font-size:22px}}
 
 /* Equipo y cartel semanal */
 .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
@@ -128,13 +128,13 @@ h2{font:900 clamp(34px,4vw,52px)/.9 var(--display);text-transform:uppercase;marg
   const today=new Date();today.setHours(0,0,0,0);
   const cutoff=new Date(today);cutoff.setDate(cutoff.getDate()-7);
   const fresh=news.filter(n=>{const d=new Date(n.fecha+'T12:00:00');return !isNaN(d)&&d>=cutoff&&d<=today})
-   .sort((a,b)=>b.fecha.localeCompare(a.fecha)).slice(0,8);
+   .sort((a,b)=>b.fecha.localeCompare(a.fecha)).slice(0,7);
   document.getElementById('real-news').innerHTML=fresh.map((n,i)=>
    '<a class="real-story '+(i===0?'feature':'')+'" href="'+esc(safeUrl(n.url))+'" '+(i===0?'style="background-image:linear-gradient(0deg,#000e,#0002),repeating-linear-gradient(135deg,#242424 0 3px,#111 3px 10px)"':'')+'><span class="new">'+(i===0?'DESTACADA':'NUEVO')+'</span><small>'+esc(n.categoria||'ESCENA UNDERGROUND')+' · '+fmt(n.fecha)+'</small><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.resumen)+'</p><small>FUENTE: '+esc(n.fuente)+'</small></a>'
   ).join('') || '<p>No hay noticias publicadas en los últimos siete días.</p>';
   const events=concerts.filter(c=>{
    const d=new Date(c.fecha+'T00:00:00');
-   return !isNaN(d)&&d>=today&&/^(Madrid|Parla)$/i.test(c.ciudad||'')&&c.cartel;
+   return !isNaN(d)&&d>=today&&/^Madrid$/i.test(c.ciudad||'')&&c.cartel;
   }).sort((a,b)=>a.fecha.localeCompare(b.fecha));
   const venues=[...new Set(events.map(c=>c.sala||'Sala por confirmar'))];
   document.getElementById('real-concerts').innerHTML=venues.map(v=>
@@ -146,8 +146,9 @@ h2{font:900 clamp(34px,4vw,52px)/.9 var(--display);text-transform:uppercase;marg
   const launches=news.filter(n=>launchWords.test(n.titulo||'')).sort((a,b)=>b.fecha.localeCompare(a.fecha)).slice(0,4);
   document.getElementById('real-launches').innerHTML=launches.map(n=>{
    const cover=n.portada||n.imagen||n.imagen_url||n.cover||n.artwork||n.image||'';
-   const coverHtml=/^https?:\\/\\//i.test(String(cover))?'<img src="'+esc(cover)+'" alt="Portada de '+esc(n.titulo)+'" loading="lazy" onerror="this.remove()">':'';
-   return '<a class="real-launch" href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener"><div class="real-launch-media">'+coverHtml+'<span class="launch-mark">RS<br>★</span></div><div class="real-launch-copy"><h3>'+esc(n.titulo)+'</h3><p class="yellow">'+esc(n.categoria||'LANZAMIENTO')+' · '+fmt(n.fecha)+'</p><p class="launch-summary">'+esc(n.resumen)+'</p><p class="yellow launch-link">LEER / ESCUCHAR ↗</p></div></a>';
+   const hasCover=/^https?:\\/\\//i.test(String(cover));
+   const coverHtml=hasCover?'<img src="'+esc(cover)+'" alt="Portada de '+esc(n.titulo)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><span class="launch-mark" style="display:none">RS<br>★</span>':'<span class="launch-mark">RS<br>★</span>';
+   return '<a class="real-launch" href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener"><div class="real-launch-media">'+coverHtml+'</div><div class="real-launch-copy"><h3>'+esc(n.titulo)+'</h3><p class="yellow">'+esc(n.categoria||'LANZAMIENTO')+' · '+fmt(n.fecha)+'</p><p class="launch-summary">'+esc(n.resumen)+'</p><p class="yellow launch-link">LEER / ESCUCHAR ↗</p></div></a>';
   }).join('') || '<p>Estamos preparando la próxima selección de lanzamientos.</p>';
  }catch(e){
   document.getElementById('real-news').textContent='No se han podido cargar las noticias. Vuelve a intentarlo en unos minutos.';
