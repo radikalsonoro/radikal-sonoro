@@ -1175,40 +1175,61 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
 </div>
 <script>
 (function(){
+  var PROGRAM_START = new Date(2026, 11, 2, 20, 0, 0);
+  var initialized = false;
+
   function initWeeklyPopup(){
-    var popup=document.getElementById("flyer-weekly-popup");
-    if(!popup || popup.dataset.initialized==="yes") return;
-    popup.dataset.initialized="yes";
-    var close=popup.querySelector(".flyer-popup-close");
+    if(initialized) return;
+    var popup = document.getElementById("flyer-weekly-popup");
+    if(!popup) return;
+    var close = popup.querySelector(".flyer-popup-close");
     if(!close) return;
-    function closePopup(){popup.classList.remove("is-open");}
-    close.addEventListener("click",closePopup);
-    popup.addEventListener("click",function(e){if(e.target===popup)closePopup();});
-    document.addEventListener("keydown",function(e){if(e.key==="Escape")closePopup();});
-    var programStart=new Date(2026,11,2,20,0,0);
-    var popupStart=new Date(programStart.getTime()-7*86400000);
-    var now=new Date();
-    var poster=popup.querySelector("img");
-    if(poster) poster.addEventListener("error",function(){
-      poster.style.display="none";
-      var link=poster.closest("a");
-      if(link){
-        link.style.display="block";link.style.minHeight="180px";link.style.padding="42px 18px";
-        link.style.background="#111";link.style.color="#fff";link.style.textAlign="center";
-        link.style.font="900 18px monospace";
-        link.textContent="RADIKAL SONORO · MIÉRCOLES 2 DICIEMBRE · 20:00–22:00 · ABRIR CARTEL";
-      }
-    });
-    if(now>=popupStart && now<=new Date(programStart.getTime()+2*60*60*1000)){
-      window.setTimeout(function(){
-        popup.classList.add("is-open");
-        popup.setAttribute("aria-hidden","false");
-      },500);
+    initialized = true;
+
+    function closePopup(){
+      popup.classList.remove("is-open");
+      popup.style.setProperty("display", "none", "important");
+      popup.setAttribute("aria-hidden", "true");
     }
-    close.addEventListener("click",function(){popup.setAttribute("aria-hidden","true");});
+    function openPopup(){
+      popup.classList.add("is-open");
+      popup.style.setProperty("display", "flex", "important");
+      popup.setAttribute("aria-hidden", "false");
+    }
+
+    close.addEventListener("click", closePopup);
+    popup.addEventListener("click", function(e){ if(e.target === popup) closePopup(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePopup(); });
+
+    var poster = popup.querySelector("img");
+    function posterFallback(){
+      if(!poster) return;
+      poster.style.display = "none";
+      var link = poster.closest("a");
+      if(link){
+        link.style.cssText += ";display:block;min-height:180px;padding:42px 18px;background:#111;color:#fff;text-align:center;font:900 18px monospace;line-height:1.5";
+        link.textContent = "RADIKAL SONORO · MIÉRCOLES 2 DICIEMBRE · 20:00–22:00 · ABRIR CARTEL";
+      }
+    }
+    if(poster){
+      poster.addEventListener("error", posterFallback);
+      if(poster.complete && poster.naturalWidth === 0) posterFallback();
+    }
+
+    var now = new Date();
+    var popupStart = new Date(PROGRAM_START.getTime() - 7 * 86400000);
+    var popupEnd = new Date(PROGRAM_START.getTime() + 2 * 60 * 60 * 1000);
+    if(now >= popupStart && now <= popupEnd){
+      window.setTimeout(openPopup, 350);
+    }
   }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initWeeklyPopup,{once:true});
-  else initWeeklyPopup();
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", initWeeklyPopup, {once:true});
+  } else {
+    initWeeklyPopup();
+  }
+  window.addEventListener("pageshow", initWeeklyPopup);
 })();
 </script>
 
