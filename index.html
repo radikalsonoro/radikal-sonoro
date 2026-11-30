@@ -141,12 +141,12 @@ h2{font:900 clamp(34px,4vw,52px)/.9 var(--display);text-transform:uppercase;marg
    '<section class="real-venue"><h3>'+esc(v)+'</h3>'+events.filter(c=>(c.sala||'Sala por confirmar')===v).map(c=>
     '<article class="real-concert"><a href="'+esc(safeUrl(c.cartel))+'" target="_blank" rel="noopener"><img src="'+esc(safeUrl(c.cartel))+'" alt="Cartel original: '+esc(c.evento)+'" loading="lazy"></a><div><div class="concert-stickers">'+(c.fecha_publicacion&&((today-new Date(c.fecha_publicacion+'T00:00:00'))/86400000)>=0&&((today-new Date(c.fecha_publicacion+'T00:00:00'))/86400000)<7?'<span class="rs-new-sticker">NUEVO</span>':'')+'<span class="concert-year-sticker year-'+esc(c.fecha.slice(0,4))+'">'+esc(c.fecha.slice(0,4))+'</span></div><small>'+fmt(c.fecha)+(c.hora?' · '+esc(c.hora):'')+'</small><strong>'+esc(c.evento)+'</strong><small>'+esc(c.ciudad||'')+'</small><a href="'+esc(safeUrl(c.url))+'" target="_blank" rel="noopener">INFO / ENTRADAS ↗</a></div></article>'
    ).join('')+'</section>'
-  ).join('') || '<p>No hay próximos conciertos de Madrid y alrededores con cartel original confirmado.</p>';
+  ).join('') || '<p>No hay próximos conciertos de Madrid con cartel original confirmado.</p>';
   const launchWords=/lanza|estrena|publica|adelanto|nuevo disco|nuevo single|nuevo álbum|presenta/i;
   const launches=news.filter(n=>launchWords.test(n.titulo||'')).sort((a,b)=>b.fecha.localeCompare(a.fecha)).slice(0,4);
   document.getElementById('real-launches').innerHTML=launches.map(n=>{
    const cover=n.portada||n.imagen||n.imagen_url||n.cover||n.artwork||n.image||'';
-   const hasCover=/^https?:\\/\\//i.test(String(cover));
+   const hasCover=/^https?:\/\//i.test(String(cover));
    const coverHtml=hasCover?'<img src="'+esc(cover)+'" alt="Portada de '+esc(n.titulo)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><span class="launch-mark" style="display:none">RS<br>★</span>':'<span class="launch-mark">RS<br>★</span>';
    return '<a class="real-launch" href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener"><div class="real-launch-media">'+coverHtml+'</div><div class="real-launch-copy"><h3>'+esc(n.titulo)+'</h3><p class="yellow">'+esc(n.categoria||'LANZAMIENTO')+' · '+fmt(n.fecha)+'</p><p class="launch-summary">'+esc(n.resumen)+'</p><p class="yellow launch-link">LEER / ESCUCHAR ↗</p></div></a>';
   }).join('') || '<p>Estamos preparando la próxima selección de lanzamientos.</p>';
