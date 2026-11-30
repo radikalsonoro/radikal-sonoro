@@ -1162,7 +1162,11 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
   var popupStart=new Date(programStart.getTime()-7*86400000);
   var now=new Date();
   var poster=popup.querySelector("img");
-  if(poster)poster.addEventListener("error",function(){popup.remove();});
+  if(poster)poster.addEventListener("error",function(){
+    poster.style.display="none";
+    var link=poster.closest("a");
+    if(link){link.style.display="block";link.style.minHeight="180px";link.style.padding="42px 18px";link.style.background="#111";link.style.color="#fff";link.style.textAlign="center";link.style.font="900 18px monospace";link.textContent="RADIKAL SONORO · MIÉRCOLES 2 DICIEMBRE · 20:00–22:00 · ABRIR CARTEL";}
+  });
   if(now>=popupStart&&now<=new Date(programStart.getTime()+2*60*60*1000)){
     setTimeout(function(){popup.classList.add("is-open");},900);
   }
