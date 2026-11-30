@@ -543,6 +543,31 @@ footer{padding:20px 15px}
 @media(max-width:800px){#lanzamientos .launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){#lanzamientos .launch-featured{grid-template-columns:1fr;padding:13px}#lanzamientos .launch-featured .launch-cover{max-width:380px}#lanzamientos .launch-grid{grid-template-columns:1fr}#lanzamientos .section-head{align-items:flex-start;flex-wrap:wrap}}
 
+
+/* Ajuste de escritorio: conservar la composición editorial y aprovechar el ancho */
+@media (min-width:1100px){
+  main{max-width:1600px;padding-left:34px;padding-right:34px;column-gap:20px;row-gap:20px}
+  header{min-height:290px;padding-left:180px;padding-right:34px}
+  .logo{left:28px;top:22px}
+  .logo img{width:158px;height:158px}
+  header h1{font-size:clamp(82px,7.2vw,124px);margin-right:260px}
+  header .tagline{max-width:760px;font-size:12px;margin-right:250px}
+  .magazine-top{grid-template-columns:minmax(0,1.42fr) minmax(390px,.98fr);gap:20px}
+  #radio{padding:22px}
+  .radio-card{padding:20px}
+  #conciertos{padding:20px}
+  #conciertos .venue-events{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #conciertos .concert-card{grid-template-columns:112px minmax(0,1fr);min-height:150px}
+  #conciertos .concert-poster,#conciertos .concert-placeholder{min-height:150px}
+  .magazine-bottom{grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);gap:20px}
+  #lanzamientos .launch-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  #proximamente .program-promo{grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);gap:28px}
+}
+@media (min-width:1500px){
+  main{max-width:1720px;padding-left:42px;padding-right:42px}
+  .magazine-top{grid-template-columns:minmax(0,1.5fr) minmax(440px,.9fr)}
+  #conciertos .venue-events{gap:14px}
+}
 </style>
 
 <!-- Google Analytics 4 · Radikal Sonoro -->
@@ -1150,26 +1175,40 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
 </div>
 <script>
 (function(){
-  var popup=document.getElementById("flyer-weekly-popup");
-  if(!popup)return;
-  var close=popup.querySelector(".flyer-popup-close");
-  function closePopup(){popup.classList.remove("is-open");}
-  close.addEventListener("click",closePopup);
-  popup.addEventListener("click",function(e){if(e.target===popup)closePopup();});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")closePopup();});
-  // Mostrar solo durante los siete días previos a la emisión y hasta que termine.
-  var programStart=new Date(2026,11,2,20,0,0);
-  var popupStart=new Date(programStart.getTime()-7*86400000);
-  var now=new Date();
-  var poster=popup.querySelector("img");
-  if(poster)poster.addEventListener("error",function(){
-    poster.style.display="none";
-    var link=poster.closest("a");
-    if(link){link.style.display="block";link.style.minHeight="180px";link.style.padding="42px 18px";link.style.background="#111";link.style.color="#fff";link.style.textAlign="center";link.style.font="900 18px monospace";link.textContent="RADIKAL SONORO · MIÉRCOLES 2 DICIEMBRE · 20:00–22:00 · ABRIR CARTEL";}
-  });
-  if(now>=popupStart&&now<=new Date(programStart.getTime()+2*60*60*1000)){
-    setTimeout(function(){popup.classList.add("is-open");},900);
+  function initWeeklyPopup(){
+    var popup=document.getElementById("flyer-weekly-popup");
+    if(!popup || popup.dataset.initialized==="yes") return;
+    popup.dataset.initialized="yes";
+    var close=popup.querySelector(".flyer-popup-close");
+    if(!close) return;
+    function closePopup(){popup.classList.remove("is-open");}
+    close.addEventListener("click",closePopup);
+    popup.addEventListener("click",function(e){if(e.target===popup)closePopup();});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closePopup();});
+    var programStart=new Date(2026,11,2,20,0,0);
+    var popupStart=new Date(programStart.getTime()-7*86400000);
+    var now=new Date();
+    var poster=popup.querySelector("img");
+    if(poster) poster.addEventListener("error",function(){
+      poster.style.display="none";
+      var link=poster.closest("a");
+      if(link){
+        link.style.display="block";link.style.minHeight="180px";link.style.padding="42px 18px";
+        link.style.background="#111";link.style.color="#fff";link.style.textAlign="center";
+        link.style.font="900 18px monospace";
+        link.textContent="RADIKAL SONORO · MIÉRCOLES 2 DICIEMBRE · 20:00–22:00 · ABRIR CARTEL";
+      }
+    });
+    if(now>=popupStart && now<=new Date(programStart.getTime()+2*60*60*1000)){
+      window.setTimeout(function(){
+        popup.classList.add("is-open");
+        popup.setAttribute("aria-hidden","false");
+      },500);
+    }
+    close.addEventListener("click",function(){popup.setAttribute("aria-hidden","true");});
   }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initWeeklyPopup,{once:true});
+  else initWeeklyPopup();
 })();
 </script>
 
