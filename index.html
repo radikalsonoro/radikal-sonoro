@@ -127,6 +127,7 @@ h2{font:900 clamp(34px,4vw,52px)/.9 var(--display);text-transform:uppercase;marg
  let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
  const installButton=document.getElementById('install-app');
  if(installButton)installButton.addEventListener('click',async e=>{e.preventDefault();if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}else{alert('Para instalar Radikal Sonoro: abre el menú del navegador y selecciona “Instalar aplicación” o “Añadir a pantalla de inicio”.');}});
+})();
  </script>
 <script>
 (async function(){
