@@ -499,6 +499,11 @@ footer{padding:20px 15px}
 #flyer-weekly-popup .flyer-popup-card{position:relative;width:min(92vw,520px);max-height:92vh;overflow:auto;padding:12px;background:#eeeae1;border:3px solid #d7192d;box-shadow:8px 8px #f4d52f}
 #flyer-weekly-popup .flyer-popup-close{position:absolute;top:6px;right:6px;z-index:2;width:38px;height:38px;padding:0;background:#d7192d;color:#fff;border:2px solid #fff;font:900 22px Arial;cursor:pointer}
 #flyer-weekly-popup img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+#flyer-weekly-popup{z-index:2147483647;visibility:visible;pointer-events:auto}
+#flyer-weekly-popup.is-open{display:flex!important;visibility:visible!important;opacity:1!important}
+#zeno-desktop-player{display:none;width:100%;max-width:575px;margin:12px auto 0}
+#zeno-desktop-player iframe{display:block;width:100%;height:250px;border:0}
+@media(min-width:681px){#zeno-desktop-player{display:block}#radio #play,#radio #audio{display:none!important}}
 #flyer-weekly-popup .flyer-popup-caption{margin:8px 0 0;color:#111;text-align:center;font:900 12px var(--mono)}
 @media(max-width:680px){#proximamente .program-promo{grid-template-columns:1fr}#proximamente .program-poster-image{max-height:65vh}}
 
@@ -667,13 +672,13 @@ footer{padding:20px 15px}
 <p>Creemos en la música libre, la autogestión y la fuerza de una escena que se mantiene viva gracias a las bandas, salas, colectivos y personas que la hacen posible.</p>
 <p><strong>Esto es Radikal Sonoro: apoyo a la escena, pasión por la música y ruido sin permiso.</strong></p>
 <div class="team-grid">
-<article class="team-card"><img class="team-photo" src="https://drive.google.com/thumbnail?id=1BtrdBmNx3FQE-arNTt_cdjnD7HRwUDLk&sz=w1600" alt="Milton Bullarkia, locutor y productor de Radikal Sonoro" loading="lazy"><strong>Milton Bullarkia</strong><span>Locutor / Productor</span><div class="team-links"><a href="https://www.instagram.com/miltonbikeandroll/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Milton">◎ Instagram</a><a href="mailto:radikalsonororadio@gmail.com?subject=Mensaje%20para%20Milton%20Bullarkia" aria-label="Enviar correo a Milton">✉ Email</a></div></article>
-<article class="team-card"><img class="team-photo" src="https://drive.google.com/thumbnail?id=1dx-WIOz551tOQA6PfYaLXP2EHicB2wJH&sz=w1600" alt="David Radikal, director y productor de Radikal Sonoro" loading="lazy"><strong>David Radikal</strong><span>Director / Productor</span><div class="team-links"><a href="https://www.instagram.com/radikalsonoro/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Radikal Sonoro">◎ Instagram</a><a href="mailto:radikalsonororadio@gmail.com?subject=Mensaje%20para%20David%20Radikal" aria-label="Enviar correo a David">✉ Email</a></div></article>
-<article class="team-card"><img class="team-photo" src="https://drive.google.com/thumbnail?id=1L6IjRAAg1omwA18LxoHfjOSqxZcTwzZm&sz=w1600" alt="José Suburbia, colaborador de Radikal Sonoro" loading="lazy"><strong>José Suburbia</strong><span>Colaborador</span><div class="team-links"><a href="https://www.instagram.com/punkenvenezuela/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de José">◎ Instagram</a><a href="mailto:radikalsonororadio@gmail.com?subject=Mensaje%20para%20Jos%C3%A9%20Suburbia" aria-label="Enviar correo a José">✉ Email</a></div></article>
+<article class="team-card"><img class="team-photo" src="/images/milton-radikal.webp" alt="Milton Bullarkia, locutor y productor de Radikal Sonoro" loading="lazy"><strong>Milton Bullarkia</strong><span>Locutor / Productor</span><div class="team-links"><a href="https://www.instagram.com/miltonbikeandroll/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Milton">◎ Instagram</a><a href="mailto:radikalsonororadio@gmail.com?subject=Mensaje%20para%20Milton%20Bullarkia" aria-label="Enviar correo a Milton">✉ Email</a></div></article>
+<article class="team-card"><img class="team-photo" src="/images/david-radikal.webp" alt="David Radikal, director y productor de Radikal Sonoro" loading="lazy"><strong>David Radikal</strong><span>Director / Productor</span><div class="team-links"><a href="https://www.instagram.com/radikalsonoro/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Radikal Sonoro">◎ Instagram</a><a href="mailto:radikalsonororadio@gmail.com?subject=Mensaje%20para%20David%20Radikal" aria-label="Enviar correo a David">✉ Email</a></div></article>
+<article class="team-card"><img class="team-photo" src="/images/jose-radikal.webp" alt="José Suburbia, colaborador de Radikal Sonoro" loading="lazy"><strong>José Suburbia</strong><span>Colaborador</span><div class="team-links"><a href="https://www.instagram.com/punkenvenezuela/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de José">◎ Instagram</a><a href="mailto:radikalsonororadio@gmail.com?subject=Mensaje%20para%20Jos%C3%A9%20Suburbia" aria-label="Enviar correo a José">✉ Email</a></div></article>
 </div>
 </div>
 </section>
-<section id="radio"><div class="section-head"><h2>En directo</h2><small>24 horas de música independiente</small></div><div class="radio-grid"><div class="radio-card"><h3>Radikal Sonoro · 24h</h3><p>Nuestra señal online. Dale al play y acompaña la resistencia sonora.</p><button id="play" type="button" aria-label="Escuchar Radikal Sonoro 24 horas">▶ Escuchar 24H</button><audio id="audio" controls preload="none" playsinline></audio><p class="msg" id="msg" role="status"></p></div><div class="radio-card" id="agora"><h3>Ágora Sol Radio</h3><p>Escucha la emisión en directo de Ágora Sol Radio.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><p class="small agora-schedule"><strong>RADIKAL SONORO · MIÉRCOLES · 20:00–22:00 H</strong></p><a href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">Abrir la web de Ágora Sol Radio ↗</a></div></div></section>
+<section id="radio"><div class="section-head"><h2>En directo</h2><small>24 horas de música independiente</small></div><div class="radio-grid"><div class="radio-card"><h3>Radikal Sonoro · 24h</h3><p>Nuestra señal online. Dale al play y acompaña la resistencia sonora.</p><button id="play" type="button" aria-label="Escuchar Radikal Sonoro 24 horas">▶ Escuchar 24H</button><audio id="audio" controls preload="none" playsinline></audio><div id="zeno-desktop-player" aria-label="Reproductor oficial de Radikal Sonoro"><iframe src="https://zeno.fm/player/radikal-sonoro-radio" title="Radikal Sonoro Radio en directo" loading="lazy" scrolling="no" frameborder="0" allow="autoplay"></iframe></div><p class="msg" id="msg" role="status"></p></div><div class="radio-card" id="agora"><h3>Ágora Sol Radio</h3><p>Escucha la emisión en directo de Ágora Sol Radio.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><p class="small agora-schedule"><strong>RADIKAL SONORO · MIÉRCOLES · 20:00–22:00 H</strong></p><a href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">Abrir la web de Ágora Sol Radio ↗</a></div></div></section>
 
 
 <script>
@@ -1220,7 +1225,8 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
     var popupStart = new Date(PROGRAM_START.getTime() - 7 * 86400000);
     var popupEnd = new Date(PROGRAM_START.getTime() + 2 * 60 * 60 * 1000);
     if(now >= popupStart && now <= popupEnd){
-      window.setTimeout(openPopup, 350);
+      window.setTimeout(openPopup, 1200);
+      window.addEventListener("load", function(){ if(!popup.classList.contains("is-open")) openPopup(); }, {once:true});
     }
   }
 
