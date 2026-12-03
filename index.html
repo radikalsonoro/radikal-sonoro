@@ -621,7 +621,7 @@ footer{padding:20px 15px}
 <main>
 <div class="hero">
 <div class="hero-main"><div class="kicker">Radio libre · Cultura underground</div><h2>24 horas de música independiente</h2><p>Punk, hardcore, ska, metal y cultura alternativa. Una radio hecha por y para la escena.</p><a class="cta" href="#radio">▶ Escucha Radikal Sonoro</a></div>
-<div class="hero-side"><div class="sidebox"><div class="redline"></div><strong>Radio 24 horas</strong><p>Emisión online para escuchar la escena estés donde estés.</p></div><div class="sidebox"><div class="redline"></div><strong>Próximo programa · Miércoles 25 de noviembre</strong><p>De 20:00 a 22:00 h en Ágora Sol Radio. Directo, invitados y mucho ruido.</p></div></div>
+<div class="hero-side"><div class="sidebox"><div class="redline"></div><strong>Radio 24 horas</strong><p>Emisión online para escuchar la escena estés donde estés.</p></div><div class="sidebox"><div class="redline"></div><strong>Próximo programa · Miércoles 9 de diciembre</strong><p>De 20:00 a 22:00 h en Ágora Sol Radio. Directo, invitados y mucho ruido.</p></div></div>
 </div>
 
 <section id="app-radikal" class="app-promo" style="margin:2rem auto;padding:1.5rem;border:2px solid #d71920;background:#111;color:#fff;max-width:1100px">
@@ -647,14 +647,14 @@ footer{padding:20px 15px}
 <div class="section-head"><h2>Próximo programa</h2><small>Ágora Sol Radio</small></div>
 <div class="next-program program-promo">
   <div class="program-promo-art program-poster-wrap">
-    <a href="https://drive.google.com/thumbnail?id=11kOsfJWv5A5JOdZknM7yHeHT5tdQHzLN&sz=w1600" target="_blank" rel="noopener noreferrer" aria-label="Abrir cartel original del próximo programa">
-      <img class="program-poster-image" src="https://drive.google.com/thumbnail?id=11kOsfJWv5A5JOdZknM7yHeHT5tdQHzLN&sz=w1600" alt="Cartel original de Radikal Sonoro para el programa del 2 de diciembre de 2026" loading="eager">
+    <a href="https://drive.google.com/thumbnail?id=1Emd3oR9xGfhK6cSmzIUN9JkM3xycjLeC&sz=w1600" target="_blank" rel="noopener noreferrer" aria-label="Abrir cartel original del próximo programa">
+      <img class="program-poster-image" src="https://drive.google.com/thumbnail?id=1Emd3oR9xGfhK6cSmzIUN9JkM3xycjLeC&sz=w1600" alt="Cartel original de Radikal Sonoro para el programa del 9 de diciembre de 2026" loading="eager">
     </a>
   </div>
   <div class="program-promo-info">
     <span class="next-program-label">PRÓXIMA EMISIÓN · ÁGORA SOL RADIO</span>
     <h3>Radikal Sonoro: Ruido en Directo</h3>
-    <p>El miércoles 2 de diciembre volvemos a las ondas con dos horas de música independiente, bandas, cultura alternativa y actitud DIY. En directo desde Ágora Sol Radio, de 20:00 a 22:00 h. ¡Gracias por vuestra paciencia y apoyo!</p>
+    <p>El miércoles 9 de diciembre volvemos a las ondas con dos horas de música independiente, bandas, cultura alternativa y actitud DIY. En directo desde Ágora Sol Radio, de 20:00 a 22:00 h. ¡Gracias por vuestra paciencia y apoyo!</p>
     <div class="next-program-count"><small>CUENTA ATRÁS</small><span id="next-program-countdown">Próxima emisión</span></div>
     <div class="program-promo-actions">
       <a class="cta" href="#agora">▶ ESCUCHAR EN DIRECTO</a>
@@ -1085,14 +1085,14 @@ if(m){
 var ls=document.getElementById("livestate");
 function tick(){
   try{
-    // Próxima emisión: miércoles 2 de diciembre de 2026, de 20:00 a 22:00.
-    var target=new Date(2026,11,2,20,0,0);
+    // Próxima emisión: miércoles 9 de diciembre de 2026, de 20:00 a 22:00.
+    var target=new Date(2026,11,9,20,0,0);
     var diff=target.getTime()-Date.now();
     var nextProgramCountdown=document.getElementById("next-program-countdown");
     if(diff<=0){
       var live=diff>-2*60*60*1000;
       if(nextProgramCountdown) nextProgramCountdown.textContent=live?"EN DIRECTO AHORA":"EMISIÓN FINALIZADA";
-      if(ls) ls.textContent=live?"EN DIRECTO · Radikal Sonoro en Ágora Sol Radio.":"La emisión del miércoles 2 de diciembre ha finalizado.";
+      if(ls) ls.textContent=live?"EN DIRECTO · Radikal Sonoro en Ágora Sol Radio.":"La emisión del miércoles 9 de diciembre ha finalizado.";
       return;
     }
     var totalSeconds=Math.floor(diff/1000);
@@ -1103,7 +1103,7 @@ function tick(){
     var countdownText=(d?d+"d ":"")+String(h).padStart(2,"0")+"h "+String(mi).padStart(2,"0")+"m "+String(sec).padStart(2,"0")+"s";
     if(nextProgramCountdown) nextProgramCountdown.textContent=countdownText;
     if(ls) ls.textContent="Próxima emisión en "+countdownText;
-  }catch(e){if(ls) ls.textContent="Próximo programa: miércoles 2 de diciembre, de 20:00 a 22:00 h.";}
+  }catch(e){if(ls) ls.textContent="Próximo programa: miércoles 9 de diciembre, de 20:00 a 22:00 h.";}
 }
 tick();setInterval(tick,1000);
 
@@ -1178,8 +1178,8 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
 <div id="flyer-weekly-popup" role="dialog" aria-modal="true" aria-label="Cartel semanal de Radikal Sonoro">
   <div class="flyer-popup-card">
     <button class="flyer-popup-close" type="button" aria-label="Cerrar cartel">×</button>
-    <a href="https://drive.google.com/thumbnail?id=11kOsfJWv5A5JOdZknM7yHeHT5tdQHzLN&sz=w1600" target="_blank" rel="noopener noreferrer">
-      <img src="https://drive.google.com/thumbnail?id=11kOsfJWv5A5JOdZknM7yHeHT5tdQHzLN&sz=w1600" alt="Cartel original del próximo programa de Radikal Sonoro, 2 de diciembre de 2026">
+    <a href="https://drive.google.com/thumbnail?id=1Emd3oR9xGfhK6cSmzIUN9JkM3xycjLeC&sz=w1600" target="_blank" rel="noopener noreferrer">
+      <img src="https://drive.google.com/thumbnail?id=1Emd3oR9xGfhK6cSmzIUN9JkM3xycjLeC&sz=w1600" alt="Cartel original del próximo programa de Radikal Sonoro, 9 de diciembre de 2026">
     </a>
     <p class="flyer-popup-caption">PRÓXIMO PROGRAMA · MIÉRCOLES 2 DE DICIEMBRE · 20:00–22:00</p>
   </div>
@@ -1219,7 +1219,7 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
       var link = poster.closest("a");
       if(link){
         link.style.cssText += ";display:block;min-height:180px;padding:42px 18px;background:#111;color:#fff;text-align:center;font:900 18px monospace;line-height:1.5";
-        link.textContent = "RADIKAL SONORO · MIÉRCOLES 2 DICIEMBRE · 20:00–22:00 · ABRIR CARTEL";
+        link.textContent = "RADIKAL SONORO · MIÉRCOLES 9 DICIEMBRE · 20:00–22:00 · ABRIR CARTEL";
       }
     }
     if(poster){
