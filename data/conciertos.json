@@ -339,5 +339,70 @@
     "cartel": "https://images.hoobaweb.com/3525/img-480-480/cartel-del-madrid-reconstruction-tour.png",
     "fecha_publicacion": "2026-11-28",
     "prioridad_radikal": true
+  },
+  {
+    "fecha": "2026-12-09",
+    "hora": "19:00",
+    "evento": "Lost In Kyiv + Årabrot",
+    "artistas": "Lost In Kyiv + Årabrot",
+    "sala": "Silikona",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.madnesslive.es/es/conciertos-en-madrid/2039-comprar-entrada-lost-in-kyiv-arabrot-madrid.html",
+    "cartel": "https://www.madnesslive.es/6226-home_default/comprar-entrada-lost-in-kyiv-arabrot-madrid.jpg",
+    "fecha_publicacion": "2026-12-03",
+    "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2026-12-12",
+    "hora": "19:30",
+    "evento": "Moon Walker",
+    "artistas": "Moon Walker",
+    "sala": "Copérnico",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.madnesslive.es/es/conciertos-en-madrid/1984-comprar-entrada-moon-walker-madrid.html",
+    "cartel": "https://www.madnesslive.es/6421-home_default/comprar-entrada-moon-walker-madrid.jpg",
+    "fecha_publicacion": "2026-12-03",
+    "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2027-01-19",
+    "hora": "17:00",
+    "evento": "Rhapsody of Fire + Serious Black + Sumasq + Aeon Gods + Rock Out",
+    "artistas": "Rhapsody of Fire + Serious Black + Sumasq + Aeon Gods + Rock Out",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.madnesslive.es/es/conciertos-en-madrid/2002-comprar-entrada-rhapsody-of-fire-serious-black-sumasq-aeon-gods-rock-out-madrid.html",
+    "cartel": "https://www.madnesslive.es/6152-home_default/comprar-entrada-rhapsody-of-fire-serious-black-sumasq-aeon-gods-rock-out-madrid.jpg",
+    "fecha_publicacion": "2026-12-03",
+    "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2027-01-24",
+    "hora": "19:00",
+    "evento": "U.D.O. + Striker",
+    "artistas": "U.D.O. + Striker",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.madnesslive.es/es/conciertos-en-madrid/1990-comprar-entrada-udo-striker-madrid.html",
+    "cartel": "https://www.madnesslive.es/6140-home_default/comprar-entrada-udo-striker-madrid.jpg",
+    "fecha_publicacion": "2026-12-03",
+    "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2027-02-03",
+    "hora": "19:00",
+    "evento": "The Ocean + A.A. Williams",
+    "artistas": "The Ocean + A.A. Williams",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.madnesslive.es/es/conciertos-en-madrid/2075-comprar-entrada-the-ocean-aa-williams-madrid.html",
+    "cartel": "https://www.madnesslive.es/6327-home_default/comprar-entrada-the-ocean-aa-williams-madrid.jpg",
+    "fecha_publicacion": "2026-12-03",
+    "promotor": "Madness Live"
   }
 ]
