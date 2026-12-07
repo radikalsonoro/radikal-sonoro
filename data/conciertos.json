@@ -66,16 +66,6 @@
     "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/21.11-sabado-noche-.png"
   },
   {
-    "fecha": "2026-11-24",
-    "hora": "19:30",
-    "evento": "Astio + Tres Cruces + Cardenales",
-    "artistas": "Astio + Tres Cruces + Cardenales",
-    "sala": "La Trinchera",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://primeralineavkbar.com/index.php/trinchera/"
-  },
-  {
     "fecha": "2026-11-25",
     "hora": "",
     "evento": "Rats in the Temple — Flotsam & Jetsam",
@@ -121,16 +111,6 @@
   },
   {
     "fecha": "2026-11-28",
-    "hora": "12:30",
-    "evento": "Regulars — sesión vermut",
-    "artistas": "Regulars",
-    "sala": "La Trinchera",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://primeralineavkbar.com/index.php/trinchera/"
-  },
-  {
-    "fecha": "2026-11-28",
     "hora": "21:00",
     "evento": "Zutaten + Urban Cookies + Preachers of Distortion",
     "artistas": "Zutaten + Urban Cookies + Preachers of Distortion",
@@ -163,36 +143,6 @@
     "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/29.11-domingo-vermut-150x150.jpeg"
   },
   {
-    "fecha": "2026-11-30",
-    "hora": "21:00",
-    "evento": "Liturgy + Simón del Desierto",
-    "artistas": "Liturgy + Simón del Desierto",
-    "sala": "Wurlitzer Ballroom",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://wurlitzerballroom.com/concierto/liturgy-2026-11-30"
-  },
-  {
-    "fecha": "2026-12-01",
-    "hora": "21:00",
-    "evento": "Risk It! + Breathing + Pit Beef",
-    "artistas": "Risk It! + Breathing + Pit Beef",
-    "sala": "Wurlitzer Ballroom",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://wurlitzerballroom.com/concierto/risk-it-breathing-2026-12-01"
-  },
-  {
-    "fecha": "2026-12-03",
-    "hora": "21:00",
-    "evento": "Ramoñas + New York Puppets + Seis Pistolas",
-    "artistas": "Ramoñas + New York Puppets + Seis Pistolas",
-    "sala": "Wurlitzer Ballroom",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://wurlitzerballroom.com/concierto/ramonas-new-york-puppets-seis-pistolas-2026-12-03"
-  },
-  {
     "fecha": "2026-12-03",
     "hora": "20:00",
     "evento": "Cumbia vs Punk: Kumbia Ambassadors + DJ Rokoto + Selektor Justin",
@@ -215,16 +165,6 @@
     "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/04.12-viernes-150x150.png"
   },
   {
-    "fecha": "2026-12-04",
-    "hora": "",
-    "evento": "Logos & Shades Tour Pt. I",
-    "artistas": "Litost + Nethertale + Porfiria666",
-    "sala": "Revi Live",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://conciertos.revi.live/"
-  },
-  {
     "fecha": "2026-12-05",
     "hora": "",
     "evento": "Synder + Latal + Flawbrain",
@@ -234,46 +174,6 @@
     "pais": "España",
     "url": "https://primeralineavkbar.com/index.php/trinchera/",
     "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/05.12-sabado-noche-150x150.jpeg"
-  },
-  {
-    "fecha": "2026-12-07",
-    "hora": "",
-    "evento": "Avulsed + Fleshcrawl + Carnation",
-    "artistas": "Avulsed + Fleshcrawl + Carnation",
-    "sala": "Revi Live",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://conciertos.revi.live/"
-  },
-  {
-    "fecha": "2026-12-12",
-    "hora": "20:30",
-    "evento": "Against You + Eterns",
-    "artistas": "Against You + Eterns",
-    "sala": "La Deskomunal",
-    "ciudad": "Barcelona",
-    "pais": "España",
-    "url": "https://entradas.purgatorioproducciones.com/web/?item=61824&menu=1162&pagina=entradas&paraTicketingBackend=si&siteID=purgatorio"
-  },
-  {
-    "fecha": "2026-12-12",
-    "hora": "16:00",
-    "evento": "Punk Metal Antes de Navidad",
-    "artistas": "Punkretas + Letter Joker + Tricoderma Punk + Mythrall + Miarma Warriors + Killdozer",
-    "sala": "Supra Music Hall",
-    "ciudad": "Sevilla",
-    "pais": "España",
-    "url": "https://www.supramusichall.com/agenda/punk-metal-antes-de-navidad-12-12-2026/"
-  },
-  {
-    "fecha": "2026-12-14",
-    "hora": "20:30",
-    "evento": "PERRI XMAS: LUST + HOMESICK + CODE REVENGE",
-    "artistas": "LUST + HOMESICK + CODE REVENGE",
-    "sala": "Sala El Sol",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://salaelsol.com/eventos/perri-xmas-lust-homesick-code-revenge/"
   },
   {
     "fecha": "2027-01-28",
