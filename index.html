@@ -93,6 +93,12 @@ button:hover,.chip:hover,.cta:hover{background:var(--yellow);color:#111!importan
 #conciertos .concert-placeholder strong{font:900 20px/.95 var(--display);color:#fff}#conciertos .concert-placeholder span{font:9px var(--mono)}
 #conciertos .concert-poster-link{display:block;min-width:0;min-height:126px}
 #conciertos .concert-poster-fallback{display:flex;min-height:126px;height:100%;align-items:center;justify-content:center;padding:8px;background:repeating-linear-gradient(135deg,#333 0 2px,#090909 2px 8px);color:var(--yellow);font:900 11px var(--mono);text-align:center}
+#conciertos .concert-style-sticker{display:inline-flex;align-self:flex-start;width:fit-content;margin:0 0 5px;padding:4px 7px;background:#f4d52f;color:#080808;border:2px solid #080808;box-shadow:2px 2px #d7192d;font:900 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-1deg)}
+#conciertos .concert-style-sticker.style-punk{background:#d7192d;color:#fff}
+#conciertos .concert-style-sticker.style-hardcore{background:#111;color:#f4d52f;border-color:#f4d52f}
+#conciertos .concert-style-sticker.style-metal{background:#777;color:#fff;border-color:#fff}
+#conciertos .concert-style-sticker.style-ska{background:#f4d52f;color:#080808;border-color:#080808}
+#conciertos .concert-style-sticker.style-rock{background:#eeeae1;color:#080808;border-color:#d7192d}
 #conciertos .concert-card-body{min-width:0;padding:10px;display:flex;flex-direction:column;gap:5px}
 #conciertos .concert-date{display:block;width:fit-content;max-width:100%;margin:0 0 4px;padding:6px 9px;background:var(--red);color:#fff;font:900 16px/1.15 "Barlow Condensed";letter-spacing:.03em;overflow-wrap:anywhere}
 #conciertos .concert-date small{display:block;margin-bottom:3px;color:#fff;font:800 8px/1.2 var(--body);letter-spacing:.12em}
@@ -1120,6 +1126,20 @@ async function loadConcertNews(){
       body.className="concert-card-body";
       var pubTime=ev.fecha_publicacion?new Date(ev.fecha_publicacion).getTime():0;var eventTime=new Date(ev.fecha+"T00:00:00").getTime();if((pubTime&&pubTime>Date.now()-7*86400000)||(!pubTime&&eventTime>=Date.now()-86400000&&eventTime<=Date.now()+7*86400000)){var freshConcert=document.createElement("span");freshConcert.className="rs-new-sticker";freshConcert.textContent="NUEVO";body.appendChild(freshConcert);}
       var eventYear=ev.fecha.slice(0,4);if(eventYear==="2026"||eventYear==="2027"){var yearSticker=document.createElement("span");yearSticker.className="concert-year-sticker year-"+eventYear;yearSticker.textContent=eventYear;yearSticker.setAttribute("aria-label","Concierto del año "+eventYear);body.appendChild(yearSticker);}
+      function getConcertStyleLabel(ev){
+        var s=[ev.categoria||"",ev.evento||"",ev.artistas||""].join(" ").toLowerCase();
+        if(/ska|skatalit|two.?tone/.test(s))return ["SKA","style-ska"];
+        if(/hardcore|grindcore|powerviolence|metalcore|deathcore/.test(s))return ["HARDCORE","style-hardcore"];
+        if(/metal|thrash|death|black metal|doom|stoner|sludge|heavy|rhapsody|obscura|amorphis|meshuggah|anthrax|udo|flotsam|jetsam|brujer[ií]a|nevermore|epica|till lindemann|revocation|frozen soul/.test(s))return ["METAL","style-metal"];
+        if(/punk|oi!?|street punk|anarcho|crust|d-beat|hard.?punk|gbh|negative approach|pennywise|descendents|airbag|peawees|los chicos|sujeto k|muñ[oó]n|ruina pura|kulpables|alkayata|engaño manifiesto|radio clash|mugre|la rabia/.test(s))return ["PUNK","style-punk"];
+        if(/rock|grunge|alternative|alternativo|post.?rock|indie|the ocean|slift|karnivool|pineapple thief|hippotraktor|saosin|underoath/.test(s))return ["ROCK / ALTERNATIVO","style-rock"];
+        return ["ROCK / ALTERNATIVO","style-rock"];
+      }
+      var styleInfo=getConcertStyleLabel(ev),styleSticker=document.createElement("span");
+      styleSticker.className="concert-style-sticker "+styleInfo[1];
+      styleSticker.textContent=styleInfo[0];
+      styleSticker.setAttribute("aria-label","Estilo musical: "+styleInfo[0]);
+      body.appendChild(styleSticker);
       var date=document.createElement("div"),small=document.createElement("small"),title=document.createElement("a"),meta=document.createElement("div"),more=document.createElement("a");
       date.className="concert-date";small.textContent="FECHA";date.appendChild(small);
       date.appendChild(document.createTextNode(new Date(ev.fecha+"T00:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"2-digit",month:"long"})+(ev.hora?" · "+ev.hora:"")));
