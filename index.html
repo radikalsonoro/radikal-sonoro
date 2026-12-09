@@ -1360,9 +1360,8 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
     }
 
     var now = new Date();
-    var popupStart = new Date(PROGRAM_START.getTime() - 7 * 86400000);
-    var popupEnd = PROGRAM_START; // El pop-up deja de mostrarse exactamente a las 20:00 del miércoles.
-    if(now >= popupStart && now <= popupEnd){
+    var popupEnd = PROGRAM_START; // Mostrar desde la publicación hasta las 20:00 del miércoles del programa.
+    if(now <= popupEnd){
       window.setTimeout(openPopup, 1200);
       window.addEventListener("load", function(){ if(!popup.classList.contains("is-open")) openPopup(); }, {once:true});
     }
