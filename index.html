@@ -516,6 +516,16 @@ footer{padding:20px 15px}
 .concert-year-sticker{display:inline-block;width:max-content;margin:0 6px 7px 0;padding:4px 8px;background:#f4d52f;color:#111;border:2px solid #111;box-shadow:2px 2px #111;font:900 11px/1 Anton,'Barlow Condensed',Impact,sans-serif;letter-spacing:.08em;transform:rotate(2deg)}
 .concert-year-sticker.year-2027{background:#d7192d;color:#fff;border-color:#111;transform:rotate(-2deg)}
 
+/* FORMULARIO DE ENVÍO DE LANZAMIENTOS */
+#lanzamientos .launch-submit{display:block}
+#lanzamientos .launch-form{display:grid;gap:10px;margin-top:12px;padding:14px;background:#eeeae1;color:#111;border:2px solid #fff}
+#lanzamientos .launch-form label{display:grid;gap:5px;color:#111;font:700 12px var(--mono)}
+#lanzamientos .launch-form input,#lanzamientos .launch-form select,#lanzamientos .launch-form textarea{width:100%;min-width:0;padding:10px;background:#fff;color:#111;border:2px solid #111;border-radius:0;font:14px var(--body)}
+#lanzamientos .launch-form input[type=file]{padding:8px}
+#lanzamientos .launch-form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#lanzamientos .launch-form .launch-send{width:max-content;cursor:pointer}
+#lanzamientos .launch-form-note{margin:0;color:#333;font-size:11px}
+@media(max-width:600px){#lanzamientos .launch-form-row{grid-template-columns:1fr}}
 /* LANZAMIENTOS · sección editorial */
 #lanzamientos{grid-column:1/-1;background:#111;color:var(--paper);border:2px solid var(--paper);border-top:6px solid var(--red);border-bottom:7px solid var(--yellow);box-shadow:7px 7px #000;position:relative;overflow:hidden}
 #lanzamientos:after{content:"NUEVO SONIDO";position:absolute;right:12px;bottom:-18px;color:#ffffff0b;font:900 clamp(55px,10vw,130px)/1 var(--display);pointer-events:none}
@@ -741,7 +751,32 @@ footer{padding:20px 15px}
 <div class="launch-copy"><p class="small">HEAVY METAL · VALENCIA</p><h3>ZARPA – «Z48»</h3><p>Nuevo álbum de la veterana formación valenciana, editado por Demons Records. Diez canciones que mantienen la raíz del heavy metal clásico y añaden una producción más cruda y actual.</p><p class="launch-meta">Publicado: 27 noviembre 2026 · Álbum · Vinilo LP y CD</p><a class="launch-send" href="https://demonsshop.com/brand/1262-zarpa" target="_blank" rel="noopener noreferrer">SELLO / EDICIONES ↗</a> <a class="launch-send" href="https://www.youtube.com/@DemonsRecords" target="_blank" rel="noopener noreferrer">CANAL DEMONS RECORDS ↗</a></div>
 </article>
 </div>
-<div class="launch-submit"><p><strong>¿Tu banda acaba de publicar material?</strong> Envíanos discos, EPs, singles y videoclips con portada y enlace oficial.</p><a class="launch-send" href="mailto:radikalsonororadio@gmail.com?subject=Nuevo%20lanzamiento%20%7C%20Radikal%20Sonoro&amp;body=Banda%3A%0ATrabajo%20%28disco%2C%20EP%2C%20single%2C%20videoclip%29%3A%0AFecha%20de%20lanzamiento%3A%0AG%C3%A9nero%3A%0AEnlace%20oficial%20para%20escuchar%3A%0ABandcamp%2FSpotify%2FYouTube%3A%0ASello%3A%0AContacto%3A%0AAdjunta%20la%20portada%20o%20material%20promocional.">＋ ENVIAR UN LANZAMIENTO</a></div>
+<div class="launch-submit">
+<p><strong>¿Tu banda acaba de publicar material?</strong> Envíanos discos, EPs, singles y videoclips con portada y enlace oficial. Rellena el formulario: no necesitas abrir tu aplicación de correo.</p>
+<form id="launch-form" class="launch-form" action="https://formsubmit.co/radikalsonororadio@gmail.com" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="Nuevo lanzamiento propuesto · Radikal Sonoro">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://radikalsonoro.es/gracias.html">
+<input type="hidden" name="_url" value="https://radikalsonoro.es/">
+<input type="text" name="_honey" style="display:none">
+<label>Banda o artista *<input type="text" name="Banda o artista" required></label>
+<div class="launch-form-row">
+<label>Tipo de lanzamiento *<select name="Formato" required><option value="">Selecciona</option><option>Álbum</option><option>EP</option><option>Single</option><option>Videoclip</option><option>Demo</option><option>Recopilatorio</option></select></label>
+<label>Fecha de publicación *<input type="date" name="Fecha de publicación" required></label>
+</div>
+<div class="launch-form-row">
+<label>Estilo musical *<input type="text" name="Estilo musical" placeholder="Punk, hardcore, ska, Oi!, metal…" required></label>
+<label>País / ciudad<input type="text" name="País o ciudad"></label>
+</div>
+<label>Enlace oficial para escuchar o ver *<input type="url" name="Enlace oficial" placeholder="https://…" required></label>
+<label>Bandcamp, Spotify, YouTube o web (opcional)<input type="url" name="Enlace adicional" placeholder="https://…"></label>
+<label>Contacto (email o red social) *<input type="text" name="Contacto" required></label>
+<label>Información adicional<textarea name="Información adicional" rows="3" placeholder="Sello, descripción, créditos, etc."></textarea></label>
+<label>Portada o material promocional (opcional)<input type="file" name="attachment" accept="image/*,.pdf"></label>
+<button class="launch-send" type="submit">＋ ENVIAR LANZAMIENTO</button>
+<p class="launch-form-note">Revisaremos la información antes de publicar. Enviar una propuesta no garantiza su inclusión.</p>
+</form>
+</div>
 <details class="launch-archive" style="margin-top:28px;border-top:2px solid #d7192d;padding-top:18px">
 <summary style="cursor:pointer;font:900 1.15rem Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase">Archivo de lanzamientos anteriores · Abrir archivo</summary>
 <h3 class="launch-archive-heading">Selección anterior · Diciembre 2026</h3>
