@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 
 const ROOT = "https://radikalsonoro.es";
+const PODCAST_FEED_URL = "https://www.agorasolradio.org/podcast/radikalsonoro/feed/";
 const API_VERSION = process.env.META_GRAPH_API_VERSION || "v27.0";
 const TOKEN = process.env.META_ACCESS_TOKEN;
 const PAGE_ID = process.env.META_PAGE_ID;
@@ -43,6 +44,83 @@ function validDate(value) {
   const parsed = new Date(value + "T00:00:00Z");
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
+
+function decodeXml(value) {
+  return String(value || "")
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+}
+function xmlTag(block, tag) {
+  const match = block.match(new RegExp("<" + tag + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + tag + ">", "i"));
+  return match ? decodeXml(match[1]).trim() : "";
+}
+function xmlAttribute(block, tag, attribute) {
+  const match = block.match(new RegExp("<" + tag + "\\b[^>]*\\b" + attribute + "=[\"']([^\"']+)[\"']", "i"));
+  return match ? decodeXml(match[1]).trim() : "";
+}
+function madridDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const part = name => parts.find(item => item.type === name)?.value;
+  return part("year") + "-" + part("month") + "-" + part("day");
+}
+async function pagePreviewImage(url) {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) return "";
+    const html = await response.text();
+    const meta = html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/i)
+      || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/i);
+    return meta ? absoluteUrl(decodeXml(meta[1])) : "";
+  } catch {
+    return "";
+  }
+}
+async function fetchPodcastEpisodes(today) {
+  const response = await fetch(PODCAST_FEED_URL, { signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error("RSS de Ágora Sol respondió HTTP " + response.status);
+  const xml = await response.text();
+  const blocks = [...xml.matchAll(/<item\b[\s\S]*?<\/item>/gi)].map(match => match[0]);
+  const episodes = [];
+  for (const block of blocks) {
+    const title = xmlTag(block, "title");
+    const link = absoluteUrl(xmlTag(block, "link"));
+    const published = xmlTag(block, "pubDate") || xmlTag(block, "dc:date");
+    const fecha = madridDate(published);
+    if (!title || !link || !fecha) continue;
+    const age = (Date.parse(today + "T00:00:00Z") - Date.parse(fecha + "T00:00:00Z")) / 86400000;
+    if (age < 0 || age > 7) continue;
+    const description = xmlTag(block, "content:encoded") || xmlTag(block, "description");
+    let imagen = xmlAttribute(block, "itunes:image", "href") || xmlAttribute(block, "media:thumbnail", "url");
+    const mediaContent = xmlAttribute(block, "media:content", "url");
+    const mediaType = xmlAttribute(block, "media:content", "type");
+    if (!imagen && mediaContent && mediaType.startsWith("image/")) imagen = mediaContent;
+    if (!imagen) {
+      const enclosure = xmlAttribute(block, "enclosure", "url");
+      const enclosureType = xmlAttribute(block, "enclosure", "type");
+      if (enclosure && enclosureType.startsWith("image/")) imagen = enclosure;
+    }
+    if (!imagen) {
+      const imageTag = description.match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (imageTag) imagen = imageTag[1];
+    }
+    if (!imagen) imagen = await pagePreviewImage(link);
+    episodes.push({
+      tipo: "podcast",
+      titulo: title,
+      resumen: description.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 420),
+      fecha,
+      url: link,
+      imagen: absoluteUrl(imagen)
+    });
+  }
+  return episodes;
+}
+
 function isEligible(type, item, today) {
   if (!validDate(item.fecha)) return false;
   if (type === "concierto") return item.fecha >= today && String(item.ciudad || "").trim().toLocaleLowerCase("es") === "madrid";
@@ -103,6 +181,17 @@ async function main() {
   for (const [type, file] of Object.entries(FILES)) {
     oldItems[type] = parseJson(gitFile(beforeRef, file), file + " anterior");
     newItems[type] = parseJson(gitFile(AFTER, file), file + " actual");
+  }
+  try {
+    const rssEpisodes = await fetchPodcastEpisodes(madridToday());
+    const seen = new Set(newItems.difusion.map(item => keyFor("difusion", item)));
+    for (const episode of rssEpisodes) {
+      const key = keyFor("difusion", episode);
+      if (!seen.has(key)) { newItems.difusion.push(episode); seen.add(key); }
+    }
+    console.log("Episodios recientes detectados en el RSS: " + rssEpisodes.length);
+  } catch (error) {
+    console.warn("No se pudo consultar el RSS del podcast; continúo con el resto de novedades: " + error.message);
   }
   let state = { items: {} };
   try { state = JSON.parse(await readFile(STATE_PATH, "utf8")); if (!state.items || typeof state.items !== "object") state.items = {}; } catch {}
