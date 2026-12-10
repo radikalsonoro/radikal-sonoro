@@ -9,6 +9,7 @@ on:
       - "data/podcast.json"
       - "data/lanzamientos.json"
       - "data/programas.json"
+      - "data/difusion.json"
   workflow_dispatch:
 
 permissions:
