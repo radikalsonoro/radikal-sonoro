@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080808;color:#eeeae1;font:16px/1.7 Inter,Arial,sans-serif}.stripe{height:9px;background:repeating-linear-gradient(135deg,#d7192d 0 24px,#eeeae1 24px 27px,#080808 27px 48px)}header,main,footer{width:min(900px,calc(100% - 32px));margin:auto}header{padding:30px 0 22px;border-bottom:5px solid #d7192d}header a{color:#f4d52f;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.1em}.kicker{display:inline-block;margin-top:28px;padding:5px 9px;background:#d7192d;color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em}h1{margin:16px 0;color:#fff;font:900 clamp(42px,8vw,76px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;text-shadow:4px 4px #d7192d}main{padding:26px 0 48px}.intro{font-size:19px;font-weight:700;color:#f4d52f}.art-placeholder{display:flex;min-height:250px;aspect-ratio:16/7;align-items:center;justify-content:center;text-align:center;margin:24px auto;padding:25px;border:2px solid #eeeae1;box-shadow:7px 7px #d7192d;background:radial-gradient(ellipse at center,#292929 0,#111 55%,#080808 100%)}.art-placeholder span{font:900 clamp(34px,8vw,72px)/.95 Anton,Impact,sans-serif;color:#fff;text-shadow:3px 3px #d7192d}.listen{margin:30px 0;padding:20px;background:#171717;border-left:6px solid #d7192d}h2{margin:30px 0 12px;color:#f4d52f;font:900 30px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}p{margin:16px 0}.listen a{display:inline-block;margin-top:8px;padding:12px 16px;background:#d7192d;color:#fff;font-weight:800;text-decoration:none}.credits{margin-top:30px;padding:14px;border-left:6px solid #d7192d;background:#171717;color:#aaa;font-size:13px}.credits strong{color:#fff}footer{padding:20px 0 40px;border-top:1px solid #51483e;color:#aaa;font-size:12px}footer strong{color:#fff}
-</style></head>
+.language-switch{display:inline-flex;align-items:center;gap:3px;margin:12px 0;padding:3px;background:#171717;border:1px solid #6b6258}.language-button{min-width:38px;padding:7px 8px;background:transparent;color:#eeeae1;border:1px solid transparent;font:900 12px monospace;cursor:pointer}.language-button.is-active{background:#f4d52f;color:#111;border-color:#f4d52f}#google_translate_element{position:absolute!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important}.goog-te-banner-frame.skiptranslate{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}.goog-logo-link{display:none!important}</style></head>
 <body><div class="stripe"></div>
-<header><a href="/">← RADIKAL SONORO</a><div class="kicker">METALCORE · NUEVO SINGLE</div><h1>MONUMENT SHIFT lanza «Thoughts and Prayers»</h1></header>
+<header><a href="/">← RADIKAL SONORO</a><div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="language-button is-active" data-language="es" aria-pressed="true">ES</button><button type="button" class="language-button" data-language="en" aria-pressed="false">EN</button></div><div class="kicker">METALCORE · NUEVO SINGLE</div><h1>MONUMENT SHIFT lanza «Thoughts and Prayers»</h1></header>
 <main>
 <p class="intro">La banda finlandesa presenta un nuevo single a través de Inverse Records: una inmersión en las pesadillas de una mente atormentada y la lucha por escapar de ellas.</p>
 
@@ -25,4 +25,17 @@
 <h2>Escucha «Thoughts and Prayers»</h2>
 <section class="listen"><p>El nuevo single de Monument Shift ya está disponible en plataformas digitales.</p><a href="https://push.fm/fl/monument-shift-prayers" target="_blank" rel="noopener noreferrer">ESCUCHAR EL SINGLE ↗</a></section>
 <div class="credits"><strong>Fuente: RADIKAL SONORO</strong> · Información basada en el comunicado del lanzamiento difundido por Inverse Records.</div>
-</main><footer><strong>RADIKAL SONORO</strong> · Ruido independiente, cultura y actitud.</footer></body></html>
+</main><footer><strong>RADIKAL SONORO</strong> · Ruido independiente, cultura y actitud.</footer><div id="google_translate_element" aria-hidden="true"></div>
+<script>
+(function(){
+ var buttons=document.querySelectorAll(".language-button"),saved="es";
+ try{saved=localStorage.getItem("rs-language")||"es";}catch(e){}
+ function mark(lang){buttons.forEach(function(b){var active=b.getAttribute("data-language")===lang;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",active?"true":"false");});document.documentElement.lang=lang;}
+ function choose(lang){var combo=document.querySelector(".goog-te-combo");if(!combo)return false;combo.value=lang==="en"?"en":"";combo.dispatchEvent(new Event("change",{bubbles:true}));return true;}
+ function setLanguage(lang){lang=lang==="en"?"en":"es";try{localStorage.setItem("rs-language",lang);}catch(e){}mark(lang);if(lang==="es"){document.cookie="googtrans=/es/es; path=/";document.cookie="googtrans=/es/es; path=/; domain="+location.hostname;location.reload();return;}var n=0,t=setInterval(function(){n++;if(choose("en")||n>=40)clearInterval(t);},250);}
+ buttons.forEach(function(b){b.addEventListener("click",function(){setLanguage(b.getAttribute("data-language"));});});mark(saved);
+ window.googleTranslateElementInit=function(){if(!window.google||!google.translate)return;new google.translate.TranslateElement({pageLanguage:"es",includedLanguages:"en",autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},"google_translate_element");if(saved==="en"){var n=0,t=setInterval(function(){n++;if(choose("en")||n>=40)clearInterval(t);},250);}};
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+</body></html>
