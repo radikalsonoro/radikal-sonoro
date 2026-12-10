@@ -60,6 +60,7 @@ header .tagline{max-width:650px;margin:8px 170px 7px 0;color:#fff;font-size:11px
 nav{position:sticky;top:0;z-index:50;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;background:#080808;border-top:2px solid var(--paper);border-bottom:5px solid var(--red);padding:8px 12px;box-shadow:0 4px 0 #000}
 nav a{flex:0 1 auto;white-space:nowrap;padding:9px 13px;color:var(--paper);border:1px solid #51483e;text-decoration:none;font:900 16px/1 var(--display);letter-spacing:.055em;text-transform:uppercase;transition:background .15s,color .15s}
 nav a:hover,nav a.active{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-1px)}
+.language-switch{display:inline-flex;align-items:center;gap:3px;margin-left:5px;padding:3px;background:#171717;border:1px solid #6b6258}.language-button{min-width:38px;padding:7px 8px!important;background:transparent!important;color:var(--paper)!important;border:1px solid transparent!important;box-shadow:none!important;font:900 12px var(--mono)!important;cursor:pointer}.language-button.is-active{background:var(--yellow)!important;color:#111!important;border-color:var(--yellow)!important}.language-button:hover{background:var(--red)!important;color:#fff!important}#google_translate_element{position:absolute!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important}.goog-te-banner-frame.skiptranslate{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}.goog-logo-link{display:none!important}
 main{max-width:1440px;margin:0 auto;padding:0 22px 52px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
 .hero{display:none!important}
 .magazine-top{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.9fr);gap:16px;align-items:stretch;margin:18px 0 0}
@@ -642,7 +643,7 @@ footer{padding:20px 15px}
 </header>
 <nav aria-label="Navegación principal">
 <a class="active" href="#inicio">Inicio</a><a href="#radio">La radio</a><a href="#noticias">Noticias</a><a href="#lanzamientos">Lanzamientos</a><a href="#proximamente">Próximo programa</a><a href="#conciertos">Agenda</a><a href="#spotify">Podcasts</a><a href="#videos">Bandas libres</a><a href="#banda-del-mes">Banda del mes</a><a href="#quienes-somos">Quiénes somos</a><a href="#contacto">Contacto</a>
-<a class="app-nav-link" href="#app-radikal"><span aria-hidden="true">⬇</span> DESCARGA LA APP</a></nav>
+<a class="app-nav-link" href="#app-radikal"><span aria-hidden="true">⬇</span> DESCARGA LA APP</a><span class="language-switch" role="group" aria-label="Choose language"><button type="button" class="language-button is-active" data-language="es" aria-pressed="true">ES</button><button type="button" class="language-button" data-language="en" aria-pressed="false">EN</button></span></nav>
 <main>
 <div class="hero">
 <div class="hero-main"><div class="kicker">Radio libre · Cultura underground</div><h2>24 horas de música independiente</h2><p>Punk, hardcore, ska, metal y cultura alternativa. Una radio hecha por y para la escena.</p><a class="cta" href="#radio">▶ Escucha Radikal Sonoro</a></div>
@@ -1393,4 +1394,71 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
   });
 })();
 </script>
+<div id="google_translate_element" aria-hidden="true"></div>
+<script>
+/* Selector ES | EN. La traducción la realiza Google Translate sobre el contenido visible,
+   incluidas las noticias, agenda y fichas que se cargan dinámicamente. */
+(function(){
+  var buttons=document.querySelectorAll(".language-button");
+  var saved="es";
+  try{saved=localStorage.getItem("rs-language")||"es";}catch(e){}
+  function mark(lang){
+    buttons.forEach(function(button){
+      var active=button.getAttribute("data-language")===lang;
+      button.classList.toggle("is-active",active);
+      button.setAttribute("aria-pressed",active?"true":"false");
+    });
+    document.documentElement.lang=lang;
+  }
+  function selectGoogleLanguage(lang){
+    var combo=document.querySelector(".goog-te-combo");
+    if(!combo)return false;
+    combo.value=lang==="en"?"en":"";
+    combo.dispatchEvent(new Event("change",{bubbles:true}));
+    return true;
+  }
+  function setLanguage(lang){
+    lang=lang==="en"?"en":"es";
+    try{localStorage.setItem("rs-language",lang);}catch(e){}
+    mark(lang);
+    if(lang==="es"){
+      document.cookie="googtrans=/es/es; path=/";
+      document.cookie="googtrans=/es/es; path=/; domain="+location.hostname;
+      location.reload();
+      return;
+    }
+    var tries=0;
+    var timer=setInterval(function(){
+      tries++;
+      if(selectGoogleLanguage("en")||tries>=40)clearInterval(timer);
+    },250);
+  }
+  buttons.forEach(function(button){
+    button.addEventListener("click",function(){setLanguage(button.getAttribute("data-language"));});
+  });
+  mark(saved);
+  if(saved==="en"){
+    var tries=0,restore=setInterval(function(){
+      tries++;
+      if(selectGoogleLanguage("en")||tries>=40)clearInterval(restore);
+    },250);
+  }
+  window.googleTranslateElementInit=function(){
+    if(!window.google||!google.translate)return;
+    new google.translate.TranslateElement({
+      pageLanguage:"es",
+      includedLanguages:"en",
+      autoDisplay:false,
+      layout:google.translate.TranslateElement.InlineLayout.SIMPLE
+    },"google_translate_element");
+    if(saved==="en"){
+      var count=0,wait=setInterval(function(){
+        count++;
+        if(selectGoogleLanguage("en")||count>=40)clearInterval(wait);
+      },250);
+    }
+  };
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body></html>
