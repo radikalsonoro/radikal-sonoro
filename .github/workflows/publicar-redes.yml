@@ -6,9 +6,6 @@ on:
     paths:
       - "data/noticias.json"
       - "data/conciertos.json"
-      - "data/podcast.json"
-      - "data/lanzamientos.json"
-      - "data/programas.json"
       - "data/difusion.json"
   workflow_dispatch:
 
