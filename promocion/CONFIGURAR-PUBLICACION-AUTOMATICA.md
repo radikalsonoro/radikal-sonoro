@@ -17,7 +17,7 @@ Noticias, podcast, lanzamientos y otras actividades solo se publican si su fecha
 
 ## Cómo anunciar un podcast nuevo
 
-La web actual no tiene todavía un archivo estructurado de episodios; por eso, cuando se suba un episodio, hay que añadir una ficha a `data/difusion.json` en el mismo cambio. Ejemplo:
+El sistema consultará automáticamente cada día el RSS de Radikal Sonoro en Ágora Sol Radio. Si detecta un episodio publicado en los últimos 7 días, intentará obtener su imagen desde la portada del RSS o la vista previa de la página del episodio. Si no encuentra una imagen pública, no lo publicará. No hace falta introducir manualmente el episodio en `data/difusion.json` cuando el RSS lo detecta.\n\nPara episodios que no aparezcan en el RSS, o para publicar un programa especial, se puede añadir manualmente una ficha a `data/difusion.json`. Ejemplo:
 
 ```json
 [
