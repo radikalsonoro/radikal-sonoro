@@ -365,6 +365,7 @@ nav a.app-nav-link:hover,nav a.app-nav-link.active{background:var(--red);color:#
 #news-list li.featured-news .featured-credit{position:absolute;right:5px;bottom:5px;padding:3px 5px;background:#080808d9;color:#fff;font:8px "DM Mono",monospace}
 #news-list li.featured-news .featured-copy{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:25px 5px 8px 0}
 #news-list li.featured-news .news-tag{display:inline-block;margin:0 0 9px;padding:5px 8px;background:#d7192d;color:#fff;font:900 9px "DM Mono",monospace;letter-spacing:.09em}
+#news-list li.featured-news .featured-genre-sticker{display:inline-flex;align-self:flex-start;margin:0 0 10px;padding:6px 9px;background:#f4d52f;color:#080808;border:2px solid #080808;box-shadow:3px 3px #d7192d;font:900 10px/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-1deg)}
 #news-list li.featured-news>a{display:block;color:#fff;font-size:clamp(29px,3.6vw,46px);line-height:.92;text-shadow:2px 2px #d7192d}
 #news-list li.featured-news p,#news-list li.featured-news .small{color:#eee}
 #news-list li.featured-news .featured-summary{margin:10px 0 8px;font-size:13px;line-height:1.5}
@@ -1005,7 +1006,7 @@ async function loadNews(){
         visual.className="featured-visual";
         visual.style.cssText="display:flex;min-height:230px;align-items:center;justify-content:center;padding:22px;background:repeating-linear-gradient(135deg,#181818 0 5px,#080808 5px 12px);border:2px solid #d7192d";
         stamp.textContent="UNDEROATH · MADRID 2027";stamp.style.cssText="padding:12px;background:#d7192d;color:#fff;font:900 30px Anton,Impact,sans-serif;text-align:center";
-        visual.appendChild(stamp);copy.className="featured-copy";copy.appendChild(tag);copy.appendChild(a);copy.appendChild(summary);copy.appendChild(meta);
+        visual.appendChild(stamp);copy.className="featured-copy";copy.appendChild(tag);var genreSticker=document.createElement("span");genreSticker.className="featured-genre-sticker";genreSticker.textContent="POST-HARDCORE";copy.appendChild(genreSticker);copy.appendChild(a);copy.appendChild(summary);copy.appendChild(meta);
         cta.href=n.url;cta.target="_blank";cta.rel="noopener noreferrer";cta.className="featured-cta";cta.textContent="LEER NOTICIA COMPLETA ↗";copy.appendChild(cta);
         li.appendChild(visual);li.appendChild(copy);
       }else{li.appendChild(number);li.appendChild(tag);li.appendChild(a);li.appendChild(summary);li.appendChild(meta);}
