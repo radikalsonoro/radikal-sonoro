@@ -27,14 +27,55 @@
 <div class="credits"><strong>Fuente: RADIKAL SONORO</strong> · Información basada en el comunicado del lanzamiento difundido por Inverse Records.</div>
 </main><footer><strong>RADIKAL SONORO</strong> · Ruido independiente, cultura y actitud.</footer><div id="google_translate_element" aria-hidden="true"></div>
 <script>
+/* Selector ES | EN: guarda la preferencia y aplica el idioma mediante la cookie de Google Translate. */
 (function(){
- var buttons=document.querySelectorAll(".language-button"),saved="es";
- try{saved=localStorage.getItem("rs-language")||"es";}catch(e){}
- function mark(lang){buttons.forEach(function(b){var active=b.getAttribute("data-language")===lang;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",active?"true":"false");});document.documentElement.lang=lang;}
- function choose(lang){var combo=document.querySelector(".goog-te-combo");if(!combo)return false;combo.value=lang==="en"?"en":"";combo.dispatchEvent(new Event("change",{bubbles:true}));return true;}
- function setLanguage(lang){lang=lang==="en"?"en":"es";try{localStorage.setItem("rs-language",lang);}catch(e){}mark(lang);if(lang==="es"){document.cookie="googtrans=/es/es; path=/";document.cookie="googtrans=/es/es; path=/; domain="+location.hostname;location.reload();return;}var n=0,t=setInterval(function(){n++;if(choose("en")||n>=40)clearInterval(t);},250);}
- buttons.forEach(function(b){b.addEventListener("click",function(){setLanguage(b.getAttribute("data-language"));});});mark(saved);
- window.googleTranslateElementInit=function(){if(!window.google||!google.translate)return;new google.translate.TranslateElement({pageLanguage:"es",includedLanguages:"en",autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},"google_translate_element");if(saved==="en"){var n=0,t=setInterval(function(){n++;if(choose("en")||n>=40)clearInterval(t);},250);}};
+  var buttons=document.querySelectorAll(".language-button");
+  var saved="es";
+  try{saved=localStorage.getItem("rs-language")||"es";}catch(e){}
+  function mark(lang){
+    buttons.forEach(function(button){
+      var active=button.getAttribute("data-language")===lang;
+      button.classList.toggle("is-active",active);
+      button.setAttribute("aria-pressed",active?"true":"false");
+    });
+    document.documentElement.lang=lang;
+  }
+  function setTranslateCookie(lang){
+    var value="/es/"+(lang==="en"?"en":"es");
+    document.cookie="googtrans="+value+"; path=/; SameSite=Lax";
+    document.cookie="googtrans="+value+"; path=/; domain=radikalsonoro.es; SameSite=Lax";
+    document.cookie="googtrans="+value+"; path=/; domain=.radikalsonoro.es; SameSite=Lax";
+  }
+  function setLanguage(lang){
+    lang=lang==="en"?"en":"es";
+    try{localStorage.setItem("rs-language",lang);}catch(e){}
+    mark(lang);
+    setTranslateCookie(lang);
+    location.reload();
+  }
+  buttons.forEach(function(button){
+    button.addEventListener("click",function(){
+      setLanguage(button.getAttribute("data-language"));
+    });
+  });
+  mark(saved);
+  if(saved==="en"){
+    var cookie=document.cookie.split("; ").some(function(item){
+      return item==="googtrans=/es/en";
+    });
+    if(!cookie)setTranslateCookie("en");
+  }else{
+    setTranslateCookie("es");
+  }
+  window.googleTranslateElementInit=function(){
+    if(!window.google||!google.translate)return;
+    new google.translate.TranslateElement({
+      pageLanguage:"es",
+      includedLanguages:"en",
+      autoDisplay:false,
+      layout:google.translate.TranslateElement.InlineLayout.SIMPLE
+    },"google_translate_element");
+  };
 })();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
