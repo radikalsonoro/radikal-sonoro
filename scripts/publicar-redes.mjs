@@ -77,8 +77,8 @@ function captionFor(type, item) {
       `📰 ${item.titulo || "Nueva noticia"}`,
       item.resumen || "",
       `Lee la noticia: ${absoluteUrl(item.url)}`,
-      `#RadikalSonoro #${String(item.categoria || "Punk").replace(/[^\\p{L}\\p{N}]+/gu, "")}`
-    ].filter(Boolean).join("\\n\\n").slice(0, 2100);
+      `#RadikalSonoro #${String(item.categoria || "Punk").replace(/[^\p{L}\p{N}]+/gu, "")}`
+    ].filter(Boolean).join("\n\n").slice(0, 2100);
   }
   const time = item.hora ? ` · ${item.hora}` : "";
   const place = [item.sala, item.ciudad].filter(Boolean).join(", ");
@@ -87,7 +87,7 @@ function captionFor(type, item) {
     [item.fecha + time, place].filter(Boolean).join(" · "),
     `Información y entradas: ${absoluteUrl(item.url)}`,
     "#RadikalSonoro #Conciertos #Punk #Hardcore"
-  ].filter(Boolean).join("\\n\\n").slice(0, 2100);
+  ].filter(Boolean).join("\n\n").slice(0, 2100);
 }
 
 async function graphPost(path, fields) {
@@ -230,8 +230,8 @@ async function main() {
     state.items[key] = record;
   }
 
-  await writeFile(STATE_PATH, JSON.stringify(state, null, 2) + "\\n");
-  if (failures.length) throw new Error(failures.join("\\n"));
+  await writeFile(STATE_PATH, JSON.stringify(state, null, 2) + "\n");
+  if (failures.length) throw new Error(failures.join("\n"));
   console.log(`Proceso terminado. Novedades revisadas: ${additions.length}`);
 }
 
