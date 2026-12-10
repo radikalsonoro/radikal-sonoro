@@ -10,7 +10,7 @@ const EVENT_NAME = process.env.GITHUB_EVENT_NAME || "workflow_dispatch";
 const BEFORE = process.env.GITHUB_EVENT_BEFORE;
 const AFTER = process.env.GITHUB_SHA || "HEAD";
 const STATE_PATH = "data/social-publicaciones.json";
-const FILES = { noticia: "data/noticias.json", concierto: "data/conciertos.json", podcast: "data/podcast.json", lanzamiento: "data/lanzamientos.json", programa: "data/programas.json" };
+const FILES = { noticia: "data/noticias.json", concierto: "data/conciertos.json", podcast: "data/podcast.json", lanzamiento: "data/lanzamientos.json", difusion: "data/difusion.json" };
 
 function gitFile(ref, file) {
   try { return execFileSync("git", ["show", ref + ":" + file], { encoding: "utf8" }); }
