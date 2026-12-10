@@ -1397,8 +1397,7 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
 </script>
 <div id="google_translate_element" aria-hidden="true"></div>
 <script>
-/* Selector ES | EN. La traducción la realiza Google Translate sobre el contenido visible,
-   incluidas las noticias, agenda y fichas que se cargan dinámicamente. */
+/* Selector ES | EN: guarda la preferencia y aplica el idioma mediante la cookie de Google Translate. */
 (function(){
   var buttons=document.querySelectorAll(".language-button");
   var saved="es";
@@ -1411,38 +1410,32 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
     });
     document.documentElement.lang=lang;
   }
-  function selectGoogleLanguage(lang){
-    var combo=document.querySelector(".goog-te-combo");
-    if(!combo)return false;
-    combo.value=lang==="en"?"en":"";
-    combo.dispatchEvent(new Event("change",{bubbles:true}));
-    return true;
+  function setTranslateCookie(lang){
+    var value="/es/"+(lang==="en"?"en":"es");
+    document.cookie="googtrans="+value+"; path=/; SameSite=Lax";
+    document.cookie="googtrans="+value+"; path=/; domain=radikalsonoro.es; SameSite=Lax";
+    document.cookie="googtrans="+value+"; path=/; domain=.radikalsonoro.es; SameSite=Lax";
   }
   function setLanguage(lang){
     lang=lang==="en"?"en":"es";
     try{localStorage.setItem("rs-language",lang);}catch(e){}
     mark(lang);
-    if(lang==="es"){
-      document.cookie="googtrans=/es/es; path=/";
-      document.cookie="googtrans=/es/es; path=/; domain="+location.hostname;
-      location.reload();
-      return;
-    }
-    var tries=0;
-    var timer=setInterval(function(){
-      tries++;
-      if(selectGoogleLanguage("en")||tries>=40)clearInterval(timer);
-    },250);
+    setTranslateCookie(lang);
+    location.reload();
   }
   buttons.forEach(function(button){
-    button.addEventListener("click",function(){setLanguage(button.getAttribute("data-language"));});
+    button.addEventListener("click",function(){
+      setLanguage(button.getAttribute("data-language"));
+    });
   });
   mark(saved);
   if(saved==="en"){
-    var tries=0,restore=setInterval(function(){
-      tries++;
-      if(selectGoogleLanguage("en")||tries>=40)clearInterval(restore);
-    },250);
+    var cookie=document.cookie.split("; ").some(function(item){
+      return item==="googtrans=/es/en";
+    });
+    if(!cookie)setTranslateCookie("en");
+  }else{
+    setTranslateCookie("es");
   }
   window.googleTranslateElementInit=function(){
     if(!window.google||!google.translate)return;
@@ -1452,12 +1445,6 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
       autoDisplay:false,
       layout:google.translate.TranslateElement.InlineLayout.SIMPLE
     },"google_translate_element");
-    if(saved==="en"){
-      var count=0,wait=setInterval(function(){
-        count++;
-        if(selectGoogleLanguage("en")||count>=40)clearInterval(wait);
-      },250);
-    }
   };
 })();
 </script>
