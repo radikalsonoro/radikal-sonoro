@@ -107,7 +107,14 @@ async function main() {
   let state = { items: {} };
   try { state = JSON.parse(await readFile(STATE_PATH, "utf8")); if (!state.items || typeof state.items !== "object") state.items = {}; } catch {}
   const oldKeys = new Set(Object.entries(oldItems).flatMap(([type, items]) => items.map(item => keyFor(type, item))));
-  const additions = Object.entries(newItems).flatMap(([type, items]) => items.filter(item => !oldKeys.has(keyFor(type, item))).map(item => ({ type: normalizedType(type, item), item })));
+  const additions = Object.entries(newItems).flatMap(([source, items]) => items.filter(item => {
+    const key = keyFor(source, item);
+    const record = state.items[key];
+    if (!oldKeys.has(key)) return true;
+    if (!record) return false;
+    if (record.skipped && record.skipped.startsWith("Falta imagen pública")) return true;
+    return !record.skipped && (!record.facebookPostId || !record.instagramMediaId);
+  }).map(item => ({ type: normalizedType(source, item), item })));
   if (!additions.length) { console.log("No hay actividad nueva en este cambio."); return; }
   const today = madridToday();
   const failures = [];
