@@ -956,7 +956,7 @@ async function loadNews(){
     var now=Date.now(),cutoff=now-7*24*60*60*1000,seen=new Set();
     var items=source.filter(function(n){
       if(!n||!n.titulo||!n.url)return false;
-      var published=dateValue(n),pinned=/^(Underoath|DÜRÜM lanza «Francoland»)/i.test(n.titulo||"");
+      var published=dateValue(n),pinned=/^(Underoath|DÜRÜM lanza «Francoland»|The Interrupters presentan|Reincidentes y Kutxi Romero presentan|Los Fastidios presentan|Putakaska, Txintxes y Obsesión Fatal|Desastre presentan)/i.test(n.titulo||"");
       if(!published||((published<cutoff||published>now+24*60*60*1000)&&!pinned))return false;
       var key=n.url.split("?")[0];if(seen.has(key))return false;seen.add(key);
       return pinned||/punk|hardcore|ska|metal|oi!|street.?punk|thrash|deathcore|metalcore|grind|stoner|doom|post.?punk|rock alternativo/.test((n.titulo+" "+(n.resumen||"")+" "+(n.categoria||"")).toLowerCase());
