@@ -10,7 +10,7 @@ const EVENT_NAME = process.env.GITHUB_EVENT_NAME || "workflow_dispatch";
 const BEFORE = process.env.GITHUB_EVENT_BEFORE;
 const AFTER = process.env.GITHUB_SHA || "HEAD";
 const STATE_PATH = "data/social-publicaciones.json";
-const FILES = { noticia: "data/noticias.json", concierto: "data/conciertos.json", podcast: "data/podcast.json", lanzamiento: "data/lanzamientos.json", difusion: "data/difusion.json" };
+const FILES = { noticia: "data/noticias.json", concierto: "data/conciertos.json", difusion: "data/difusion.json" };
 
 function gitFile(ref, file) {
   try { return execFileSync("git", ["show", ref + ":" + file], { encoding: "utf8" }); }
@@ -95,7 +95,7 @@ async function main() {
   let state = { items: {} };
   try { state = JSON.parse(await readFile(STATE_PATH, "utf8")); if (!state.items || typeof state.items !== "object") state.items = {}; } catch {}
   const oldKeys = new Set(Object.entries(oldItems).flatMap(([type, items]) => items.map(item => keyFor(type, item))));
-  const additions = Object.entries(newItems).flatMap(([type, items]) => items.filter(item => !oldKeys.has(keyFor(type, item))).map(item => ({ type, item })));
+  const additions = Object.entries(newItems).flatMap(([type, items]) => items.filter(item => !oldKeys.has(keyFor(type, item))).map(item => ({ type: normalizedType(type, item), item })));
   if (!additions.length) { console.log("No hay actividad nueva en este cambio."); return; }
   const today = madridToday();
   const failures = [];
