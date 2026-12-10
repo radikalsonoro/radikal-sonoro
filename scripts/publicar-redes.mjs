@@ -20,9 +20,13 @@ function parseJson(text, label) {
   try { const value = JSON.parse(text); if (!Array.isArray(value)) throw new Error("se esperaba una lista"); return value; }
   catch (error) { throw new Error("No se pudo leer " + label + ": " + error.message); }
 }
+function normalizedType(type, item) {
+  return type === "difusion" ? String(item.tipo || "actividad").toLowerCase() : type;
+}
 function keyFor(type, item) {
+  const normalized = normalizedType(type, item);
   const identity = item.url || [item.fecha, item.titulo || item.evento || item.artistas || item.nombre].join("|");
-  return type + ":" + identity;
+  return normalized + ":" + identity;
 }
 function absoluteUrl(value) {
   if (!value) return "";
@@ -34,10 +38,18 @@ function madridToday() {
   const part = name => parts.find(item => item.type === name)?.value;
   return part("year") + "-" + part("month") + "-" + part("day");
 }
-function validDate(value) { return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + "T00:00:00Z")); }
+function validDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + "T00:00:00Z");
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
 function isEligible(type, item, today) {
   if (!validDate(item.fecha)) return false;
   if (type === "concierto") return item.fecha >= today && String(item.ciudad || "").trim().toLocaleLowerCase("es") === "madrid";
+  if (type === "programa") {
+    const daysUntil = (Date.parse(item.fecha + "T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 86400000;
+    return daysUntil >= 0 && daysUntil <= 14;
+  }
   const age = (Date.parse(today + "T00:00:00Z") - Date.parse(item.fecha + "T00:00:00Z")) / 86400000;
   return age >= 0 && age <= 7;
 }
@@ -50,9 +62,9 @@ function captionFor(type, item) {
     const place = [item.sala, item.ciudad].filter(Boolean).join(", ");
     return ["📍 " + title, [item.fecha + time, place].filter(Boolean).join(" · "), "Información y entradas: " + link, "#RadikalSonoro #Conciertos #Punk #Hardcore"].filter(Boolean).join("\n\n").slice(0, 2100);
   }
-  const labels = { noticia: "📰 NOTICIA", podcast: "🎙️ NUEVO PODCAST", lanzamiento: "💿 NUEVO LANZAMIENTO", programa: "📻 RADIKAL SONORO" };
-  const hashtag = type === "podcast" ? "#Podcast #RadioUnderground" : type === "lanzamiento" ? "#NuevosLanzamientos #Underground" : "#Punk #Hardcore #Ska #Metal";
-  return [labels[type] + " · " + title, summary, (type === "podcast" ? "Escúchalo: " : type === "lanzamiento" ? "Descúbrelo: " : "Entra en la web: ") + link, "#RadikalSonoro " + hashtag].filter(Boolean).join("\n\n").slice(0, 2100);
+  const labels = { noticia: "📰 NOTICIA", podcast: "🎙️ NUEVO PODCAST", lanzamiento: "💿 NUEVO LANZAMIENTO", programa: "📻 PRÓXIMO PROGRAMA", actividad: "⚡ NOVEDAD EN LA WEB" };
+  const hashtag = type === "podcast" ? "#Podcast #RadioUnderground" : type === "lanzamiento" ? "#NuevosLanzamientos #Underground" : type === "programa" ? "#RadioEnDirecto #AgoraSolRadio" : "#Punk #Hardcore #Ska #Metal";
+  return [(labels[type] || labels.actividad) + " · " + title, summary, (type === "podcast" ? "Escúchalo: " : type === "lanzamiento" ? "Descúbrelo: " : type === "programa" ? "Más información: " : "Entra en la web: ") + link, "#RadikalSonoro " + hashtag].filter(Boolean).join("\n\n").slice(0, 2100);
 }
 async function graphPost(path, fields) {
   const url = new URL("https://graph.facebook.com/" + API_VERSION + "/" + path);
