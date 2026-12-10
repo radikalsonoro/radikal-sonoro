@@ -1,6 +1,15 @@
 name: Validar automatización de redes
 
 on:
+  push:
+    branches: [promocion-radikal-sonoro]
+    paths:
+      - "scripts/publicar-redes.mjs"
+      - "data/noticias.json"
+      - "data/conciertos.json"
+      - "data/difusion.json"
+      - ".github/workflows/publicar-redes.yml"
+      - ".github/workflows/validar-difusion.yml"
   pull_request:
     branches: [main]
     paths:
