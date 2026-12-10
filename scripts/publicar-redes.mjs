@@ -10,6 +10,7 @@ const EVENT_NAME = process.env.GITHUB_EVENT_NAME || "workflow_dispatch";
 const BEFORE = process.env.GITHUB_EVENT_BEFORE;
 const AFTER = process.env.GITHUB_SHA || "HEAD";
 const STATE_PATH = "data/social-publicaciones.json";
+const NEWS_MAX_AGE_DAYS = 7;
 
 function gitFile(ref, file) {
   try {
@@ -37,10 +38,37 @@ function keyFor(type, item) {
 function absoluteUrl(value) {
   if (!value) return "";
   try {
-    return new URL(value, ROOT).toString();
+    const url = new URL(value, ROOT);
+    return url.protocol === "https:" ? url.toString() : "";
   } catch {
     return "";
   }
+}
+
+function madridToday() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Madrid",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+  const part = name => parts.find(item => item.type === name)?.value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+function isValidDate(value) {
+  return typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+    !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
+}
+
+function isEligible(type, item, today) {
+  if (!isValidDate(item.fecha)) return false;
+  if (type === "noticia") {
+    const ageDays = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${item.fecha}T00:00:00Z`)) / 86400000;
+    return ageDays >= 0 && ageDays <= NEWS_MAX_AGE_DAYS;
+  }
+  const city = String(item.ciudad || "").trim().toLocaleLowerCase("es");
+  return item.fecha >= today && city === "madrid";
 }
 
 function captionFor(type, item) {
@@ -49,18 +77,17 @@ function captionFor(type, item) {
       `📰 ${item.titulo || "Nueva noticia"}`,
       item.resumen || "",
       `Lee la noticia: ${absoluteUrl(item.url)}`,
-      "#RadikalSonoro #Punk #Hardcore #Ska #Metal"
-    ].filter(Boolean).join("\n\n").slice(0, 2100);
+      `#RadikalSonoro #${String(item.categoria || "Punk").replace(/[^\\p{L}\\p{N}]+/gu, "")}`
+    ].filter(Boolean).join("\\n\\n").slice(0, 2100);
   }
-  const date = item.fecha || "";
   const time = item.hora ? ` · ${item.hora}` : "";
   const place = [item.sala, item.ciudad].filter(Boolean).join(", ");
   return [
     `📍 ${item.evento || item.artistas || "Nuevo concierto"}`,
-    [date + time, place].filter(Boolean).join(" · "),
+    [item.fecha + time, place].filter(Boolean).join(" · "),
     `Información y entradas: ${absoluteUrl(item.url)}`,
     "#RadikalSonoro #Conciertos #Punk #Hardcore"
-  ].filter(Boolean).join("\n\n").slice(0, 2100);
+  ].filter(Boolean).join("\\n\\n").slice(0, 2100);
 }
 
 async function graphPost(path, fields) {
@@ -74,7 +101,7 @@ async function graphPost(path, fields) {
   return data;
 }
 
-async function publishFacebook(item, caption, imageUrl) {
+async function publishFacebook(caption, imageUrl) {
   const result = await graphPost(`${PAGE_ID}/photos`, {
     url: imageUrl,
     caption,
@@ -83,7 +110,7 @@ async function publishFacebook(item, caption, imageUrl) {
   return result.id;
 }
 
-async function publishInstagram(item, caption, imageUrl) {
+async function publishInstagram(caption, imageUrl) {
   const container = await graphPost(`${IG_USER_ID}/media`, {
     image_url: imageUrl,
     caption
@@ -93,14 +120,11 @@ async function publishInstagram(item, caption, imageUrl) {
   let ready = false;
   for (let attempt = 0; attempt < 18; attempt++) {
     const statusUrl = new URL(`https://graph.facebook.com/${API_VERSION}/${container.id}`);
-    statusUrl.search = new URLSearchParams({
-      fields: "status_code",
-      access_token: TOKEN
-    });
+    statusUrl.search = new URLSearchParams({ fields: "status_code", access_token: TOKEN });
     const response = await fetch(statusUrl);
     const status = await response.json().catch(() => ({}));
     if (!response.ok || status.error) {
-      throw new Error(status.error?.message || "No se pudo comprobar el estado de la publicación de Instagram");
+      throw new Error(status.error?.message || "No se pudo comprobar el estado de Instagram");
     }
     if (status.status_code === "FINISHED") {
       ready = true;
@@ -124,7 +148,8 @@ async function main() {
     throw new Error("Faltan secretos de Meta: META_ACCESS_TOKEN, META_PAGE_ID o META_IG_USER_ID.");
   }
 
-  const beforeRef = EVENT_NAME === "push" && BEFORE && !/^0+$/.test(BEFORE) ? BEFORE : "HEAD^";
+  // Los lanzamientos manuales no deben volver a recorrer el histórico.
+  const beforeRef = EVENT_NAME === "push" && BEFORE && !/^0+$/.test(BEFORE) ? BEFORE : AFTER;
   const oldNews = parseJson(gitFile(beforeRef, "data/noticias.json"), "noticias.json anterior");
   const oldEvents = parseJson(gitFile(beforeRef, "data/conciertos.json"), "conciertos.json anterior");
   const news = parseJson(gitFile(AFTER, "data/noticias.json"), "noticias.json actual");
@@ -152,31 +177,42 @@ async function main() {
     return;
   }
 
+  const today = madridToday();
   const failures = [];
   for (const entry of additions) {
     const { type, item } = entry;
     const key = keyFor(type, item);
     const record = state.items[key] || {};
+
+    if (!isEligible(type, item, today)) {
+      record.skipped = type === "noticia"
+        ? `Noticia fuera de la ventana de ${NEWS_MAX_AGE_DAYS} días o con fecha inválida.`
+        : "Concierto pasado, fuera de Madrid o con fecha inválida.";
+      state.items[key] = record;
+      console.log(`Omitido por fecha/ubicación: ${key}`);
+      continue;
+    }
+
     const imageUrl = absoluteUrl(type === "noticia" ? item.imagen : item.cartel);
     const contentUrl = absoluteUrl(item.url);
-
-    if (!imageUrl || !/^https:\/\//i.test(imageUrl)) {
+    if (!imageUrl) {
       record.skipped = "No tiene una imagen pública HTTPS; no se publica.";
       state.items[key] = record;
       console.log(`Omitido sin imagen válida: ${key}`);
       continue;
     }
     if (!contentUrl) {
-      record.skipped = "No tiene un enlace válido.";
+      record.skipped = "No tiene un enlace HTTPS válido.";
       state.items[key] = record;
-      console.log(`Omitido sin enlace: ${key}`);
+      console.log(`Omitido sin enlace válido: ${key}`);
       continue;
     }
 
+    delete record.skipped;
     const caption = captionFor(type, item);
     if (!record.facebookPostId) {
       try {
-        record.facebookPostId = await publishFacebook(item, caption, imageUrl);
+        record.facebookPostId = await publishFacebook(caption, imageUrl);
         console.log(`Facebook publicado: ${key}`);
       } catch (error) {
         failures.push(`Facebook · ${key}: ${error.message}`);
@@ -184,7 +220,7 @@ async function main() {
     }
     if (!record.instagramMediaId) {
       try {
-        record.instagramMediaId = await publishInstagram(item, caption, imageUrl);
+        record.instagramMediaId = await publishInstagram(caption, imageUrl);
         console.log(`Instagram publicado: ${key}`);
       } catch (error) {
         failures.push(`Instagram · ${key}: ${error.message}`);
@@ -194,8 +230,8 @@ async function main() {
     state.items[key] = record;
   }
 
-  await writeFile(STATE_PATH, JSON.stringify(state, null, 2) + "\n");
-  if (failures.length) throw new Error(failures.join("\n"));
+  await writeFile(STATE_PATH, JSON.stringify(state, null, 2) + "\\n");
+  if (failures.length) throw new Error(failures.join("\\n"));
   console.log(`Proceso terminado. Novedades revisadas: ${additions.length}`);
 }
 
