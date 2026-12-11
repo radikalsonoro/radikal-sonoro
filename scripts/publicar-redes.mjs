@@ -199,10 +199,14 @@ async function main() {
   const additions = Object.entries(newItems).flatMap(([source, items]) => items.filter(item => {
     const key = keyFor(source, item);
     const record = state.items[key];
-    if (!oldKeys.has(key)) return true;
-    if (!record) return false;
-    if (record.skipped && record.skipped.startsWith("Falta imagen pública")) return true;
-    return !record.skipped && (!record.facebookPostId || !record.instagramMediaId);
+    // El registro persistente tiene prioridad sobre la comparación entre commits.
+    // Es esencial para episodios RSS: se vuelven a detectar cada día aunque no
+    // formen parte de data/difusion.json, pero nunca deben republicarse.
+    if (record) {
+      if (record.skipped && record.skipped.startsWith("Falta imagen pública")) return true;
+      return !record.skipped && (!record.facebookPostId || !record.instagramMediaId);
+    }
+    return !oldKeys.has(key);
   }).map(item => ({ type: normalizedType(source, item), item })));
   if (!additions.length) { console.log("No hay actividad nueva en este cambio."); return; }
   const today = madridToday();
