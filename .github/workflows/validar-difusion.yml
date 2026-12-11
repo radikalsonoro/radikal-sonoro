@@ -1,0 +1,43 @@
+name: Validar automatización de redes
+
+on:
+  push:
+    branches: [promocion-radikal-sonoro]
+    paths:
+      - "scripts/publicar-redes.mjs"
+      - "data/noticias.json"
+      - "data/conciertos.json"
+      - "data/difusion.json"
+      - ".github/workflows/publicar-redes.yml"
+      - ".github/workflows/validar-difusion.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/publicar-redes.mjs"
+      - "data/noticias.json"
+      - "data/conciertos.json"
+      - "data/difusion.json"
+      - ".github/workflows/publicar-redes.yml"
+      - ".github/workflows/validar-difusion.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Comprobar sintaxis del publicador
+        run: node --check scripts/publicar-redes.mjs
+
+      - name: Validar los registros JSON
+        run: |
+          node -e "for (const file of ['data/noticias.json','data/conciertos.json','data/difusion.json']) { const value = JSON.parse(require('node:fs').readFileSync(file, 'utf8')); if (!Array.isArray(value)) throw new Error(file + ' debe contener una lista'); console.log(file + ': OK (' + value.length + ' registros)'); }"

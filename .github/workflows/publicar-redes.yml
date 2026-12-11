@@ -1,0 +1,63 @@
+name: Publicar novedades en Instagram y Facebook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/noticias.json"
+      - "data/conciertos.json"
+      - "data/difusion.json"
+  schedule:
+    - cron: "15 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radikal-sonoro-publicacion-redes
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar la web
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Publicar novedades nuevas
+        id: publicar
+        continue-on-error: true
+        run: node scripts/publicar-redes.mjs
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
+          META_GRAPH_API_VERSION: "v27.0"
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+
+      - name: Guardar el registro para evitar duplicados
+        if: always()
+        run: |
+          if [ -f data/social-publicaciones.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/social-publicaciones.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: registra publicaciones en redes"
+              git push
+            fi
+          fi
+
+      - name: Marcar el flujo como fallido si hubo errores
+        if: steps.publicar.outcome == 'failure'
+        run: exit 1
