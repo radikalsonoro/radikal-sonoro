@@ -1,0 +1,67 @@
+name: Actualizar feed RSS
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/noticias.json'
+      - '.github/workflows/actualizar-rss.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-rss:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Generar feed RSS desde las noticias publicadas
+        run: |
+          python - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+          from email.utils import format_datetime
+          from pathlib import Path
+          from urllib.parse import urljoin
+
+          base = 'https://radikalsonoro.es/'
+          data = json.loads(Path('data/noticias.json').read_text(encoding='utf-8'))
+          rss = ET.Element('rss', {'version': '2.0', 'xmlns:media': 'http://search.yahoo.com/mrss/'})
+          channel = ET.SubElement(rss, 'channel')
+          for tag, value in [
+              ('title', 'Radikal Sonoro · Noticias'),
+              ('link', base),
+              ('description', 'Últimas noticias de punk, hardcore, ska, Oi!, metal y cultura underground.'),
+              ('language', 'es'),
+              ('lastBuildDate', format_datetime(datetime.now(timezone.utc)))
+          ]:
+              ET.SubElement(channel, tag).text = value
+          for item in data[:30]:
+              if not item.get('titulo') or not item.get('url'):
+                  continue
+              link = urljoin(base, item['url'])
+              node = ET.SubElement(channel, 'item')
+              ET.SubElement(node, 'title').text = item['titulo']
+              ET.SubElement(node, 'link').text = link
+              ET.SubElement(node, 'guid', {'isPermaLink': 'true'}).text = link
+              ET.SubElement(node, 'description').text = item.get('resumen', '')
+              raw_date = item.get('fecha', '')
+              try:
+                  dt = datetime.strptime(raw_date, '%Y-%m-%d').replace(tzinfo=timezone.utc)
+              except ValueError:
+                  dt = datetime.now(timezone.utc)
+              ET.SubElement(node, 'pubDate').text = format_datetime(dt)
+              if item.get('categoria'):
+                  ET.SubElement(node, 'category').text = item['categoria']
+              if item.get('imagen'):
+                  ET.SubElement(node, '{http://search.yahoo.com/mrss/}content', {'url': item['imagen'], 'medium': 'image'})
+          ET.indent(rss, space='  ')
+          Path('feed.xml').write_bytes(ET.tostring(rss, encoding='utf-8', xml_declaration=True))
+          PY
+      - name: Guardar feed actualizado
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add feed.xml
+          git diff --cached --quiet || git commit -m 'Actualizar feed RSS de noticias'
+          git push
