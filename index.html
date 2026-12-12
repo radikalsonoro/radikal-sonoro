@@ -602,6 +602,63 @@ footer{padding:20px 15px}
   .magazine-top{grid-template-columns:minmax(0,1.5fr) minmax(440px,.9fr)}
   #conciertos .venue-events{gap:14px}
 }
+
+/* FASE 2 · Ajustes finales mobile-first: neutraliza reglas antiguas que se solapaban */
+@media (max-width:680px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  nav{position:sticky;top:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:6px;overflow:visible;padding:7px 9px}
+  nav .nav-toggle{display:flex;width:100%;min-height:44px;align-items:center;justify-content:center}
+  nav .nav-links{display:none;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}
+  nav.is-expanded .nav-links{display:grid}
+  nav .nav-links a{display:flex;min-width:0;min-height:44px;align-items:center;justify-content:center;padding:9px 6px;font-size:15px;line-height:1.12;white-space:normal;text-align:center}
+  nav .nav-links a.app-nav-link{grid-column:1/-1;min-height:46px}
+  nav .language-note{align-self:center;margin:0;padding:5px 9px}
+  header{min-height:150px;height:auto;padding:16px 10px 16px 82px}
+  header .logo{left:9px;top:12px;width:62px;height:62px}
+  header .logo img{width:100%;height:100%}
+  header h1{max-width:100%;font-size:clamp(37px,10vw,54px);line-height:.9;overflow-wrap:anywhere}
+  header .tagline{max-width:100%;font-size:8px;line-height:1.35;letter-spacing:.045em}
+  main{display:block;width:100%;max-width:100%;padding:0 9px 30px}
+  .magazine-top{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+  .magazine-left{display:contents}
+  .magazine-bottom{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+  main>section,.magazine-top section{width:100%;min-width:0;margin:12px 0;padding:14px}
+  #radio .radio-grid{grid-template-columns:minmax(0,1fr)}
+  #radio .radio-card{min-width:0;padding:13px}
+  #radio .radio-card+.radio-card{border-left:0;border-top:1px solid #655}
+  #radio audio,#radio iframe{display:block;width:100%;max-width:100%}
+  #zeno-desktop-player{display:none!important}
+  #radio #play{display:inline-flex!important;min-height:44px}
+  #conciertos{width:100%;padding:13px}
+  #conciertos .venue-events{grid-template-columns:minmax(0,1fr);gap:12px}
+  #conciertos .concert-card{display:grid;grid-template-columns:minmax(104px,36%) minmax(0,1fr);grid-template-rows:1fr;min-width:0;min-height:160px}
+  #conciertos .concert-poster-link{display:block;min-width:0;min-height:160px;height:100%;padding:4px}
+  #conciertos .concert-poster{display:block;width:100%;height:100%;min-height:152px;max-height:230px;object-fit:contain}
+  #conciertos .concert-card-body{min-width:0;padding:10px;gap:6px}
+  #conciertos .concert-card-body>a:not(.concert-more){font-size:clamp(18px,5.4vw,23px);line-height:1;overflow-wrap:anywhere}
+  #conciertos .concert-card-body .small{font-size:10px;overflow-wrap:anywhere}
+  #conciertos .concert-more,button,.chip,.cta{min-height:42px}
+  #proximamente .program-promo,#proximamente .upcoming-feature{grid-template-columns:minmax(0,1fr);gap:14px}
+  #proximamente .program-promo-actions{width:100%;align-items:stretch;flex-direction:column}
+  #proximamente .program-promo-actions a{width:100%;text-align:center}
+  #noticias,#spotify,#videos,#banda-del-mes,#lanzamientos,#quienes-somos,#contacto{min-width:0;width:100%}
+  #news-list li>a{font-size:clamp(20px,6vw,27px);line-height:1.05;overflow-wrap:anywhere}
+  #lanzamientos .launch-grid{grid-template-columns:minmax(0,1fr)}
+  #contacto input,#contacto textarea,#contacto select,form input,form textarea,form select{width:100%;max-width:100%;min-width:0}
+  #flyer-weekly-popup{padding:10px}
+  #flyer-weekly-popup .flyer-popup-card{width:min(94vw,420px);max-height:88vh;padding:8px}
+  #flyer-weekly-popup img{max-height:72vh;object-fit:contain}
+}
+@media (max-width:390px){
+  nav .nav-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav .nav-links a{font-size:13px;padding:8px 4px}
+  header{padding-left:75px}
+  header h1{font-size:clamp(34px,9.5vw,39px)}
+  #conciertos .concert-card{grid-template-columns:minmax(92px,34%) minmax(0,1fr)}
+  #conciertos .concert-card-body{padding:8px}
+  #conciertos .concert-card-body>a:not(.concert-more){font-size:18px}
+}
+
 </style>
 
 <!-- Google Analytics 4 · Radikal Sonoro -->
