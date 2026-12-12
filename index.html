@@ -659,16 +659,37 @@ footer{padding:20px 15px}
   #conciertos .concert-card-body>a:not(.concert-more){font-size:18px}
 }
 
+
+/* FASE 3 · Privacidad y consentimiento */
+.privacy-consent{display:flex!important;align-items:flex-start;gap:9px;margin:12px 0!important;padding:10px;background:#fff3c4;color:#171411!important;border-left:5px solid var(--red);font-size:12px!important;line-height:1.45}
+.privacy-consent input{flex:0 0 20px;width:20px!important;height:20px;margin:0!important;accent-color:var(--red)}
+.privacy-consent a{color:#9e1020;font-weight:800}
+.legal-footer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;font:700 11px var(--mono);letter-spacing:0}
+.legal-footer-links a{color:var(--yellow);text-decoration:underline}
+.legal-footer-links button{min-height:32px;padding:6px 9px;font-size:10px}
+.cookie-consent{position:fixed;z-index:2147483646;left:14px;right:14px;bottom:14px;max-width:980px;margin:0 auto;padding:16px;background:#f0ece3;color:#090909;border:3px solid #d7192d;border-left:9px solid #d7192d;box-shadow:7px 7px #000;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.cookie-consent[hidden]{display:none!important}
+.cookie-consent-copy{min-width:0}.cookie-consent-copy strong{font:900 22px Anton,'Barlow Condensed',sans-serif;text-transform:uppercase}
+.cookie-consent-copy p{margin:5px 0 0;font:12px/1.5 Inter,Arial,sans-serif}
+.cookie-consent-copy a{color:#a10e20;font-weight:800}
+.cookie-consent-actions{display:flex;flex-wrap:wrap;gap:8px;flex:0 0 auto}
+.cookie-consent-actions button{min-height:42px}
+@media(max-width:640px){.cookie-consent{left:8px;right:8px;bottom:8px;display:block;padding:13px}.cookie-consent-actions{margin-top:12px}.cookie-consent-actions button{flex:1;min-width:0;padding:9px 7px;font-size:10px}}
+
 </style>
 
 <!-- Google Analytics 4 · Radikal Sonoro -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VYL8XSD55M"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VYL8XSD55M');
-  document.addEventListener('DOMContentLoaded', function () {
+  function loadRadikalAnalytics(){
+    if(window.radikalAnalyticsLoaded)return;
+    window.radikalAnalyticsLoaded=true;
+    var tag=document.createElement("script");tag.async=true;tag.src="https://www.googletagmanager.com/gtag/js?id=G-VYL8XSD55M";document.head.appendChild(tag);
+    gtag("js",new Date());gtag("config","G-VYL8XSD55M");
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    try{if(localStorage.getItem("rs-cookie-analytics")==="accepted")loadRadikalAnalytics();}catch(e){}
     var radio = document.getElementById('audio');
     if (radio) {
       radio.addEventListener('play', function () {
@@ -704,7 +725,7 @@ footer{padding:20px 15px}
 </header>
 <nav aria-label="Navegación principal">
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-links">☰ MENÚ</button><div class="nav-links" id="primary-nav-links">
-<a href="#inicio">Inicio</a><a href="#radio">La radio</a><a href="#noticias">Noticias</a><a href="#lanzamientos">Lanzamientos</a><a href="#proximamente">Próximo programa</a><a href="#conciertos">Agenda</a><a href="#spotify">Podcasts</a><a href="#videos">Bandas libres</a><a href="#banda-del-mes">Banda del mes</a><a href="#quienes-somos">Quiénes somos</a><a href="#contacto">Contacto</a>
+<a href="#inicio">Inicio</a><a href="#radio">La radio</a><a href="#proximamente">Próximo programa</a><a href="#conciertos">Agenda</a><a href="#noticias">Noticias</a><a href="#lanzamientos">Lanzamientos</a><a href="#spotify">Podcasts</a><a href="#banda-del-mes">Banda del mes</a><a href="#videos">Bandas libres</a><a href="#quienes-somos">Quiénes somos</a><a href="#contacto">Contacto</a>
 <a class="app-nav-link" href="#app-radikal"><span aria-hidden="true">⬇</span> DESCARGA LA APP</a></div><span class="language-note" aria-label="Idioma de la web">ESPAÑOL</span></nav>
 <main>
 <div class="hero">
@@ -779,7 +800,7 @@ footer{padding:20px 15px}
 <button class="concert-submit-open" id="open-concert-form" type="button">＋ PUBLICAR CONCIERTO</button>
 <dialog id="concert-dialog" aria-labelledby="concert-dialog-title">
   <div class="concert-dialog-head"><h3 id="concert-dialog-title">PUBLICA TU CONCIERTO</h3><button class="concert-dialog-close" id="close-concert-form" type="button" aria-label="Cerrar">✕</button></div>
-  <form class="box" id="concert-form" name="concert-form" method="POST" action="https://formsubmit.co/radikalsonororadio@gmail.com" enctype="multipart/form-data"><input type="hidden" name="_subject" value="Nuevo concierto propuesto · Radikal Sonoro"><input type="hidden" name="_autoresponse" value="¡Hola! Gracias por enviar tu propuesta a Radikal Sonoro. Hemos recibido correctamente la información y el cartel de tu concierto. Nuestro equipo revisará los datos y, si cumple nuestros criterios editoriales, lo incorporará a nuestra agenda. Antes de publicar, comprobamos que la fecha y el año sean correctos. Si recibimos una fecha pasada o un año dudoso (por ejemplo, 2007), no publicaremos el concierto hasta contactar con el remitente y confirmar si es un error o una fecha histórica. Damos visibilidad a la escena punk, hardcore, Oi!, ska, metal y underground. ¡Gracias por apoyar la escena independiente! RADIKAL SONORO · Radio, música y cultura underground · https://radikalsonoro.es/"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://radikalsonoro.es/gracias.html"><input type="hidden" name="_url" value="https://radikalsonoro.es/"><input type="text" name="_honey" style="display:none"><label>Grupo o artista *<input name="grupo" required></label><label>Nombre del concierto o festival *<input name="evento" required></label><div class="formrow"><label>Fecha *<input type="date" name="fecha" required></label><label>Hora<input type="time" name="hora"></label></div><p class="small concert-date-notice"><strong>IMPORTANTE:</strong> revisa bien el día, mes y año. Las fechas pasadas o los años dudosos (por ejemplo, 2007) quedarán pendientes de confirmación y no se publicarán hasta verificar los datos. Si querías indicar 2027, corrige el año antes de enviar.</p><label>Sala o recinto *<input name="sala" required></label><div class="formrow"><label>Ciudad *<input name="ciudad" required></label><label>País<input name="pais"></label></div><label>Estilo musical<input name="estilo" placeholder="Punk, hardcore, ska, metal…"></label><label>Precio de entrada<input name="precio"></label><label>Enlace de entradas o evento<input type="url" name="enlace" placeholder="https://…"></label><label>Cartel oficial del concierto *<input type="file" name="attachment" accept="image/*" required></label><label>Información adicional<textarea name="info" rows="4"></textarea></label><label>Correo de contacto<input type="email" name="email" required></label><button class="chip" type="submit">Enviar concierto</button><p class="small" id="concert-msg" role="status">Se abrirá tu correo para enviar los datos a Radikal Sonoro. El cartel oficial es obligatorio para publicar el concierto.</p></form>
+  <form class="box" id="concert-form" name="concert-form" method="POST" action="https://formsubmit.co/radikalsonororadio@gmail.com" enctype="multipart/form-data"><input type="hidden" name="_subject" value="Nuevo concierto propuesto · Radikal Sonoro"><input type="hidden" name="_autoresponse" value="¡Hola! Gracias por enviar tu propuesta a Radikal Sonoro. Hemos recibido correctamente la información y el cartel de tu concierto. Nuestro equipo revisará los datos y, si cumple nuestros criterios editoriales, lo incorporará a nuestra agenda. Antes de publicar, comprobamos que la fecha y el año sean correctos. Si recibimos una fecha pasada o un año dudoso (por ejemplo, 2007), no publicaremos el concierto hasta contactar con el remitente y confirmar si es un error o una fecha histórica. Damos visibilidad a la escena punk, hardcore, Oi!, ska, metal y underground. ¡Gracias por apoyar la escena independiente! RADIKAL SONORO · Radio, música y cultura underground · https://radikalsonoro.es/"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://radikalsonoro.es/gracias.html"><input type="hidden" name="_url" value="https://radikalsonoro.es/"><input type="text" name="_honey" style="display:none"><label>Grupo o artista *<input name="grupo" required></label><label>Nombre del concierto o festival *<input name="evento" required></label><div class="formrow"><label>Fecha *<input type="date" name="fecha" required></label><label>Hora<input type="time" name="hora"></label></div><p class="small concert-date-notice"><strong>IMPORTANTE:</strong> revisa bien el día, mes y año. Las fechas pasadas o los años dudosos (por ejemplo, 2007) quedarán pendientes de confirmación y no se publicarán hasta verificar los datos. Si querías indicar 2027, corrige el año antes de enviar.</p><label>Sala o recinto *<input name="sala" required></label><div class="formrow"><label>Ciudad *<input name="ciudad" required></label><label>País<input name="pais"></label></div><label>Estilo musical<input name="estilo" placeholder="Punk, hardcore, ska, metal…"></label><label>Precio de entrada<input name="precio"></label><label>Enlace de entradas o evento<input type="url" name="enlace" placeholder="https://…"></label><label>Cartel oficial del concierto *<input type="file" name="attachment" accept="image/*" required></label><label>Información adicional<textarea name="info" rows="4"></textarea></label><label>Correo de contacto<input type="email" name="email" required></label><label class="privacy-consent"><input type="checkbox" name="consentimiento_privacidad" value="Acepto la política de privacidad" required> He leído y acepto la <a href="/legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>. *</label><button class="chip" type="submit">Enviar concierto</button><p class="small" id="concert-msg" role="status">Se abrirá tu correo para enviar los datos a Radikal Sonoro. El cartel oficial es obligatorio para publicar el concierto.</p></form>
 </dialog></section>
 <section id="lanzamientos" aria-labelledby="lanzamientos-title">
 <div class="section-head"><h2 id="lanzamientos-title">Lanzamientos</h2><small>Punk · Metal · Ska · Hardcore · Oi!</small></div>
@@ -844,7 +865,7 @@ footer{padding:20px 15px}
 <label>Contacto (email o red social) *<input type="text" name="Contacto" required></label>
 <label>Información adicional<textarea name="Información adicional" rows="3" placeholder="Sello, descripción, créditos, etc."></textarea></label>
 <label>Portada o material promocional (opcional)<input type="file" name="attachment" accept="image/*,.pdf"></label>
-<button class="launch-send" type="submit">＋ ENVIAR LANZAMIENTO</button>
+<label class="privacy-consent"><input type="checkbox" name="consentimiento_privacidad" value="Acepto la política de privacidad" required> He leído y acepto la <a href="/legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>. *</label><button class="launch-send" type="submit">＋ ENVIAR LANZAMIENTO</button>
 <p class="launch-form-note">Revisaremos la información antes de publicar. Enviar una propuesta no garantiza su inclusión.</p>
 </form>
 </div>
@@ -923,9 +944,10 @@ footer{padding:20px 15px}
 </div>
 </section>
 <section id="spotify"><div class="section-head"><h2>Podcasts</h2><small>Programas · Sesiones · Archivo</small></div><div class="spot" id="sbox"></div><p class="small">Escucha y sigue los programas de Radikal Sonoro en Spotify.</p><div class="box" style="margin-top:14px"><strong style="font:800 25px Barlow Condensed;text-transform:uppercase">Radikal Sonoro en Ágora Sol Radio</strong><p class="small">Aquí puedes escuchar los podcasts de nuestros programas emitidos en Ágora Sol Radio.</p><a class="chip" href="https://www.agorasolradio.org/podcast/radikalsonoro/" target="_blank" rel="noopener noreferrer">▶ Escuchar podcasts en Ágora Sol ↗</a></div></section>
-<section id="contacto"><div class="section-head"><h2>Contacto y redes</h2><small>Estamos al otro lado</small></div><div class="box"><p><strong>¿Tienes una noticia, propones una entrevista o quieres presentar un especial?</strong></p><p class="small">Rellena el formulario y tu mensaje llegará directamente al equipo de Radikal Sonoro. No necesitas abrir ninguna aplicación de correo.</p><form id="contact-form" action="https://formsubmit.co/radikalsonororadio@gmail.com" method="POST" enctype="multipart/form-data"><input type="hidden" name="_subject" value="Nuevo mensaje · Radikal Sonoro"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://radikalsonoro.es/gracias.html"><input type="text" name="_honey" style="display:none"><label>¿Qué quieres proponernos? *<select name="tipo" required><option value="">Selecciona una opción</option><option>Enviar una noticia</option><option>Proponer una entrevista</option><option>Proponer un programa especial</option><option>Otra colaboración</option></select></label><div class="formrow"><label>Nombre o banda *<input name="nombre" required></label><label>Tu correo *<input type="email" name="email" required></label></div><label>Asunto *<input name="asunto" required></label><label>Cuéntanos la propuesta *<textarea name="mensaje" rows="5" required placeholder="Información, enlaces, fechas y cualquier detalle importante…"></textarea></label><label>Adjuntar fotos, cartel o dossier (opcional)<input type="file" name="adjunto" accept="image/*,.pdf"></label><button class="chip" type="submit">Enviar propuesta</button><p class="small">El envío se realiza desde la web. Puedes adjuntar imágenes o un PDF (límite total de 10 MB).</p></form><ul class="list" id="contactlist"></ul><div class="socials" id="redes"></div></div></section>
+<section id="contacto"><div class="section-head"><h2>Contacto y redes</h2><small>Estamos al otro lado</small></div><div class="box"><p><strong>¿Tienes una noticia, propones una entrevista o quieres presentar un especial?</strong></p><p class="small">Rellena el formulario y tu mensaje llegará directamente al equipo de Radikal Sonoro. No necesitas abrir ninguna aplicación de correo.</p><form id="contact-form" action="https://formsubmit.co/radikalsonororadio@gmail.com" method="POST" enctype="multipart/form-data"><input type="hidden" name="_subject" value="Nuevo mensaje · Radikal Sonoro"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://radikalsonoro.es/gracias.html"><input type="text" name="_honey" style="display:none"><label>¿Qué quieres proponernos? *<select name="tipo" required><option value="">Selecciona una opción</option><option>Enviar una noticia</option><option>Proponer una entrevista</option><option>Proponer un programa especial</option><option>Otra colaboración</option></select></label><div class="formrow"><label>Nombre o banda *<input name="nombre" required></label><label>Tu correo *<input type="email" name="email" required></label></div><label>Asunto *<input name="asunto" required></label><label>Cuéntanos la propuesta *<textarea name="mensaje" rows="5" required placeholder="Información, enlaces, fechas y cualquier detalle importante…"></textarea></label><label>Adjuntar fotos, cartel o dossier (opcional)<input type="file" name="adjunto" accept="image/*,.pdf"></label><label class="privacy-consent"><input type="checkbox" name="consentimiento_privacidad" value="Acepto la política de privacidad" required> He leído y acepto la <a href="/legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>. *</label><button class="chip" type="submit">Enviar propuesta</button><p class="small">El envío se realiza desde la web. Puedes adjuntar imágenes o un PDF (límite total de 10 MB).</p></form><ul class="list" id="contactlist"></ul><div class="socials" id="redes"></div></div></section>
 </main>
-<footer>RADIKAL SONORO RADIO SHOW · HECHO POR LA ESCENA, PARA LA ESCENA.</footer>
+<footer>RADIKAL SONORO RADIO SHOW · HECHO POR LA ESCENA, PARA LA ESCENA.<div class="legal-footer-links"><a href="/legal.html#aviso-legal">Aviso legal</a><a href="/legal.html#privacidad">Privacidad</a><a href="/legal.html#cookies">Cookies</a><button type="button" id="cookie-settings">Preferencias de cookies</button></div></footer>
+<div id="cookie-consent" class="cookie-consent" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden><div class="cookie-consent-copy"><strong id="cookie-title">Tu privacidad importa</strong><p>Usamos cookies técnicas necesarias para el funcionamiento de la web. Google Analytics solo se activará si aceptas las cookies de analítica. Puedes consultar la <a href="/legal.html#cookies">política de cookies</a>.</p></div><div class="cookie-consent-actions"><button type="button" id="cookie-reject">Rechazar analítica</button><button type="button" id="cookie-accept">Aceptar analítica</button></div></div>
 <script>
 
 /* Aplicación instalable Radikal Sonoro */
@@ -1457,4 +1479,27 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
  links.forEach(function(link){link.addEventListener("click",function(){active(link.getAttribute("href").slice(1));});});
 })();
 </script>
+
+<script>
+/* Consentimiento de analítica: GA4 no se carga antes de una aceptación expresa. */
+(function(){
+  var banner=document.getElementById("cookie-consent");
+  var accept=document.getElementById("cookie-accept");
+  var reject=document.getElementById("cookie-reject");
+  var settings=document.getElementById("cookie-settings");
+  if(!banner||!accept||!reject)return;
+  function show(){banner.hidden=false;}
+  function save(value){
+    try{localStorage.setItem("rs-cookie-analytics",value);}catch(e){}
+    banner.hidden=true;
+    if(value==="accepted"&&typeof loadRadikalAnalytics==="function")loadRadikalAnalytics();
+  }
+  accept.addEventListener("click",function(){save("accepted");});
+  reject.addEventListener("click",function(){save("rejected");});
+  if(settings)settings.addEventListener("click",show);
+  var choice=null;try{choice=localStorage.getItem("rs-cookie-analytics");}catch(e){}
+  if(choice!=="accepted"&&choice!=="rejected")show();
+})();
+</script>
+
 </body></html>
