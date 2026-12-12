@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /gracias.html
+Disallow: /newsletter-demo.html
+
+Sitemap: https://radikalsonoro.es/sitemap.xml
