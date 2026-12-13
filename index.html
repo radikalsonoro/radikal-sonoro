@@ -1105,6 +1105,9 @@ async function loadNews(){
     var now=Date.now(),cutoff=now-7*24*60*60*1000,seen=new Set();
     var items=source.filter(function(n){
       if(!n||!n.titulo||!n.url)return false;
+      // Solo noticias completas: las que entran por feed externo sin imagen
+      // o sin vídeo no se pintan; su plaza la ocupa una local completa.
+      if(!n.imagen||!n.video)return false;
       var published=dateValue(n),pinned=/^(Underoath|DÜRÜM lanza «Francoland»|The Interrupters presentan|Reincidentes y Kutxi Romero presentan|Los Fastidios presentan|Putakaska, Txintxes y Obsesión Fatal|Desastre presentan)/i.test(n.titulo||"");
       if(!published||((published<cutoff||published>now+24*60*60*1000)&&!pinned))return false;
       var key=n.url.split("?")[0],tkey=(n.titulo||"").toLowerCase().replace(/[^a-z0-9áéíóúñü]+/gi,"");if(seen.has(key)||seen.has(tkey))return false;seen.add(key);seen.add(tkey);
@@ -1175,7 +1178,7 @@ async function loadNews(){
         });
         return box.children.length?box:null;
       }
-      var thumb=null;if(n.imagen){thumb=document.createElement("img");thumb.className="news-thumb";thumb.src=n.imagen;thumb.alt="Imagen: "+n.titulo;thumb.loading="lazy";thumb.onerror=function(){thumb.remove();};}
+      var thumb=null;if(n.imagen){thumb=document.createElement("img");thumb.className="news-thumb";thumb.src=n.imagen;thumb.alt="Imagen: "+n.titulo;thumb.loading="lazy";thumb.referrerPolicy="no-referrer";thumb.onerror=function(){thumb.remove();};}
       if(underoath){
         var visual=document.createElement("div"),copy=document.createElement("div"),stamp=document.createElement("div"),cta=document.createElement("a");
         visual.className="featured-visual";
