@@ -20,7 +20,8 @@
         "texto": "Instagram",
         "url": "https://www.instagram.com/elsenorquetemolesta/"
       }
-    ]
+    ],
+    "imagen": "https://img.youtube.com/vi/-arG5UlLA_4/hqdefault.jpg"
   },
   {
     "titulo": "Ignite giran por la península en enero con teloneros locales en cada ciudad",
@@ -28,7 +29,9 @@
     "fecha": "2026-12-13",
     "fuente": "GoetiaMedia",
     "url": "https://www.goetiamedia.com/ignite-apuesta-por-las-bandas-locales-en-su-gira-de-enero-por-la-peninsula/",
-    "categoria": "HARDCORE"
+    "categoria": "HARDCORE",
+    "imagen": "https://img.youtube.com/vi/_hsK1ShDPyE/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=_hsK1ShDPyE"
   },
   {
     "titulo": "Desastre presentan «Santa Remuneración», quinto adelanto de su próximo disco",
@@ -46,7 +49,9 @@
     "fecha": "2026-12-09",
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128508/talco:-_freek_--una-reivindicacion-de-la-identidad-y-la-libertad-de-ser-uno-mismo",
-    "categoria": "SKA-PUNK"
+    "categoria": "SKA-PUNK",
+    "imagen": "https://img.youtube.com/vi/_Cr81KLmkM4/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=_Cr81KLmkM4"
   },
   {
     "titulo": "Sanctuarium desatan su tercer álbum de death/doom: «Impetuous Behest For Detestable Expulsion»",
@@ -54,7 +59,9 @@
     "fecha": "2026-12-08",
     "fuente": "Atanathos",
     "url": "https://atanathos.com/2026/12/08/sanctuarium-impetuous-behest-for-detestable-expulsion-nuevo-album-death-doom/",
-    "categoria": "METAL"
+    "categoria": "METAL",
+    "imagen": "https://img.youtube.com/vi/WNit5N8jCvA/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=WNit5N8jCvA"
   },
   {
     "titulo": "Putakaska, Txintxes y Obsesión Fatal estarán en el Demons Festival Punk de Bilbao",
@@ -63,7 +70,8 @@
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128506/putakaska--txintxes-y-obsesion-fatal-estaran-en-el-demons-festival-punk-de-bilbao",
     "categoria": "PUNK",
-    "imagen": "https://www.insonoro.com/especiales/2024imagenes/20261209-kaska.jpg"
+    "imagen": "https://www.insonoro.com/especiales/2024imagenes/20261209-kaska.jpg",
+    "video": "https://www.youtube.com/watch?v=vPtYjPh720M"
   },
   {
     "titulo": "Los Fastidios presentan «Ilegal Ska», adelanto de «Here We Are: 35 Years EP»",
@@ -72,7 +80,8 @@
     "fuente": "Insonoro",
     "url": "https://popnable.com/italy/songs/1587826-los-fastidios-ilegal-ska",
     "categoria": "SKA-PUNK",
-    "imagen": "https://contrainformacionpunk.wordpress.com/wp-content/uploads/2020/04/92962919_234656221068908_6467045726328193024_n.jpg"
+    "imagen": "https://contrainformacionpunk.wordpress.com/wp-content/uploads/2020/04/92962919_234656221068908_6467045726328193024_n.jpg",
+    "video": "https://www.youtube.com/watch?v=JnCUynNPejk"
   },
   {
     "titulo": "Reincidentes y Kutxi Romero presentan «El Peine de la Libertad»",
@@ -81,7 +90,8 @@
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128400/reincidentes-y-kutxi-romero-presentan-_el-peine-de-la-libertad_--primer-adelanto-de-su-disco-conjunto",
     "categoria": "PUNK ROCK",
-    "imagen": "https://img.youtube.com/vi/Rlcw8OYZC7U/hqdefault.jpg"
+    "imagen": "https://img.youtube.com/vi/Rlcw8OYZC7U/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=YLTjIqeXdfE"
   },
   {
     "titulo": "The Interrupters presentan «Back From The Dead», adelanto de «Battle Scars»",
@@ -90,7 +100,8 @@
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128365/the-interrupters-presentan-_back-from-the-dead_--nuevo-adelanto-de-su-proximo-disco-_battle-scars_",
     "categoria": "SKA-PUNK",
-    "imagen": "https://s1.ticketm.net/dam/a/d00/9ac33d8e-0997-4e76-996e-7160d5135d00_RETINA_PORTRAIT_3_2.jpg"
+    "imagen": "https://s1.ticketm.net/dam/a/d00/9ac33d8e-0997-4e76-996e-7160d5135d00_RETINA_PORTRAIT_3_2.jpg",
+    "video": "https://www.youtube.com/watch?v=dnF2O-4irMo"
   },
   {
     "titulo": "YESKA homenajea a ROBE INIESTA versionando «Romperás» de EXTREMODURO",
@@ -98,7 +109,9 @@
     "fecha": "2026-11-28",
     "fuente": "Radikal Sonoro",
     "url": "/noticia-yeska-homenaje-robe-romperas.html",
-    "categoria": "PUNK ROCK / HOMENAJE"
+    "categoria": "PUNK ROCK / HOMENAJE",
+    "imagen": "https://img.youtube.com/vi/C-jgWJuAW-M/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=C-jgWJuAW-M"
   },
   {
     "titulo": "Monument Shift lanza «Thoughts and Prayers», su nuevo single de metalcore",
@@ -106,7 +119,9 @@
     "fecha": "2026-11-25",
     "fuente": "Radikal Sonoro",
     "url": "/noticia-monument-shift-thoughts-and-prayers.html",
-    "categoria": "METALCORE"
+    "categoria": "METALCORE",
+    "imagen": "https://img.youtube.com/vi/xs-lVQ_s9lw/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=xs-lVQ_s9lw"
   },
   {
     "titulo": "NOIR FRONTERIZO estrena su nuevo disco, «Otra Vez Ruido»",
@@ -114,7 +129,9 @@
     "fecha": "2026-11-25",
     "fuente": "Radikal Sonoro",
     "url": "/noticia-noir-fronterizo-otra-vez-ruido.html",
-    "categoria": "ROCK / ROCK AND ROLL"
+    "categoria": "ROCK / ROCK AND ROLL",
+    "imagen": "https://img.youtube.com/vi/S593JkFenms/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=S593JkFenms"
   },
   {
     "titulo": "Ondarru Hardcore Festibala celebra su tercera edición en diciembre",
@@ -122,7 +139,9 @@
     "fecha": "2026-11-24",
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128172/ondarru-hardcore-festibala-celebrara-su-tercera-edicion-el-12-de-diciembre--",
-    "categoria": "HARDCORE ESTATAL"
+    "categoria": "HARDCORE ESTATAL",
+    "imagen": "https://img.youtube.com/vi/_n1J2BSSmng/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=_n1J2BSSmng"
   },
   {
     "titulo": "Porretas celebran sus 35 años con una nueva cita en Villava",
@@ -130,7 +149,9 @@
     "fecha": "2026-11-25",
     "fuente": "Insonoro",
     "url": "https://insonoro.com/",
-    "categoria": "PUNK ROCK"
+    "categoria": "PUNK ROCK",
+    "imagen": "https://img.youtube.com/vi/_VG3zpZ5raY/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=_VG3zpZ5raY"
   },
   {
     "titulo": "Los Pelukeros de Punset presentan un nuevo adelanto de su disco en directo",
@@ -138,7 +159,9 @@
     "fecha": "2026-11-25",
     "fuente": "Insonoro",
     "url": "https://insonoro.com/",
-    "categoria": "PUNK ROCK"
+    "categoria": "PUNK ROCK",
+    "imagen": "https://img.youtube.com/vi/Z_szEoO2a5o/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=Z_szEoO2a5o"
   },
   {
     "titulo": "Escape From The Zoo vuelve con «Sea Of Apathy» y anuncia nuevo álbum",
@@ -146,7 +169,9 @@
     "fecha": "2026-11-19",
     "fuente": "The Punk Site",
     "url": "https://www.thepunksite.com/news/escape-from-the-zoo-return-with-sea-of-apathy-single-announce-new-album-us-tour/",
-    "categoria": "SKA-PUNK"
+    "categoria": "SKA-PUNK",
+    "imagen": "https://img.youtube.com/vi/qXWg2dQp4yQ/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=qXWg2dQp4yQ"
   },
   {
     "titulo": "Skontra despedirá a su guitarrista Fredo en el Raposu Rock",
@@ -154,7 +179,9 @@
     "fecha": "2026-11-25",
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128192/skontra-despedira-a-su-guitarrista-fredo-este-sabado-en-oviedo-dentro-del-raposu-rock",
-    "categoria": "PUNK / ROCK ESTATAL"
+    "categoria": "PUNK / ROCK ESTATAL",
+    "imagen": "https://img.youtube.com/vi/O4xunX_l62o/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=O4xunX_l62o"
   },
   {
     "titulo": "Sons of Aguirre & Scila presentan «Millonario Temporalmente Pobre», segundo adelanto de su nuevo disco",
@@ -162,7 +189,9 @@
     "fecha": "2026-11-18",
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128017/sons-of-aguirre-&-scila-presentan-_millonario-temporalmente-pobre_--segundo-adelanto-de-su-nuevo-disco",
-    "categoria": "PUNK / RAP / METAL"
+    "categoria": "PUNK / RAP / METAL",
+    "imagen": "https://img.youtube.com/vi/Lgb5_6OmjpE/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=Lgb5_6OmjpE"
   },
   {
     "titulo": "Rock a Foc reunirá cuatro bandas de punk este sábado en Valencia",
@@ -170,7 +199,9 @@
     "fecha": "2026-11-18",
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128016/rock-a-foc-reunira-cuatro-bandas-de-punk-el-21-de-noviembre-en-valencia",
-    "categoria": "PUNK / CONCIERTOS"
+    "categoria": "PUNK / CONCIERTOS",
+    "imagen": "https://img.youtube.com/vi/xXAhPMk2_fs/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=xXAhPMk2_fs"
   },
   {
     "titulo": "Sick Brains publica «Live at the Rock & Blues», su nuevo disco en directo",
@@ -178,7 +209,9 @@
     "fecha": "2026-11-18",
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128015/sick-brains-publica-_live-at-the-rock-&-blues_--su-nuevo-disco-en-directo-",
-    "categoria": "PUNK ROCK"
+    "categoria": "PUNK ROCK",
+    "imagen": "https://img.youtube.com/vi/E7LVODAQOno/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=E7LVODAQOno"
   },
   {
     "titulo": "Itinerum encabezará la segunda edición del Gabonak Metal Fest en Vitoria-Gasteiz",
@@ -186,7 +219,9 @@
     "fecha": "2026-11-18",
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128005/itinerum-encabezara-la-segunda-edicion-del-gabonak-metal-fest-en-vitoria-gasteiz-",
-    "categoria": "METAL / FESTIVALES"
+    "categoria": "METAL / FESTIVALES",
+    "imagen": "https://img.youtube.com/vi/XjFzZl_jejo/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=XjFzZl_jejo"
   },
   {
     "titulo": "Puraposse celebra diez años de punk rock con el recopilatorio «13 The 10»",
@@ -194,7 +229,9 @@
     "fecha": "2026-11-18",
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128003/puraposse-celebra-sus-diez-anos-de-carrera-con-el-recopilatorio-_13-the-10_",
-    "categoria": "PUNK ROCK"
+    "categoria": "PUNK ROCK",
+    "imagen": "https://img.youtube.com/vi/9jaxhueeZy0/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=9jaxhueeZy0"
   },
   {
     "titulo": "Manifa anuncia sus primeras fechas de conciertos para 2027 y prepara nuevo disco",
@@ -202,7 +239,9 @@
     "fecha": "2026-11-18",
     "fuente": "Insonoro",
     "url": "https://www.insonoro.com/noticia/128002/manifa-anuncia-sus-primeras-fechas-de-conciertos-para-2027-y-prepara-nuevo-disco",
-    "categoria": "PUNK / CONCIERTOS"
+    "categoria": "PUNK / CONCIERTOS",
+    "imagen": "https://img.youtube.com/vi/SMbYxzXpzag/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=SMbYxzXpzag"
   },
   {
     "titulo": "Circle Jerks regresan con «Revenge Of Nervous Breakdown», su primera grabación en 31 años",
@@ -210,14 +249,18 @@
     "fecha": "2026-11-20",
     "fuente": "Tighten Up Zine",
     "url": "https://tightenupzine.com/circle-jerks-return-with-new-recording-revenge-of-nervous-breakdown-after-31-years/",
-    "categoria": "HARDCORE PUNK"
+    "categoria": "HARDCORE PUNK",
+    "imagen": "https://img.youtube.com/vi/NO_QaA2LWO0/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=NO_QaA2LWO0"
   },
   {
     "titulo": "Tótem Feral estrena «Malabestia», primer adelanto de su próximo disco",
     "resumen": "La banda presenta el tema que dará título a su álbum previsto para el 21 de abril de 2027.",
     "fecha": "2026-11-14",
     "fuente": "Insonoro",
-    "url": "https://insonoro.com/noticia/127928/totem-feral-estrena-_malabestia_--primer-adelanto-de-su-proximo-disco"
+    "url": "https://insonoro.com/noticia/127928/totem-feral-estrena-_malabestia_--primer-adelanto-de-su-proximo-disco",
+    "imagen": "https://img.youtube.com/vi/OJbd2YddfUQ/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=OJbd2YddfUQ"
   },
   {
     "titulo": "T.O.C. presenta «Deja Los Miedos Caer», segundo avance de «Tú Eres La Mercancía»",
@@ -225,7 +268,9 @@
     "fecha": "2026-11-16",
     "fuente": "Radikal Sonoro",
     "url": "https://open.spotify.com/intl-es/album/36ApDKMEixBRArjC2yTSWI",
-    "categoria": "ROCK / ALTERNATIVA"
+    "categoria": "ROCK / ALTERNATIVA",
+    "imagen": "https://img.youtube.com/vi/Idc8t9eOaiU/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=Idc8t9eOaiU"
   },
   {
     "titulo": "Underoath actuarán en Madrid en 2027 junto a Saosin e I Promised The World",
@@ -233,7 +278,9 @@
     "fecha": "2026-11-16",
     "fuente": "Radikal Sonoro",
     "url": "https://www.madnesslive.es/es/pagina/390-underoath-con-la-participacion-de-saosin-y-i-promised-the-world-en-abril-de-2027",
-    "categoria": "POST-HARDCORE / METALCORE"
+    "categoria": "POST-HARDCORE / METALCORE",
+    "imagen": "https://img.youtube.com/vi/RaFZXbnLjoA/hqdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=RaFZXbnLjoA"
   },
   {
     "titulo": "DÜRÜM lanza «Francoland», su single debut",
@@ -242,6 +289,7 @@
     "fuente": "Radikal Sonoro",
     "url": "https://youtu.be/-KmmfMvEaWw",
     "video": "https://youtu.be/-KmmfMvEaWw",
-    "escucha": "https://orcd.co/durum_francoland"
+    "escucha": "https://orcd.co/durum_francoland",
+    "imagen": "https://img.youtube.com/vi/-KmmfMvEaWw/hqdefault.jpg"
   }
 ]
