@@ -1099,12 +1099,15 @@ async function loadNews(){
   }catch(error){console.warn("Noticias: no se pudo cargar el archivo local",error);}
   function dateValue(n){var d=new Date(n.fecha||n.pubDate||"");return isNaN(d.getTime())?0:d.getTime();}
   function renderNews(source){
+    // Si la misma noticia llega por feed externo (sin imagen/vídeo) y en local
+    // (con imagen/vídeo), gana la versión completa.
+    source=source.slice().sort(function(a,b){return ((b&&b.imagen?1:0)+(b&&b.video?1:0))-((a&&a.imagen?1:0)+(a&&a.video?1:0));});
     var now=Date.now(),cutoff=now-7*24*60*60*1000,seen=new Set();
     var items=source.filter(function(n){
       if(!n||!n.titulo||!n.url)return false;
       var published=dateValue(n),pinned=/^(Underoath|DÜRÜM lanza «Francoland»|The Interrupters presentan|Reincidentes y Kutxi Romero presentan|Los Fastidios presentan|Putakaska, Txintxes y Obsesión Fatal|Desastre presentan)/i.test(n.titulo||"");
       if(!published||((published<cutoff||published>now+24*60*60*1000)&&!pinned))return false;
-      var key=n.url.split("?")[0];if(seen.has(key))return false;seen.add(key);
+      var key=n.url.split("?")[0],tkey=(n.titulo||"").toLowerCase().replace(/[^a-z0-9áéíóúñü]+/gi,"");if(seen.has(key)||seen.has(tkey))return false;seen.add(key);seen.add(tkey);
       return pinned||/punk|hardcore|ska|metal|oi!|street.?punk|thrash|deathcore|metalcore|grind|stoner|doom|post.?punk|rock alternativo/.test((n.titulo+" "+(n.resumen||"")+" "+(n.categoria||"")).toLowerCase());
     });
     items.sort(function(a,b){
