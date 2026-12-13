@@ -1,11 +1,26 @@
 [
   {
     "titulo": "ESQTM desobedecen con «IGNORE AYUSO ORDERS», garage punk madrileño sin frenos",
-    "resumen": "Garage punk de Madrid y mala leche a raudales: ESQTM (El Señor Que Te Molesta) presentan «IGNORE AYUSO ORDERS», su nuevo disco editado por Ghost Highway Recordings el 6 de noviembre. Once canciones cortas y directas, con la participación de Manolo UVI y Monje de Larsen y portada de Carlos Azagra. Ya se puede escuchar en Spotify y Bandcamp. Escúchalo en Spotify: https://open.spotify.com/intl-es/album/3mDvCafjMEQ0qiKLgs5mw8 Así suena desobedecer.",
+    "resumen": "Garage punk de Madrid y mala leche a raudales: ESQTM (El Señor Que Te Molesta) presentan «IGNORE AYUSO ORDERS», su nuevo disco editado por Ghost Highway Recordings el 6 de noviembre. Once canciones cortas y directas, con la participación de Manolo UVI y Monje de Larsen y portada de Carlos Azagra. Ya se puede escuchar en Spotify y Bandcamp. Así suena desobedecer.",
     "fecha": "2026-12-13",
     "fuente": "Radikal Sonoro",
     "url": "https://ghosthighwayrecordings.bandcamp.com/album/ignore-ayuso-orders-2",
-    "categoria": "GARAGE PUNK"
+    "categoria": "GARAGE PUNK",
+    "video": "https://www.instagram.com/reel/Dfck4X4IcSG/",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://ghosthighwayrecordings.bandcamp.com/album/ignore-ayuso-orders-2"
+      },
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/intl-es/album/3mDvCafjMEQ0qiKLgs5mw8"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/elsenorquetemolesta/"
+      }
+    ]
   },
   {
     "titulo": "Ignite giran por la península en enero con teloneros locales en cada ciudad",
