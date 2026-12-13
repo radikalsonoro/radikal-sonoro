@@ -460,6 +460,29 @@ main>section,.magazine-top section{padding:17px}
 #news-list li>a{font-size:20px}
 #news-list li p{font-size:11px!important}
 #videos{grid-column:1/-1}
+#videos{background:#0a0a0a;color:#f0ece3}
+#videos .bands-intro{color:#ddd;max-width:760px}
+#videos .band-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+#videos .band-card{background:#161616;border:2px solid #2c2c2c;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+#videos .band-media{position:relative;aspect-ratio:16/9;background:#000}
+#videos .band-media img{width:100%;height:100%;object-fit:cover;display:block}
+#videos .band-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#videos .band-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:var(--red);color:#fff;font-size:26px;cursor:pointer}
+#videos .band-genre{position:absolute;left:10px;bottom:10px;background:var(--yellow);color:#111;font:900 13px var(--mono);letter-spacing:.05em;padding:4px 8px;text-transform:uppercase}
+#videos .band-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+#videos .band-body h3{margin:0;color:#fff;font:900 26px/1 var(--display);text-transform:uppercase}
+#videos .band-city{margin:0;color:var(--yellow);font:900 14px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+#videos .band-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:8px}
+#videos .band-links a{padding:8px 11px;border:1px solid #666;border-radius:6px;color:#f0ece3;font:900 12px var(--mono);text-decoration:none;text-transform:uppercase}
+#videos .band-links a:first-child{background:var(--red);border-color:var(--red);color:#fff}
+#videos .band-cta{display:block;text-align:center;background:var(--red);color:#fff;text-decoration:none;border-radius:10px;padding:20px 14px;margin-top:6px}
+#videos .band-cta strong{display:block;font:900 clamp(26px,4vw,40px)/1 var(--display);text-transform:uppercase}
+#videos .band-cta span{color:var(--yellow);font-weight:900;font-size:clamp(16px,2.4vw,22px)}
+#videos .radio-band{display:block;text-align:center;background:var(--yellow);color:#111;text-decoration:none;border:3px solid var(--red);border-radius:10px;padding:14px;margin-top:12px;font:900 clamp(17px,2.6vw,26px)/1.25 var(--display);text-transform:uppercase}
+#videos .radio-band span{display:block;font-size:.78em}
+@media(max-width:1000px){#videos .band-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#videos .band-grid{grid-template-columns:1fr}}
+
 #quienes-somos{grid-column:1/-1}
 #contacto{grid-column:1/-1}
 footer{padding:20px 15px}
@@ -998,7 +1021,7 @@ main>section{grid-column:1/-1;width:100%;box-sizing:border-box}
 </details>
 </section>
 
-<section id="videos"><div class="section-head"><h2>Bandas libres</h2><small>Descubre · Escucha · Comparte</small></div><p class="bands-intro">Un espacio para descubrir y dar visibilidad a bandas independientes y autogestionadas. Aquí encontrarás búsquedas de videoclips, directos y sesiones de punk, hardcore, ska y metal underground. ¿Tienes una banda? Envíanos tus vídeos y la añadiremos.</p><ul class="list video-grid" id="video-list"><li>Preparando vídeos…</li></ul><p class="small bands-note">Los enlaces te llevan a YouTube. Radikal Sonoro no aloja los vídeos.</p></section>
+<section id="videos"><div class="section-head"><h2>Bandas libres</h2><small>Descubre · Escucha</small></div><p class="bands-intro">Bandas independientes y autogestionadas, con su vídeo y sus enlaces. Sin intermediarios.</p><div class="band-grid"><article class="band-card"><div class="band-media"><img src="https://i.ytimg.com/vi/-arG5UlLA_4/hqdefault.jpg" alt="Vídeo de ESQTM" loading="lazy" referrerpolicy="no-referrer"><button type="button" class="band-play" data-video="-arG5UlLA_4" aria-label="Reproducir vídeo de ESQTM">▶</button><span class="band-genre">Garage punk</span></div><div class="band-body"><h3>ESQTM</h3><p class="band-city">Madrid</p><div class="band-links"><a href="https://ghosthighwayrecordings.bandcamp.com/album/ignore-ayuso-orders-2" target="_blank" rel="noopener noreferrer">Bandcamp</a><a href="https://open.spotify.com/intl-es/album/3mDvCafjMEQ0qiKLgs5mw8" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/elsenorquetemolesta/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/watch?v=-arG5UlLA_4" target="_blank" rel="noopener noreferrer">Vídeo</a></div></div></article><article class="band-card"><div class="band-media"><img src="https://i.ytimg.com/vi/MV33wRhZa7M/hqdefault.jpg" alt="Vídeo de Desastre" loading="lazy" referrerpolicy="no-referrer"><button type="button" class="band-play" data-video="MV33wRhZa7M" aria-label="Reproducir vídeo de Desastre">▶</button><span class="band-genre">Punk rock</span></div><div class="band-body"><h3>Desastre</h3><p class="band-city">Madrid</p><div class="band-links"><a href="https://www.instagram.com/desastreoficial/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/watch?v=MV33wRhZa7M" target="_blank" rel="noopener noreferrer">Vídeo</a></div></div></article><article class="band-card"><div class="band-media"><img src="https://i.ytimg.com/vi/_Cr81KLmkM4/hqdefault.jpg" alt="Vídeo de Talco" loading="lazy" referrerpolicy="no-referrer"><button type="button" class="band-play" data-video="_Cr81KLmkM4" aria-label="Reproducir vídeo de Talco">▶</button><span class="band-genre">Ska-punk</span></div><div class="band-body"><h3>Talco</h3><p class="band-city">Italia</p><div class="band-links"><a href="https://www.instagram.com/talco_punkchanka/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/watch?v=_Cr81KLmkM4" target="_blank" rel="noopener noreferrer">Vídeo</a></div></div></article><article class="band-card"><div class="band-media"><img src="https://i.ytimg.com/vi/8EPXq4n7dUA/hqdefault.jpg" alt="Vídeo de The Birra's Terror" loading="lazy" referrerpolicy="no-referrer"><button type="button" class="band-play" data-video="8EPXq4n7dUA" aria-label="Reproducir vídeo de The Birra's Terror">▶</button><span class="band-genre">Punk rock</span></div><div class="band-body"><h3>The Birra's Terror</h3><p class="band-city">Madrid</p><div class="band-links"><a href="https://www.instagram.com/thebirrasterror/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/watch?v=8EPXq4n7dUA" target="_blank" rel="noopener noreferrer">Vídeo</a></div></div></article><article class="band-card"><div class="band-media"><img src="https://i.ytimg.com/vi/_n7DqiJZeEI/hqdefault.jpg" alt="Vídeo de Oferta Especial" loading="lazy" referrerpolicy="no-referrer"><button type="button" class="band-play" data-video="_n7DqiJZeEI" aria-label="Reproducir vídeo de Oferta Especial">▶</button><span class="band-genre">Ska-punk</span></div><div class="band-body"><h3>Oferta Especial</h3><p class="band-city">España</p><div class="band-links"><a href="https://www.instagram.com/oferta_especial_ska_punk/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/watch?v=_n7DqiJZeEI" target="_blank" rel="noopener noreferrer">Vídeo</a></div></div></article><article class="band-card"><div class="band-media"><img src="https://i.ytimg.com/vi/WNit5N8jCvA/hqdefault.jpg" alt="Vídeo de Sanctuarium" loading="lazy" referrerpolicy="no-referrer"><button type="button" class="band-play" data-video="WNit5N8jCvA" aria-label="Reproducir vídeo de Sanctuarium">▶</button><span class="band-genre">Death / Doom</span></div><div class="band-body"><h3>Sanctuarium</h3><p class="band-city">España</p><div class="band-links"><a href="https://darkdescentrecords.bandcamp.com/album/impetuous-behest-for-detestable-expulsion" target="_blank" rel="noopener noreferrer">Bandcamp</a><a href="https://www.instagram.com/sanctuariumdeath/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/watch?v=WNit5N8jCvA" target="_blank" rel="noopener noreferrer">Vídeo</a></div></div></article></div><a class="band-cta" href="#contacto"><strong>¿Tienes una banda?</strong><span>Envíanos tu vídeo y sal aquí</span></a><a class="radio-band" href="https://www.agorasolradio.org" target="_blank" rel="noopener noreferrer">Escúchanos en Ágora Sol Radio<span>www.agorasolradio.org</span></a></section>
 <section id="banda-del-mes" class="band-of-month">
 <div class="section-head"><h2>Banda del mes</h2><small>Edición · Diciembre 2026</small></div>
 <div class="bom-layout">
@@ -1371,22 +1394,7 @@ playButton.addEventListener("click",function(){startRadio();});
 audio.addEventListener("play",function(){msg.textContent="Sonando en vivo · Radikal Sonoro 24H.";playButton.textContent="Ⅱ Pausar radio";});
 audio.addEventListener("pause",function(){if(!audio.ended){playButton.textContent="▶ Escuchar 24H";msg.textContent="Radio pausada.";}});
 
-var videoList=document.getElementById("video-list");
-var videoSearches=[
-  ["Punk · vídeos y directos","punk underground music videos live sessions"],
-  ["Hardcore · conciertos completos","hardcore punk live full sets"],
-  ["Ska · vídeos y sesiones","ska punk official videos live sessions"],
-  ["Metal underground · vídeos","underground metal official music videos"],
-  ["Punk estatal · escena española","punk español grupos conciertos videoclips"],
-  ["Hardcore estatal · escena española","hardcore español conciertos directos"]
-];
-videoList.innerHTML="";
-videoSearches.forEach(function(item){
-  var li=document.createElement("li"),a=document.createElement("a");
-  a.href="https://www.youtube.com/results?search_query="+encodeURIComponent(item[1]);
-  a.target="_blank";a.rel="noopener noreferrer";a.textContent=item[0]+" ↗";
-  li.appendChild(a);videoList.appendChild(li);
-});
+document.querySelectorAll("#videos .band-play").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.video+"?autoplay=1&rel=0";f.title="Vídeo de la banda";f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;b.parentNode.appendChild(f);b.remove();});});
 
 var sb=document.getElementById("sbox");
 var m=SPOTIFY_URL.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|artist|track|show|episode)\/([A-Za-z0-9]+)/);
