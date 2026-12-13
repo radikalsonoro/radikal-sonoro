@@ -977,5 +977,57 @@
     "url": "https://mariskalrock.com/actualidad/the-cruel-intentions-anuncia-concierto-en-madrid-en-2027-con-el-disco-all-hail-hypocrisy-por-bandera",
     "cartel": "",
     "fecha_publicacion": "2026-12-13"
+  },
+  {
+    "fecha": "2026-12-18",
+    "hora": "19:30",
+    "evento": "Nōmād + Brea + Vulgar",
+    "artistas": "Nōmād + Brea + Vulgar",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/trinchera/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/12/18.12-viernes-150x150.jpeg",
+    "fecha_publicacion": "2026-12-13",
+    "prioridad_radikal": true
+  },
+  {
+    "fecha": "2026-12-26",
+    "hora": "20:00",
+    "evento": "Hard Life + Taktel + Golpe Kritiko",
+    "artistas": "Hard Life + Taktel + Golpe Kritiko",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/trinchera/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/12/26.12-sabado-noche-150x150.jpeg",
+    "fecha_publicacion": "2026-12-13",
+    "prioridad_radikal": true
+  },
+  {
+    "fecha": "2026-12-27",
+    "hora": "12:00",
+    "evento": "E.D.S Esklavos del Sistema + Flagrvm — sesión vermut",
+    "artistas": "E.D.S Esklavos del Sistema + Flagrvm",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/trinchera/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/12/27.12-domingo-vermut-150x150.jpeg",
+    "fecha_publicacion": "2026-12-13",
+    "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-01-31",
+    "hora": "12:00",
+    "evento": "Sin Propina — sesión vermut",
+    "artistas": "Sin Propina",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://primeralineavkbar.com/index.php/trinchera/",
+    "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/12/31.01-domingo-vermut-150x150-1.jpeg",
+    "fecha_publicacion": "2026-12-13",
+    "prioridad_radikal": true
   }
 ]

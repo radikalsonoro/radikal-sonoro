@@ -698,6 +698,10 @@ main>section{grid-column:1/-1;width:100%;box-sizing:border-box}
   #conciertos .venue-events,#conciertos .concert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:700px){#news-list .news-video iframe{height:auto}#news-list .news-video.ig iframe{height:420px}}
+
+#conciertos .concert-venue{display:inline-flex;align-items:center;gap:6px;margin:2px 0;padding:8px 11px;background:#111;color:var(--yellow);border-left:6px solid var(--red);font:900 clamp(17px,1.6vw,21px)/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase}
+#conciertos .concert-venue small{color:#fff;font:700 10px var(--mono);letter-spacing:.05em;text-transform:none}
+@media(max-width:560px){#conciertos .concert-venue{font-size:16px;padding:7px 9px}}
 </style>
 
 <!-- Google Analytics 4 · Radikal Sonoro -->
@@ -1300,9 +1304,10 @@ async function loadConcertNews(){
       date.className="concert-date";small.textContent="FECHA";date.appendChild(small);
       date.appendChild(document.createTextNode(ev.hora?"HORA · "+ev.hora:"HORA POR CONFIRMAR"));
       title.href=ev.url;title.target="_blank";title.rel="noopener noreferrer";title.textContent=ev.evento||ev.artistas||"Concierto";
-      meta.className="small";meta.textContent=[ev.artistas,ev.sala,ev.ciudad,ev.pais].filter(Boolean).join(" · ");
+      meta.className="small";meta.textContent=[ev.artistas,ev.pais].filter(Boolean).join(" · ");
+      var venue=document.createElement("div");venue.className="concert-venue";venue.textContent="📍 "+(ev.sala||"Sala por confirmar");if(ev.ciudad){var vcity=document.createElement("small");vcity.textContent="· "+ev.ciudad;venue.appendChild(vcity);}
       more.className="concert-more";more.href=ev.url;more.target="_blank";more.rel="noopener noreferrer";more.textContent="INFO / ENTRADAS ↗";
-      body.appendChild(date);body.appendChild(title);body.appendChild(meta);body.appendChild(more);card.appendChild(body);cards.appendChild(card);
+      body.appendChild(date);body.appendChild(title);body.appendChild(venue);body.appendChild(meta);body.appendChild(more);card.appendChild(body);cards.appendChild(card);
     });
   });
   status.textContent=events.length+" próximos conciertos · "+dates.size+" fechas · Orden cronológico · Carteles originales.";
