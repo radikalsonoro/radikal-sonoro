@@ -1239,7 +1239,7 @@ async function loadConcertNews(){
   }catch(error){console.warn("No se pudo cargar la agenda",error);}
   var today=new Date();today.setHours(0,0,0,0);
   events=(Array.isArray(events)?events:[]).filter(function(ev){
-    if(!ev||!ev.fecha||!ev.url||!ev.cartel)return false;
+    if(!ev||!ev.fecha||!ev.url)return false;
     var hm=String(ev.hora||"").match(/(\d{1,2}):(\d{2})/);
     var clock=hm?String(hm[1]).padStart(2,"0")+":"+hm[2]:"23:59";
     var d=new Date(ev.fecha+"T"+clock+":00");
@@ -1254,14 +1254,13 @@ async function loadConcertNews(){
     list.innerHTML="<li class=\"venue-empty\">En cuanto confirmemos nuevas fechas y carteles oficiales, aparecerán aquí.</li>";
     return;
   }
-  var dates=new Map();
-  events.forEach(function(ev){if(!dates.has(ev.fecha))dates.set(ev.fecha,[]);dates.get(ev.fecha).push(ev);});
-  Array.from(dates.entries()).sort(function(a,b){return a[0].localeCompare(b[0]);}).forEach(function(entry){
-    var dateKey=entry[0],dayEvents=entry[1];
+  var venues=new Map();
+  events.forEach(function(ev){var key=(ev.sala||"Sala por confirmar")+"|"+(ev.ciudad||"");if(!venues.has(key))venues.set(key,[]);venues.get(key).push(ev);});
+  Array.from(venues.values()).sort(function(a,b){return a[0].fecha.localeCompare(b[0].fecha)||String(a[0].hora||"").localeCompare(String(b[0].hora||""));}).forEach(function(dayEvents){
     var group=document.createElement("li"),heading=document.createElement("h3"),place=document.createElement("span"),cards=document.createElement("div");
     group.className="venue-group";
-    heading.className="venue-heading date-heading";
-    heading.appendChild(document.createTextNode(new Date(dateKey+"T00:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})));
+    heading.className="venue-heading";
+    heading.appendChild(document.createTextNode("📍 "+(dayEvents[0].sala||"Sala por confirmar")+(dayEvents[0].ciudad?" · "+dayEvents[0].ciudad:"")));
     place.textContent=dayEvents.length+(dayEvents.length===1?" concierto":" conciertos");
     heading.appendChild(place);
     cards.className="venue-events";
@@ -1305,7 +1304,7 @@ async function loadConcertNews(){
       body.appendChild(styleSticker);
       var date=document.createElement("div"),small=document.createElement("small"),title=document.createElement("a"),meta=document.createElement("div"),more=document.createElement("a");
       date.className="concert-date";small.textContent="FECHA";date.appendChild(small);
-      date.appendChild(document.createTextNode(ev.hora?"HORA · "+ev.hora:"HORA POR CONFIRMAR"));
+      date.appendChild(document.createTextNode(new Date(ev.fecha+"T00:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"2-digit",month:"short",year:"numeric"})+(ev.hora?" · "+ev.hora+" h":" · hora por confirmar")));
       title.href=ev.url;title.target="_blank";title.rel="noopener noreferrer";title.textContent=ev.evento||ev.artistas||"Concierto";
       meta.className="small";meta.textContent=[ev.artistas,ev.pais].filter(Boolean).join(" · ");
       var venue=document.createElement("div");venue.className="concert-venue";venue.textContent="📍 "+(ev.sala||"Sala por confirmar");if(ev.ciudad){var vcity=document.createElement("small");vcity.textContent="· "+ev.ciudad;venue.appendChild(vcity);}
@@ -1313,7 +1312,7 @@ async function loadConcertNews(){
       body.appendChild(date);body.appendChild(title);body.appendChild(venue);body.appendChild(meta);body.appendChild(more);card.appendChild(body);cards.appendChild(card);
     });
   });
-  status.textContent=events.length+" próximos conciertos · "+dates.size+" fechas · Orden cronológico · Carteles originales.";
+  status.textContent=events.length+" próximos conciertos · "+venues.size+" salas · Agrupados por sala · Carteles originales.";
 }
 (function(){
 loadNews();
