@@ -197,7 +197,7 @@
     "ciudad": "Madrid",
     "pais": "España",
     "url": "https://movingtickets.com/Entradas-GBH-concierto-Sala-Mon-Madrid/",
-    "cartel": "https://movingtickets.com/media/imagenes_eventos/home/2026/08/GBH_concierto_Madrid.jpg",
+    "cartel": "images/cartel-gbh.svg",
     "fecha_publicacion": "2026-11-28",
     "prioridad_radikal": true
   },
