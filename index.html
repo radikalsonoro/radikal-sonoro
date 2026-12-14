@@ -726,6 +726,15 @@ main>section{grid-column:1/-1;width:100%;box-sizing:border-box}
 #conciertos .concert-venue{display:inline-flex;align-items:center;gap:6px;margin:2px 0;padding:8px 11px;background:#111;color:var(--yellow);border-left:6px solid var(--red);font:900 clamp(17px,1.6vw,21px)/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase}
 #conciertos .concert-venue small{color:#fff;font:700 10px var(--mono);letter-spacing:.05em;text-transform:none}
 @media(max-width:560px){#conciertos .concert-venue{font-size:16px;padding:7px 9px}}
+
+/* PORTADA · lo nuevo arriba, menos bloques */
+#noticias{order:1}#lanzamientos{order:2}#conciertos{order:3}#videos{order:4}
+#radio{order:5}#proximamente{order:6}#newsletter{order:7}#banda-del-mes{order:8}
+#spotify{order:9}#clip-vuelta{order:10}#app-radikal{order:11}#quienes-somos{order:12}#contacto{order:13}
+@media(min-width:900px){
+ #clip-vuelta,#app-radikal{grid-column:span 6!important;margin:0!important;max-width:none!important}
+ #spotify,#quienes-somos{grid-column:span 6!important}
+}
 </style>
 
 <!-- Google Analytics 4 · Radikal Sonoro -->
@@ -877,7 +886,7 @@ main>section{grid-column:1/-1;width:100%;box-sizing:border-box}
 
 </script>
 
-<section id="noticias"><div class="section-head"><h2>Últimas noticias</h2><small>Prioridad estatal · Sin fronteras</small></div><p class="small">Hasta ocho historias de la escena punk, hardcore, ska, metal y underground, con una noticia destacada y selección equilibrada por género.</p><div id="news-status" role="status" aria-live="polite">Buscando noticias recientes…</div><ul class="list" id="news-list"><li>Conectando con las fuentes…</li></ul>
+<section id="noticias"><div class="section-head"><h2>Últimas noticias</h2><small>Prioridad estatal · Sin fronteras</small></div><p class="small">Hasta seis historias de la escena punk, hardcore, ska, metal y underground, con una noticia destacada y selección equilibrada por género.</p><div id="news-status" role="status" aria-live="polite">Buscando noticias recientes…</div><ul class="list" id="news-list"><li>Conectando con las fuentes…</li></ul>
 <p class="archive-entry"><a href="archivo-noticias.html">VER TODAS LAS NOTICIAS ↗</a></p><p class="small">Fuentes consultadas: Maneras de Vivir, Insonoro, Esquirlas de Metal, MariskalRock, RockZone y prensa musical. Cada noticia enlaza a su publicación original.</p></section>
 <section id="conciertos"><div class="section-head"><h2>Agenda de conciertos</h2><small>Próximas fechas</small></div><p class="small">Conciertos de Madrid, agrupados por salas y fechas. Solo se publican eventos con cartel oficial y enlace de información.</p><p class="small">Salas y agendas colaboradoras: <a href="https://primeralineavkbar.com/index.php/trinchera/" target="_blank" rel="noopener noreferrer">La Trinchera · Primera Línea VK Bar</a> · <a href="https://www.instagram.com/letsgorockbar/" target="_blank" rel="noopener noreferrer">Let’s Go Rock Bar · Parla (Instagram oficial)</a>.</p><div id="concert-news-status" role="status" aria-live="polite">Buscando anuncios de conciertos…</div><ul class="list" id="concert-news-list"><li>Conectando con las fuentes…</li></ul><p class="small">¿Organizas un concierto o tocas en una banda? Envíanos la información para revisarla.</p>
 <button class="concert-submit-open" id="open-concert-form" type="button">＋ PUBLICAR CONCIERTO</button>
@@ -1143,7 +1152,10 @@ async function loadNews(){
     // (con imagen/vídeo), gana la versión completa.
     source=source.slice().sort(function(a,b){return ((b&&b.imagen?1:0)+(b&&b.video?1:0))-((a&&a.imagen?1:0)+(a&&a.video?1:0));});
     var now=Date.now(),cutoff=now-7*24*60*60*1000,seen=new Set();
+    var launchWorks=Array.from(document.querySelectorAll("#lanzamientos .launch-item h3")).map(function(el){var m=el.textContent.match(/«([^»]+)»/);return m?m[1].toLowerCase().replace(/[^a-z0-9áéíóúñü]+/gi,""):"";}).filter(Boolean);
     var items=source.filter(function(n){
+      var nt=(n.titulo||"").toLowerCase().replace(/[^a-z0-9áéíóúñü]+/gi,"");
+      if(!/^Underoath/i.test(n.titulo||"")&&launchWorks.some(function(w){return w.length>5&&nt.indexOf(w)>-1;}))return false;
       if(!n||!n.titulo||!n.url)return false;
       // Solo noticias completas: las que entran por feed externo sin imagen
       // o sin vídeo no se pintan; su plaza la ocupa una local completa.
@@ -1172,10 +1184,10 @@ async function loadNews(){
     items.forEach(function(n){buckets[genreOf(n)].push(n);});
     var active=Object.keys(buckets).filter(function(k){return buckets[k].length>0;});
     var balanced=[],positions={metal:0,punk:0,hardcore:0,"ska-oi":0};
-    while(balanced.length<8){
+    while(balanced.length<6){
       var added=false;
       active.forEach(function(k){
-        if(balanced.length<8&&positions[k]<buckets[k].length){
+        if(balanced.length<6&&positions[k]<buckets[k].length){
           balanced.push(buckets[k][positions[k]++]);added=true;
         }
       });
@@ -1230,7 +1242,7 @@ async function loadNews(){
       }else{li.appendChild(number);li.appendChild(tag);if(thumb)li.appendChild(thumb);li.appendChild(a);li.appendChild(summary);var vid=videoEmbed(n);if(vid)li.appendChild(vid);var btns=linkButtons(n);if(btns)li.appendChild(btns);li.appendChild(meta);}
       list.appendChild(li);
     });
-    status.textContent=items.length+"/8 noticias · selección equilibrada por género · "+(new Date()).toLocaleDateString("es-ES");
+    status.textContent=items.length+"/6 noticias · selección equilibrada por género · "+(new Date()).toLocaleDateString("es-ES");
   }
   // Mostrar primero el contenido publicado en el repositorio: no depender de servicios RSS externos.
   renderNews(fallback);
@@ -1629,6 +1641,15 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
     s.setAttribute("aria-label","Banda nueva");
     media.appendChild(s);
   });
+})();
+</script>
+<script>
+/* Portada: lanzamientos visibles 6, resto al archivo */
+(function(){
+  var grids=document.querySelectorAll("#lanzamientos .launch-grid");
+  if(grids.length<2)return;
+  var main=grids[0],archive=grids[grids.length-1];
+  Array.from(main.querySelectorAll(".launch-item")).slice(6).forEach(function(c){archive.appendChild(c);});
 })();
 </script>
 </body></html>
