@@ -1,5 +1,29 @@
 [
   {
+    "titulo": "Hongo rescatan su demo de 2004: primera vez en vinilo con La Agonía de Vivir",
+    "resumen": "Desde A Coruña, Hongo vuelven a sus orígenes: La Agonía de Vivir reedita este diciembre su demo de 2004, autoeditada en CD en su día, por primera vez en vinilo y en edición limitada de 500 copias negras (LADV228). Crust y neocrust de la vieja escuela estatal, de la misma banda que en marzo de 2026 publicó «aquellos tiempos que aún no vivimos». Historia viva del underground gallego, ahora en cera.",
+    "fecha": "2026-12-14",
+    "fuente": "Radikal Sonoro",
+    "url": "https://laagoniadevivir.bandcamp.com/album/ladv228-hongo-demo-lp-reissue",
+    "categoria": "HARDCORE / CRUST",
+    "video": "https://www.youtube.com/watch?v=KUTddW_0-9k",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://fungivoro.bandcamp.com/album/aquellos-tiempos-que-a-n-no-vivimos"
+      },
+      {
+        "texto": "Vinilo",
+        "url": "https://laagoniadevivir.bandcamp.com/album/ladv228-hongo-demo-lp-reissue"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/hongoband/"
+      }
+    ],
+    "imagen": "https://img.youtube.com/vi/KUTddW_0-9k/hqdefault.jpg"
+  },
+  {
     "titulo": "Attaque 77 celebran 40 años con gira por España en mayo de 2027",
     "resumen": "Cuarenta años después de nacer en Buenos Aires, Attaque 77 vuelven a la carretera y España entra de lleno en la celebración. La banda argentina pasará en mayo de 2027 por Barcelona (20/05, Razzmatazz), Valencia (21/05, Repvblicca), Alicante (22/05, Hälo), Madrid (26/05, Wagon), Málaga (27/05, Paris15) y Mallorca (30/05, Es Gremi). Preventa exclusiva en la app de ConciertosYA y venta general el viernes 18 de diciembre a las 16:00. Himnos como «Hacelo por mí» y «Espadas y serpientes» en una noche que promete ser histórica.",
     "fecha": "2026-12-14",
@@ -104,7 +128,20 @@
     "fecha": "2026-12-13",
     "fuente": "Radikal Sonoro",
     "url": "https://desastreuseragrupo.wixsite.com/weboficial",
-    "enlaces": [{"texto": "Web oficial", "url": "https://desastreuseragrupo.wixsite.com/weboficial"}, {"texto": "Instagram", "url": "https://www.instagram.com/desastreoficial/"}, {"texto": "YouTube", "url": "https://www.youtube.com/channel/UCc8ZVZXDNfdb9B2ZBnV12tw"}],
+    "enlaces": [
+      {
+        "texto": "Web oficial",
+        "url": "https://desastreuseragrupo.wixsite.com/weboficial"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/desastreoficial/"
+      },
+      {
+        "texto": "YouTube",
+        "url": "https://www.youtube.com/channel/UCc8ZVZXDNfdb9B2ZBnV12tw"
+      }
+    ],
     "video": "https://www.youtube.com/watch?v=MV33wRhZa7M",
     "categoria": "PUNK ROCK",
     "imagen": "https://img.youtube.com/vi/MV33wRhZa7M/hqdefault.jpg"
