@@ -5,7 +5,16 @@
     <link>https://radikalsonoro.es/</link>
     <description>Últimas noticias de punk, hardcore, ska, Oi!, metal y cultura underground.</description>
     <language>es</language>
-    <lastBuildDate>Mon, 14 Dec 2026 10:41:59 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 14:25:58 +0000</lastBuildDate>
+    <item>
+      <title>MARSTEEL firman con Wormholedeath y se lanzan en «Free Fall»</title>
+      <link>https://www.youtube.com/watch?v=BhWAsUNeOSI</link>
+      <guid isPermaLink="true">https://www.youtube.com/watch?v=BhWAsUNeOSI</guid>
+      <description>Hard rock y metal desde Italia: MARSTEEL, proyecto del multiinstrumentista, compositor y productor Marco Patrizi, firma con Wormholedeath y adelanta «Free Fall», tema que da título a su EP de seis canciones, previsto para el 26 de febrero de 2027. Una caída libre entre el miedo y la libertad, cuando ya no queda nada a lo que agarrarse, con lyric video oficial ya fuera.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>METAL</category>
+      <ns0:content url="https://img.youtube.com/vi/BhWAsUNeOSI/hqdefault.jpg" medium="image" />
+    </item>
     <item>
       <title>Palabras Necias y «El sueño de Anicca»: rock de Leganés sin pamplinas</title>
       <link>https://beatclap.es/el-sueno-de-anicca-U1o1ag</link>
@@ -265,14 +274,6 @@
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <category>POST-HARDCORE / METALCORE</category>
       <ns0:content url="https://img.youtube.com/vi/RaFZXbnLjoA/hqdefault.jpg" medium="image" />
-    </item>
-    <item>
-      <title>DÜRÜM lanza «Francoland», su single debut</title>
-      <link>https://youtu.be/-KmmfMvEaWw</link>
-      <guid isPermaLink="true">https://youtu.be/-KmmfMvEaWw</guid>
-      <description>El nuevo proyecto de Jevo (El Reno Renardo), acompañado por SARNAGEDDON a la batería y GRÜMO al bajo, debuta con «Francoland», una sátira de metal sobre esa España franquista, casposa y rancia que se resiste a desaparecer.</description>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <ns0:content url="https://img.youtube.com/vi/-KmmfMvEaWw/hqdefault.jpg" medium="image" />
     </item>
   </channel>
 </rss>
