@@ -21,7 +21,8 @@
         "url": "https://www.youtube.com/channel/UCIk9SgXekaV8IdOXwqtR78w"
       }
     ],
-    "imagen": "https://cdn.eticket.mx/imagenes/artistas/2926_cat1Attaque77.jpg"
+    "imagen": "https://cdn.eticket.mx/imagenes/artistas/2926_cat1Attaque77.jpg",
+    "imagen_ajuste": "contain"
   },
   {
     "titulo": "MARSTEEL firman con Wormholedeath y se lanzan en «Free Fall»",

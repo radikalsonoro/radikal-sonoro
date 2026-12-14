@@ -1017,6 +1017,8 @@
     "cartel": "https://cdn.eticket.mx/imagenes/artistas/2926_cat1Attaque77.jpg",
     "fecha_publicacion": "2026-12-14",
     "prioridad_radikal": true,
-    "promotor": "CHNSW! Entertainment"
+    "promotor": "CHNSW! Entertainment",
+    "categoria": "PUNK ROCK",
+    "cartel_ajuste": "contain"
   }
 ]
