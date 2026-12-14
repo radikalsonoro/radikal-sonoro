@@ -727,10 +727,15 @@ main>section{grid-column:1/-1;width:100%;box-sizing:border-box}
 #conciertos .concert-venue small{color:#fff;font:700 10px var(--mono);letter-spacing:.05em;text-transform:none}
 @media(max-width:560px){#conciertos .concert-venue{font-size:16px;padding:7px 9px}}
 
-/* PORTADA · lo nuevo arriba, menos bloques */
+/* PORTADA · lo nuevo arriba, menos bloques · orden visual real móvil y escritorio */
+main>.hero{order:0}
 #noticias{order:1}#lanzamientos{order:2}#conciertos{order:3}#videos{order:4}
 #radio{order:5}#proximamente{order:6}#newsletter{order:7}#banda-del-mes{order:8}
 #spotify{order:9}#clip-vuelta{order:10}#app-radikal{order:11}#quienes-somos{order:12}#contacto{order:13}
+@media(max-width:680px){
+ main{display:flex!important;flex-direction:column!important}
+ main>section{flex:0 0 auto;width:100%}
+}
 @media(min-width:900px){
  #clip-vuelta,#app-radikal{grid-column:span 6!important;margin:0!important;max-width:none!important}
  #spotify,#quienes-somos{grid-column:span 6!important}
