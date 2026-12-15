@@ -874,29 +874,7 @@ main>.hero{order:0}
 
 
 
-<section id="clip-vuelta" style="margin:2rem auto;padding:1.5rem;border:2px solid #d71920;background:#111;color:#fff;max-width:1100px">
-  <div class="section-head"><h2>Sintonía «Miércoles»</h2><small>CLIP</small></div>
-  <div style="max-width:340px;margin:0 auto;width:100%">
-    <video id="clip-miercoles" controls playsinline preload="none" style="width:100%;aspect-ratio:9/16;background:#000;border:2px solid #f5d328;box-shadow:6px 6px #d71920"></video>
-  </div>
-</section>
-<script>
-(function(){
-  var v=document.getElementById('clip-miercoles'); if(!v) return;
-  var cargado=false;
-  function cargar(){
-    if(cargado) return; cargado=true;
-    var s=document.createElement('script'); s.src='clip-miercoles.js';
-    s.onload=function(){ if(window.CLIP_MIERCOLES){ v.src=window.CLIP_MIERCOLES; } };
-    document.body.appendChild(s);
-  }
-  v.addEventListener('play',cargar);
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ cargar(); io.disconnect(); } },{rootMargin:'400px'});
-    io.observe(v);
-  } else { window.addEventListener('load',cargar); }
-})();
-</script>
+
 
 <section id="app-radikal" class="app-promo" style="margin:2rem auto;padding:1.5rem;border:2px solid #d71920;background:#111;color:#fff;max-width:1100px">
   <div class="section-head"><h2>Radikal Sonoro en tu móvil</h2><small>APP GRATUITA · PRUEBA</small></div>
