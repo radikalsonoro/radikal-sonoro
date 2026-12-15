@@ -870,6 +870,21 @@ header .tagline{margin:4px 220px 5px 0!important}
 #back-to-top:hover .back-arrow,#back-to-top:focus-visible .back-arrow{color:var(--red)}
 @media(max-width:700px){#back-to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:54px;padding:13px 15px;font-size:18px;box-shadow:5px 5px 0 #000}}
 @media(prefers-reduced-motion:reduce){#back-to-top{transition:none}}
+
+#vuelta-popup{position:fixed;left:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:120;width:min(390px,calc(100vw - 44px));padding:20px 20px 18px;border:3px solid var(--yellow);background:linear-gradient(145deg,#1a0205,#080808 62%);color:#fff;box-shadow:8px 8px 0 var(--red);transform:rotate(-.6deg) translateY(24px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility .25s}
+#vuelta-popup.is-visible{opacity:1;visibility:visible;transform:rotate(-.6deg) translateY(0);pointer-events:auto}
+#vuelta-popup .vuelta-kicker{display:inline-block;background:var(--yellow);color:#000;padding:5px 9px;font:900 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-1.5deg)}
+#vuelta-popup h2{margin:12px 34px 6px 0;font:900 38px/.95 var(--display);text-transform:uppercase}
+#vuelta-popup h2 span{color:var(--red);-webkit-text-stroke:1px #fff}
+#vuelta-popup p{margin:0 0 14px;font-size:16px;line-height:1.45}
+#vuelta-popup p strong{color:var(--yellow)}
+#vuelta-popup .vuelta-actions{display:flex;gap:10px;flex-wrap:wrap}
+#vuelta-popup .vuelta-cta{display:inline-flex;align-items:center;min-height:48px;padding:12px 15px;background:var(--red);border:2px solid #fff;color:#fff;text-decoration:none;font:900 18px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;box-shadow:4px 4px 0 #000}
+#vuelta-popup .vuelta-cta:hover,#vuelta-popup .vuelta-cta:focus-visible{background:var(--yellow);color:#000;outline:3px solid #fff;outline-offset:2px}
+#vuelta-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:2px solid #fff;background:#000;color:#fff;font:900 22px/1 var(--body);cursor:pointer}
+#vuelta-close:hover,#vuelta-close:focus-visible{background:var(--red);outline:3px solid var(--yellow);outline-offset:2px}
+@media(max-width:700px){#vuelta-popup{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;padding:17px 16px 15px;box-shadow:6px 6px 0 var(--red)}#vuelta-popup h2{font-size:32px}#vuelta-popup p{font-size:15px}#vuelta-popup .vuelta-cta{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#vuelta-popup{transition:none}}
 </style>
 
 <!-- Google Analytics 4 · Radikal Sonoro -->
@@ -1731,6 +1746,41 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
     }
   });
   update();
+})();
+</script>
+
+<aside id="vuelta-popup" role="dialog" aria-modal="false" aria-labelledby="vuelta-popup-title" aria-hidden="true">
+  <button id="vuelta-close" type="button" aria-label="Cerrar aviso de vuelta del programa">✕</button>
+  <span class="vuelta-kicker">🔥 Se acabó el silencio</span>
+  <h2 id="vuelta-popup-title">Volvemos el <span>13 de enero</span></h2>
+  <p>Miércoles <strong>13 de enero de 2027</strong>, de <strong>20:00 a 22:00 h</strong>, en directo en Ágora Sol Radio.</p>
+  <div class="vuelta-actions"><a class="vuelta-cta" href="#proximamente">Ver próximo programa ↗</a></div>
+</aside>
+<script>
+(function(){
+  var popup=document.getElementById("vuelta-popup");
+  if(!popup)return;
+  var KEY="radikal-vuelta-popup-cerrado";
+  /* No molesto: no sale en enlaces directos a una sección, ni si ya se cerró en esta sesión, ni tras la vuelta. */
+  if(window.location.hash && window.location.hash!=="#inicio")return;
+  if(new Date()>=new Date("2027-01-14T00:00:00"))return;
+  try{if(window.sessionStorage.getItem(KEY))return;}catch(e){}
+  var closeBtn=document.getElementById("vuelta-close");
+  var cta=popup.querySelector(".vuelta-cta");
+  function hide(){
+    popup.classList.remove("is-visible");
+    popup.setAttribute("aria-hidden","true");
+    try{window.sessionStorage.setItem(KEY,"1");}catch(e){}
+  }
+  closeBtn.addEventListener("click",hide);
+  cta.addEventListener("click",hide);
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&popup.classList.contains("is-visible"))hide();
+  });
+  window.setTimeout(function(){
+    popup.classList.add("is-visible");
+    popup.setAttribute("aria-hidden","false");
+  },1200);
 })();
 </script>
 </body></html>
