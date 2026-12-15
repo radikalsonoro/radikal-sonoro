@@ -729,9 +729,9 @@ main>section{grid-column:1/-1;width:100%;box-sizing:border-box}
 
 /* PORTADA · lo nuevo arriba, menos bloques · orden visual real móvil y escritorio */
 main>.hero{order:0}
-#noticias{order:1}#lanzamientos{order:2}#conciertos{order:3}#videos{order:4}
-#radio{order:5}#proximamente{order:6}#newsletter{order:7}#banda-del-mes{order:8}
-#spotify{order:9}#clip-vuelta{order:10}#app-radikal{order:11}#quienes-somos{order:12}#contacto{order:13}
+#noticias{order:1}#lanzamientos{order:2}#conciertos{order:3}#videos{order:4}#spotify{order:5}
+#radio{order:6}#proximamente{order:7}#newsletter{order:8}#banda-del-mes{order:9}
+#clip-vuelta{order:10}#app-radikal{order:11}#quienes-somos{order:12}#contacto{order:13}
 @media(max-width:680px){
  main{display:flex!important;flex-direction:column!important}
  main>section{flex:0 0 auto;width:100%}
@@ -1480,13 +1480,15 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
  var feature=document.createElement("div");feature.className="magazine-interview";feature.appendChild(interview);
  left.appendChild(feature);
  var bottom=document.createElement("div");bottom.className="magazine-bottom";
- bottom.appendChild(news);bottom.appendChild(spotify);
+ bottom.appendChild(news);
  var hero=main.querySelector(".hero");
  if(hero)hero.remove();
  var who=document.getElementById("quienes-somos");
  main.insertBefore(top,main.firstChild);
  main.insertBefore(concerts,top.nextSibling);
  main.insertBefore(bottom,concerts.nextSibling);
+ var videos=document.getElementById("videos");
+ if(videos&&videos.parentNode===main)main.insertBefore(spotify,videos.nextSibling);else main.appendChild(spotify);
  if(who)main.appendChild(who);
 })();
 </script>
