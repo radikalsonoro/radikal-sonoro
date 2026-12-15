@@ -768,6 +768,14 @@ main>.hero{order:0}
  #clip-vuelta,#app-radikal{grid-column:span 6!important;margin:0!important;max-width:none!important}
  #spotify,#quienes-somos{grid-column:span 6!important}
 }
+
+/* Próximo programa centrado: sin hueco vacío a la derecha (PC y móvil) */
+#proximamente .program-promo{grid-template-columns:minmax(0,1fr)!important;justify-items:center}
+#proximamente .program-promo-info{align-items:center;text-align:center;width:100%;max-width:860px;margin:0 auto}
+#proximamente .program-promo-info>p{max-width:720px;margin-left:auto;margin-right:auto}
+#proximamente .program-promo .next-program-count{width:min(100%,560px);margin-left:auto;margin-right:auto;text-align:center;border-left:0;border-top:5px solid var(--yellow)}
+#proximamente .program-promo-actions{justify-content:center;width:100%}
+@media(max-width:680px){#proximamente .program-promo-info{max-width:100%}#proximamente .program-promo-actions{align-items:center}}
 </style>
 
 <!-- Google Analytics 4 · Radikal Sonoro -->
