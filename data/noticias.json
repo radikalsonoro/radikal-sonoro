@@ -120,7 +120,21 @@
     "url": "https://www.goetiamedia.com/ignite-apuesta-por-las-bandas-locales-en-su-gira-de-enero-por-la-peninsula/",
     "categoria": "HARDCORE",
     "imagen": "https://img.youtube.com/vi/_hsK1ShDPyE/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=_hsK1ShDPyE"
+    "video": "https://www.youtube.com/watch?v=_hsK1ShDPyE",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/48ErVeccMDF5UiHA4TdGWr"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/igniteband/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://ignitebandofficial.com/"
+      }
+    ]
   },
   {
     "titulo": "Desastre presentan «Santa Remuneración», quinto adelanto de su próximo disco",
@@ -154,7 +168,25 @@
     "url": "https://mariskalrock.com/actualidad/reveal-lanza-stormblessed-adelanto-de-the-road-so-far-su-proximo-ep-un-viaje-a-traves-del-metal-y-la-fantasia-epica/",
     "categoria": "METAL",
     "video": "https://www.youtube.com/watch?v=OdfyVDezDnM",
-    "imagen": "https://img.youtube.com/vi/OdfyVDezDnM/hqdefault.jpg"
+    "imagen": "https://img.youtube.com/vi/OdfyVDezDnM/hqdefault.jpg",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://revealband.bandcamp.com/music"
+      },
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/4eQCcZ8z3UMuATD4yqKVaF"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/revealbandofficial/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://www.revealband.com"
+      }
+    ]
   },
   {
     "titulo": "Talco anuncian «Freek»: ska-punk italiano con gira española en 2027",
@@ -164,7 +196,21 @@
     "url": "https://www.insonoro.com/noticia/128508/talco:-_freek_--una-reivindicacion-de-la-identidad-y-la-libertad-de-ser-uno-mismo",
     "categoria": "SKA-PUNK",
     "imagen": "https://img.youtube.com/vi/_Cr81KLmkM4/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=_Cr81KLmkM4"
+    "video": "https://www.youtube.com/watch?v=_Cr81KLmkM4",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/443KHruraFfm6t1cK8SJCc"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/talco_punkchanka/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://www.talco-punkchanka.com/"
+      }
+    ]
   },
   {
     "titulo": "Sanctuarium desatan su tercer álbum de death/doom: «Impetuous Behest For Detestable Expulsion»",
@@ -174,7 +220,21 @@
     "url": "https://atanathos.com/2026/12/08/sanctuarium-impetuous-behest-for-detestable-expulsion-nuevo-album-death-doom/",
     "categoria": "METAL",
     "imagen": "https://img.youtube.com/vi/islCn4biopw/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=islCn4biopw"
+    "video": "https://www.youtube.com/watch?v=islCn4biopw",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://sanctuarium.bandcamp.com/"
+      },
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/4p7ECKv7RKdJZZJhNw4hhZ"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/sanctuariumdeath/"
+      }
+    ]
   },
   {
     "titulo": "Putakaska, Txintxes y Obsesión Fatal estarán en el Demons Festival Punk de Bilbao",
@@ -184,7 +244,13 @@
     "url": "https://www.insonoro.com/noticia/128506/putakaska--txintxes-y-obsesion-fatal-estaran-en-el-demons-festival-punk-de-bilbao",
     "categoria": "PUNK",
     "imagen": "https://www.insonoro.com/especiales/2024imagenes/20261209-kaska.jpg",
-    "video": "https://www.youtube.com/watch?v=vPtYjPh720M"
+    "video": "https://www.youtube.com/watch?v=vPtYjPh720M",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/album/2Gj8ckHQ7Pfu8LYSomwoIW"
+      }
+    ]
   },
   {
     "titulo": "Los Fastidios presentan «Ilegal Ska», adelanto de «Here We Are: 35 Years EP»",
@@ -194,7 +260,21 @@
     "url": "https://popnable.com/italy/songs/1587826-los-fastidios-ilegal-ska",
     "categoria": "SKA-PUNK",
     "imagen": "https://contrainformacionpunk.wordpress.com/wp-content/uploads/2020/04/92962919_234656221068908_6467045726328193024_n.jpg",
-    "video": "https://www.youtube.com/watch?v=JnCUynNPejk"
+    "video": "https://www.youtube.com/watch?v=JnCUynNPejk",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/7mj1qBxQNKorkNUCHXjOw9"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/losfastidios_official/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://www.losfastidios.net/"
+      }
+    ]
   },
   {
     "titulo": "Reincidentes y Kutxi Romero presentan «El Peine de la Libertad»",
@@ -204,7 +284,21 @@
     "url": "https://www.insonoro.com/noticia/128400/reincidentes-y-kutxi-romero-presentan-_el-peine-de-la-libertad_--primer-adelanto-de-su-disco-conjunto",
     "categoria": "PUNK ROCK",
     "imagen": "https://img.youtube.com/vi/Rlcw8OYZC7U/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=YLTjIqeXdfE"
+    "video": "https://www.youtube.com/watch?v=YLTjIqeXdfE",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/6AZ89uxvjtR2Cpe1hE3kpX"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/reincidentesrock/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://reincidentes.online"
+      }
+    ]
   },
   {
     "titulo": "The Interrupters presentan «Back From The Dead», adelanto de «Battle Scars»",
@@ -214,7 +308,21 @@
     "url": "https://www.insonoro.com/noticia/128365/the-interrupters-presentan-_back-from-the-dead_--nuevo-adelanto-de-su-proximo-disco-_battle-scars_",
     "categoria": "SKA-PUNK",
     "imagen": "https://s1.ticketm.net/dam/a/d00/9ac33d8e-0997-4e76-996e-7160d5135d00_RETINA_PORTRAIT_3_2.jpg",
-    "video": "https://www.youtube.com/watch?v=dnF2O-4irMo"
+    "video": "https://www.youtube.com/watch?v=dnF2O-4irMo",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/25Maank76ry2Tmbi2Ql1SF"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/theinterrupters/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://theinterrupters.com"
+      }
+    ]
   },
   {
     "titulo": "YESKA homenajea a ROBE INIESTA versionando «Romperás» de EXTREMODURO",
@@ -224,7 +332,17 @@
     "url": "/noticia-yeska-homenaje-robe-romperas.html",
     "categoria": "PUNK ROCK / HOMENAJE",
     "imagen": "https://img.youtube.com/vi/C-jgWJuAW-M/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=C-jgWJuAW-M"
+    "video": "https://www.youtube.com/watch?v=C-jgWJuAW-M",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/745VrAQSrPtpBc7rIOQ5J1"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/yeskaofficial/"
+      }
+    ]
   },
   {
     "titulo": "Monument Shift lanza «Thoughts and Prayers», su nuevo single de metalcore",
@@ -234,7 +352,17 @@
     "url": "/noticia-monument-shift-thoughts-and-prayers.html",
     "categoria": "METALCORE",
     "imagen": "https://img.youtube.com/vi/xs-lVQ_s9lw/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=xs-lVQ_s9lw"
+    "video": "https://www.youtube.com/watch?v=xs-lVQ_s9lw",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://monumentshift.bandcamp.com/"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/monumentshift/"
+      }
+    ]
   },
   {
     "titulo": "NOIR FRONTERIZO estrena su nuevo disco, «Otra Vez Ruido»",
@@ -244,7 +372,17 @@
     "url": "/noticia-noir-fronterizo-otra-vez-ruido.html",
     "categoria": "ROCK / ROCK AND ROLL",
     "imagen": "https://img.youtube.com/vi/S593JkFenms/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=S593JkFenms"
+    "video": "https://www.youtube.com/watch?v=S593JkFenms",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/2iGhf4qXfmEfv5uVjyHPyE"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/noirfronterizo/"
+      }
+    ]
   },
   {
     "titulo": "Ondarru Hardcore Festibala celebra su tercera edición en diciembre",
@@ -264,7 +402,21 @@
     "url": "https://insonoro.com/",
     "categoria": "PUNK ROCK",
     "imagen": "https://img.youtube.com/vi/_VG3zpZ5raY/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=_VG3zpZ5raY"
+    "video": "https://www.youtube.com/watch?v=_VG3zpZ5raY",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/728RoHc1KnzggoepsGWPdk"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/porretasgrupo/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://www.porretas.es/"
+      }
+    ]
   },
   {
     "titulo": "Los Pelukeros de Punset presentan un nuevo adelanto de su disco en directo",
@@ -274,7 +426,21 @@
     "url": "https://insonoro.com/",
     "categoria": "PUNK ROCK",
     "imagen": "https://img.youtube.com/vi/Z_szEoO2a5o/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=Z_szEoO2a5o"
+    "video": "https://www.youtube.com/watch?v=Z_szEoO2a5o",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://lospelukerosdepunset.bandcamp.com/"
+      },
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/6juxKdApXKZBmcsINhuCb5"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/lospelukerosdepunset/"
+      }
+    ]
   },
   {
     "titulo": "Escape From The Zoo vuelve con «Sea Of Apathy» y anuncia nuevo álbum",
@@ -284,7 +450,25 @@
     "url": "https://www.thepunksite.com/news/escape-from-the-zoo-return-with-sea-of-apathy-single-announce-new-album-us-tour/",
     "categoria": "SKA-PUNK",
     "imagen": "https://img.youtube.com/vi/qXWg2dQp4yQ/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=qXWg2dQp4yQ"
+    "video": "https://www.youtube.com/watch?v=qXWg2dQp4yQ",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://escapefromthezoo.bandcamp.com/"
+      },
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/1kaJf2YdbX5rWUQLTAHhwd"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/escapefromthezooofficial/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://eftztheband.com"
+      }
+    ]
   },
   {
     "titulo": "Skontra despedirá a su guitarrista Fredo en el Raposu Rock",
@@ -294,7 +478,21 @@
     "url": "https://www.insonoro.com/noticia/128192/skontra-despedira-a-su-guitarrista-fredo-este-sabado-en-oviedo-dentro-del-raposu-rock",
     "categoria": "PUNK / ROCK ESTATAL",
     "imagen": "https://img.youtube.com/vi/O4xunX_l62o/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=O4xunX_l62o"
+    "video": "https://www.youtube.com/watch?v=O4xunX_l62o",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://skontra.bandcamp.com/"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/skontra_punk_folk/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://www.skontra.net/"
+      }
+    ]
   },
   {
     "titulo": "Sons of Aguirre & Scila presentan «Millonario Temporalmente Pobre», segundo adelanto de su nuevo disco",
@@ -304,7 +502,21 @@
     "url": "https://www.insonoro.com/noticia/128017/sons-of-aguirre-&-scila-presentan-_millonario-temporalmente-pobre_--segundo-adelanto-de-su-nuevo-disco",
     "categoria": "PUNK / RAP / METAL",
     "imagen": "https://img.youtube.com/vi/Lgb5_6OmjpE/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=Lgb5_6OmjpE"
+    "video": "https://www.youtube.com/watch?v=Lgb5_6OmjpE",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/album/6wMTmUxEyAGI24Bt2fNQzB"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/sonsofaguirre/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://sonsofaguirre.es/"
+      }
+    ]
   },
   {
     "titulo": "Rock a Foc reunirá cuatro bandas de punk este sábado en Valencia",
@@ -324,7 +536,17 @@
     "url": "https://www.insonoro.com/noticia/128015/sick-brains-publica-_live-at-the-rock-&-blues_--su-nuevo-disco-en-directo-",
     "categoria": "PUNK ROCK",
     "imagen": "https://img.youtube.com/vi/E7LVODAQOno/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=E7LVODAQOno"
+    "video": "https://www.youtube.com/watch?v=E7LVODAQOno",
+    "enlaces": [
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/sickbrains_oficial/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://www.sickbrains.com/"
+      }
+    ]
   },
   {
     "titulo": "Itinerum encabezará la segunda edición del Gabonak Metal Fest en Vitoria-Gasteiz",
@@ -334,7 +556,17 @@
     "url": "https://www.insonoro.com/noticia/128005/itinerum-encabezara-la-segunda-edicion-del-gabonak-metal-fest-en-vitoria-gasteiz-",
     "categoria": "METAL / FESTIVALES",
     "imagen": "https://img.youtube.com/vi/XjFzZl_jejo/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=XjFzZl_jejo"
+    "video": "https://www.youtube.com/watch?v=XjFzZl_jejo",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/5qXMlO4rdHnziU2yiIQUsU"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/itinerum_official/"
+      }
+    ]
   },
   {
     "titulo": "Puraposse celebra diez años de punk rock con el recopilatorio «13 The 10»",
@@ -344,7 +576,17 @@
     "url": "https://www.insonoro.com/noticia/128003/puraposse-celebra-sus-diez-anos-de-carrera-con-el-recopilatorio-_13-the-10_",
     "categoria": "PUNK ROCK",
     "imagen": "https://img.youtube.com/vi/9jaxhueeZy0/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=9jaxhueeZy0"
+    "video": "https://www.youtube.com/watch?v=9jaxhueeZy0",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/album/7s8la9u7mF8GillHdyg8HX"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/puraposse/"
+      }
+    ]
   },
   {
     "titulo": "Manifa anuncia sus primeras fechas de conciertos para 2027 y prepara nuevo disco",
@@ -354,7 +596,17 @@
     "url": "https://www.insonoro.com/noticia/128002/manifa-anuncia-sus-primeras-fechas-de-conciertos-para-2027-y-prepara-nuevo-disco",
     "categoria": "PUNK / CONCIERTOS",
     "imagen": "https://img.youtube.com/vi/SMbYxzXpzag/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=SMbYxzXpzag"
+    "video": "https://www.youtube.com/watch?v=SMbYxzXpzag",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/7ynFnXnaMHYbTeT4JQ97tc"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/manifa_punk/"
+      }
+    ]
   },
   {
     "titulo": "Circle Jerks regresan con «Revenge Of Nervous Breakdown», su primera grabación en 31 años",
@@ -364,7 +616,25 @@
     "url": "https://tightenupzine.com/circle-jerks-return-with-new-recording-revenge-of-nervous-breakdown-after-31-years/",
     "categoria": "HARDCORE PUNK",
     "imagen": "https://img.youtube.com/vi/NO_QaA2LWO0/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=NO_QaA2LWO0"
+    "video": "https://www.youtube.com/watch?v=NO_QaA2LWO0",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://circlejerks.bandcamp.com/"
+      },
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/4ubY8RYfXkcEqgjEMDuLYl"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/circlejerksband/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://circlejerks.net"
+      }
+    ]
   },
   {
     "titulo": "Tótem Feral estrena «Malabestia», primer adelanto de su próximo disco",
@@ -373,7 +643,17 @@
     "fuente": "Insonoro",
     "url": "https://insonoro.com/noticia/127928/totem-feral-estrena-_malabestia_--primer-adelanto-de-su-proximo-disco",
     "imagen": "https://img.youtube.com/vi/OJbd2YddfUQ/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=OJbd2YddfUQ"
+    "video": "https://www.youtube.com/watch?v=OJbd2YddfUQ",
+    "enlaces": [
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/totem_feral/"
+      },
+      {
+        "texto": "Escuchar",
+        "url": "https://orcd.co/totemferal_malabestia"
+      }
+    ]
   },
   {
     "titulo": "T.O.C. presenta «Deja Los Miedos Caer», segundo avance de «Tú Eres La Mercancía»",
@@ -383,7 +663,13 @@
     "url": "https://open.spotify.com/intl-es/album/36ApDKMEixBRArjC2yTSWI",
     "categoria": "ROCK / ALTERNATIVA",
     "imagen": "https://img.youtube.com/vi/Idc8t9eOaiU/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=Idc8t9eOaiU"
+    "video": "https://www.youtube.com/watch?v=Idc8t9eOaiU",
+    "enlaces": [
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/album/36ApDKMEixBRArjC2yTSWI"
+      }
+    ]
   },
   {
     "titulo": "Underoath actuarán en Madrid en 2027 junto a Saosin e I Promised The World",
@@ -393,7 +679,25 @@
     "url": "https://www.madnesslive.es/es/pagina/390-underoath-con-la-participacion-de-saosin-y-i-promised-the-world-en-abril-de-2027",
     "categoria": "POST-HARDCORE / METALCORE",
     "imagen": "https://img.youtube.com/vi/RaFZXbnLjoA/hqdefault.jpg",
-    "video": "https://www.youtube.com/watch?v=RaFZXbnLjoA"
+    "video": "https://www.youtube.com/watch?v=RaFZXbnLjoA",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://underoath.bandcamp.com/album/the-place-after-this-one"
+      },
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/artist/3GzWhE2xadJiW8MqRKIVSK"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/underoathband/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://www.underoath777.com/"
+      }
+    ]
   },
   {
     "titulo": "DÜRÜM lanza «Francoland», su single debut",
@@ -403,6 +707,16 @@
     "url": "https://youtu.be/-KmmfMvEaWw",
     "video": "https://youtu.be/-KmmfMvEaWw",
     "escucha": "https://orcd.co/durum_francoland",
-    "imagen": "https://img.youtube.com/vi/-KmmfMvEaWw/hqdefault.jpg"
+    "imagen": "https://img.youtube.com/vi/-KmmfMvEaWw/hqdefault.jpg",
+    "enlaces": [
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/durummetal/"
+      },
+      {
+        "texto": "Escuchar",
+        "url": "https://orcd.co/durum_francoland"
+      }
+    ]
   }
 ]
