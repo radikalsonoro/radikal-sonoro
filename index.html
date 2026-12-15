@@ -811,6 +811,50 @@ header .tagline{margin:4px 220px 5px 0!important}
  .programa-cartel small{font-size:12px;padding:10px 6px}
  .programa-next{padding:9px 10px}
 }
+
+/* PORTADA LIMPIA · maqueta aprobada 15/12/2026 tarde */
+#programa-hero{background:#050505;border:0;border-left:0;border-radius:0;box-shadow:none;padding:clamp(22px,3vw,38px) clamp(6px,2vw,22px) 10px;margin-top:6px}
+.programa-hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);gap:clamp(24px,4vw,56px);align-items:center}
+.programa-badges{margin-bottom:22px}
+.programa-badge.yellow{font-size:14px;padding:10px 18px;letter-spacing:.02em}
+#programa-hero h2{font-size:clamp(64px,7.2vw,112px);line-height:.92;letter-spacing:.01em}
+#programa-hero h2 span{display:block;color:var(--red);border-bottom:8px solid var(--yellow);width:max-content;max-width:100%;padding-bottom:8px}
+#programa-hero .programa-lead{font-size:clamp(18px,2vw,24px);line-height:1.35;color:#fff;margin-top:22px}
+#programa-hero .programa-lead .lead-sub{display:block;color:#bbb;font-size:.88em;margin-top:6px}
+.programa-cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.programa-cta-row a{display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border-radius:8px;font:900 16px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.programa-cta-row a.primary{background:var(--red);color:#fff}
+.programa-cta-row a.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.programa-cartel{width:min(430px,100%);border:0;box-shadow:0 18px 40px rgba(0,0,0,.7);transform:rotate(-1.2deg);justify-self:end;background:#111}
+.programa-cartel:before{content:"";position:absolute;z-index:3;left:50%;top:-14px;transform:translateX(-50%) rotate(-1deg);width:34%;height:28px;background:var(--yellow)}
+.programa-cartel img{aspect-ratio:auto;object-fit:contain}
+.programa-play{width:92px;height:92px;font-size:36px}
+.programa-cartel small{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.82);color:#fff;padding:10px;font:900 13px var(--mono);text-transform:uppercase}
+.programa-caption{grid-column:2;justify-self:end;text-align:right;color:#ccc;font-size:15px;margin-top:-8px}
+.programa-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.programa-card{display:block;background:#101010;border:1px solid #333;border-left:8px solid var(--red);border-radius:10px;padding:20px 22px;color:#fff;text-decoration:none}
+.programa-card:nth-child(2){border-left-color:var(--yellow)}
+.programa-card:nth-child(3){border-left-color:#fff}
+.programa-card small{display:block;color:var(--red);font:900 14px var(--display);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.programa-card:nth-child(2) small,.programa-card:nth-child(3) small{color:var(--yellow)}
+.programa-card strong{display:block;font-size:clamp(20px,2vw,27px);line-height:1.15}
+.programa-card span{display:block;color:#aaa;margin-top:6px;font-size:15px}
+.escena-strip{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:26px;padding:18px 2px 8px;border-top:1px solid #222}
+.escena-strip b{color:var(--red);font:900 17px var(--display);text-transform:uppercase;letter-spacing:.05em}
+.escena-strip a{color:#fff;font-weight:800;text-decoration:none}
+.escena-strip a:hover{color:var(--yellow)}
+@media(max-width:700px){
+ #programa-hero{padding:20px 4px 6px}
+ .programa-hero-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .programa-badge.yellow{font-size:clamp(11px,3.4vw,13px);padding:9px 13px;white-space:nowrap}
+ #programa-hero h2{font-size:clamp(54px,15vw,72px)}
+ #programa-hero .programa-lead{font-size:18px}
+ .programa-cta-row a{flex:1 1 100%;padding:16px 12px}
+ .programa-cartel{width:min(430px,100%);justify-self:center}
+ .programa-caption{grid-column:1;justify-self:center;text-align:center;margin-top:-10px}
+ .programa-cards{grid-template-columns:1fr;gap:12px;margin-top:24px}
+ .escena-strip{gap:8px 14px}
+}
 </style>
 
 <!-- Google Analytics 4 · Radikal Sonoro -->
@@ -883,9 +927,10 @@ header .tagline{margin:4px 220px 5px 0!important}
 <section id="programa-hero" aria-labelledby="programa-hero-title">
  <div class="programa-hero-grid">
   <div>
-   <div class="programa-badges"><span class="programa-badge red">● El programa</span><span class="programa-badge yellow">⏸ En pausa · Volvemos el 13 de enero</span></div>
+   <div class="programa-badges"><span class="programa-badge yellow">⏸ En pausa · Volvemos el 13 de enero</span></div>
    <h2 id="programa-hero-title">Se acabó <span>el silencio</span></h2>
-   <p class="programa-lead"><strong>Estamos en pausa.</strong> Volvemos el <strong>miércoles 13 de enero de 2027, 20:00–22:00</strong> en <a href="https://www.agorasolradio.org" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:900">Ágora Sol Radio</a>. Mientras, dale al play a la sintonía y sigue con el 24H y los podcasts.</p>
+   <p class="programa-lead"><strong>El programa de punk, hardcore, ska y metal</strong><span class="lead-sub">Miércoles · 20:00–22:00 · <a href="https://www.agorasolradio.org" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:900">Ágora Sol Radio</a></span><span class="lead-sub">Con David y Milton. Ruido, resistencia y autogestión.</span></p>
+   <div class="programa-cta-row"><a class="primary" href="#spotify">▶ Escucha el podcast</a><a class="ghost" href="#conciertos">Agenda de conciertos</a></div>
   </div>
   <button type="button" class="programa-cartel" id="cartel-sintonia" aria-label="Escuchar la sintonía Miércoles">
    <img src="images/cartel-programa.svg" alt="Cartel de Radikal Sonoro: miércoles en vivo 20:00 a 22:00, Ágora Sol Radio" width="520" height="932" loading="eager" fetchpriority="high" decoding="async">
@@ -907,11 +952,14 @@ header .tagline{margin:4px 220px 5px 0!important}
   a.addEventListener('play',estado);a.addEventListener('pause',estado);a.addEventListener('ended',estado);
   })();
   </script>
-  <div class="programa-next">
-   <a class="cta" href="#radio">▶ Escuchar</a>
-   <a class="cta" href="#spotify" style="background:var(--yellow);color:#111!important">Último podcast</a>
-  </div>
+  <p class="programa-caption">Toca el cartel y suena la sintonía «Miércoles»</p>
  </div>
+ <div class="programa-cards">
+  <a class="programa-card" href="#proximamente"><small>Próximo programa</small><strong>Miércoles 13 de enero</strong><span>20:00–22:00 · En directo</span></a>
+  <a class="programa-card" href="#spotify"><small>Podcast</small><strong>Escucha el último programa</strong><span>Cuando quieras, donde quieras</span></a>
+  <a class="programa-card" href="#conciertos"><small>Agenda</small><strong>Conciertos de esta semana</strong><span>Madrid, sala a sala, con cartel</span></a>
+ </div>
+ <nav class="escena-strip" aria-label="La escena"><b>Y además, la escena:</b><a href="#noticias">Noticias</a><span aria-hidden="true">·</span><a href="#lanzamientos">Lanzamientos</a><span aria-hidden="true">·</span><a href="#videos">Bandas Libres</a><span aria-hidden="true">·</span><a href="#newsletter">Newsletter</a></nav>
 </section>
 <div id="escena-head">Y además, la escena</div>
 
