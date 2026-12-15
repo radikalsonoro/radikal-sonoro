@@ -731,7 +731,7 @@ main>section{grid-column:1/-1;width:100%;box-sizing:border-box}
 main>.hero{order:0}
 #noticias{order:1}#lanzamientos{order:2}#conciertos{order:3}#videos{order:4}#spotify{order:5}
 #radio{order:6}#proximamente{order:7}#newsletter{order:8}#banda-del-mes{order:9}
-#clip-vuelta{order:10}#app-radikal{order:11}#quienes-somos{order:12}#contacto{order:13}
+#clip-vuelta{order:10}#app-radikal{order:15}#quienes-somos{order:12}#contacto{order:13}
 /* PROGRAMA PROTAGONISTA · maqueta aprobada 15/12/2026 */
 #programa-hero{order:0;grid-column:1/-1;width:100%;box-sizing:border-box;margin:18px 0 0;padding:clamp(20px,3.5vw,42px);background:#0a0a0a;border:2px solid var(--red);border-left:12px solid var(--red);border-radius:14px;box-shadow:8px 8px #000;color:#fff}
 .programa-hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.7fr);gap:clamp(18px,3vw,40px);align-items:center}
@@ -751,7 +751,7 @@ main>.hero{order:0}
 #radio{order:2}#spotify{order:3}
 #noticias{order:5}#lanzamientos{order:6}#conciertos{order:7}#videos{order:8}
 #newsletter{order:9}#banda-del-mes{order:10}
-#clip-vuelta{order:11}#app-radikal{order:12}#quienes-somos{order:13}#contacto{order:14}
+#clip-vuelta{order:11}#app-radikal{order:15}#quienes-somos{order:13}#contacto{order:14}
 @media(min-width:900px){#radio,#spotify{grid-column:span 6!important;width:100%}}
 @media(max-width:700px){.programa-hero-grid{grid-template-columns:1fr}.programa-cartel{justify-self:center;width:min(320px,88vw)}.programa-next .cta{margin-left:0}}
 /* Spotify sin recorte en móvil ni PC */
@@ -765,7 +765,7 @@ main>.hero{order:0}
  main>section{flex:0 0 auto;width:100%}
 }
 @media(min-width:900px){
- #clip-vuelta,#app-radikal{grid-column:span 6!important;margin:0!important;max-width:none!important}
+ #clip-vuelta{grid-column:span 6!important;margin:0!important;max-width:none!important} #app-radikal{grid-column:1/-1!important}
  #spotify,#quienes-somos{grid-column:span 6!important}
 }
 
@@ -999,25 +999,6 @@ header .tagline{margin:4px 220px 5px 0!important}
 
 
 
-<section id="app-radikal" class="app-promo" style="margin:2rem auto;padding:1.5rem;border:2px solid #d71920;background:#111;color:#fff;max-width:1100px">
-  <div class="section-head"><h2>Radikal Sonoro en tu móvil</h2><small>APP GRATUITA · PRUEBA</small></div>
-  <p>Instala Radikal Sonoro directamente desde esta web. Tendrás un icono en tu pantalla y acceso rápido a la radio, noticias y conciertos.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem">
-    <div style="padding:1rem;background:#1b1b1b">
-      <h3>Android</h3>
-      <p>Prueba la nueva versión instalable. No necesitas descargar un archivo APK.</p>
-      <button id="install-app" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:14px 20px;background:#d71920;color:#fff;border:2px solid #fff;text-decoration:none;font-weight:900;letter-spacing:.04em;box-shadow:4px 4px #f5d328;cursor:pointer">⬇ INSTALAR RADIKAL SONORO</button>
-      <p style="margin-top:.8rem;font-size:.85rem;color:#ddd">Se instala desde Chrome cuando el navegador ofrece la opción. Si no aparece, el botón te mostrará cómo añadirla a la pantalla de inicio.</p>
-      <p style="margin-top:1rem;font-size:.85rem"><a href="https://github.com/radikalsonoro/radikal-sonoro/releases/latest/download/radikal-sonoro.apk" style="color:#f5d328">¿Prefieres la versión APK anterior? Descárgala aquí.</a></p>
-    </div>
-    <div style="padding:1rem;background:#1b1b1b">
-      <h3>iPhone</h3>
-      <p>Abre esta web en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». Radikal Sonoro aparecerá con su propio icono.</p>
-      <p style="margin-top:1rem;font-size:.85rem;color:#ddd">Sin suscripciones ni pagos. Puedes quitar el icono cuando quieras.</p>
-    </div>
-  </div>
-</section>
-
 <section id="proximamente" class="upcoming">
 <div class="section-head"><h2>Próximo programa</h2><small>Ágora Sol Radio</small></div>
 <div class="next-program program-promo" style="grid-template-columns:minmax(0,1fr)">
@@ -1055,12 +1036,11 @@ header .tagline{margin:4px 220px 5px 0!important}
 
 </script>
 
-<section id="noticias"><div class="section-head"><h2>Últimas noticias</h2><small>Prioridad estatal · Sin fronteras</small></div><p class="small">Hasta seis historias de la escena punk, hardcore, ska, metal y underground, con una noticia destacada y selección equilibrada por género.</p><div id="news-status" role="status" aria-live="polite">Buscando noticias recientes…</div><ul class="list" id="news-list"><li>Conectando con las fuentes…</li></ul>
-<p class="archive-entry"><a href="archivo-noticias.html">VER TODAS LAS NOTICIAS ↗</a></p><p class="small">Fuentes consultadas: Maneras de Vivir, Insonoro, Esquirlas de Metal, MariskalRock, RockZone y prensa musical. Cada noticia enlaza a su publicación original.</p></section>
+<section id="noticias"><div class="section-head"><h2>Últimas noticias</h2></div><div id="news-status" role="status" aria-live="polite" style="display:none"></div><ul class="list" id="news-list"></ul>
+<p class="archive-entry"><a href="archivo-noticias.html">VER TODAS LAS NOTICIAS ↗</a></p></section>
 <section id="lanzamientos" aria-labelledby="lanzamientos-title">
 <div class="section-head"><h2 id="lanzamientos-title">Lanzamientos</h2><small>Punk · Metal · Ska · Hardcore · Oi!</small></div>
-<p class="launch-intro">Lo último de la escena independiente, con las novedades en primer plano y el archivo de publicaciones anteriores al final. Discos, EPs, singles y videoclips con enlaces oficiales.</p>
-<p class="launch-intro">Novedades verificadas de diciembre de 2026. Los lanzamientos recientes aparecen aquí en primer plano; las publicaciones anteriores permanecen conservadas en el archivo.</p>
+<p class="launch-intro">Discos, EPs, singles y videoclips de la escena independiente, con enlaces oficiales.</p>
 <div class="launch-grid">
 <article class="launch-card launch-item" data-published="2026-12-11">
 <span class="launch-sticker rs-new-sticker" aria-label="Lanzamiento nuevo">NEW</span>
@@ -1140,7 +1120,7 @@ header .tagline{margin:4px 220px 5px 0!important}
 <details class="launch-archive" style="margin-top:28px;border-top:2px solid #d7192d;padding-top:18px">
 <summary style="cursor:pointer;font:900 1.15rem Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase">Archivo de lanzamientos anteriores · Abrir archivo</summary>
 <h3 class="launch-archive-heading">Selección anterior · Diciembre 2026</h3>
-<p class="launch-intro">Estas cuatro publicaciones salen de primera línea y quedan conservadas aquí como archivo.</p>
+
 <div class="launch-grid">
 <article class="launch-card launch-item" data-published="2026-12-02">
 <span class="launch-sticker rs-new-sticker" aria-label="Lanzamiento nuevo">NEW</span>
@@ -1168,7 +1148,7 @@ header .tagline{margin:4px 220px 5px 0!important}
 </article>
 </div>
 
-<p class="launch-intro">Publicaciones anteriores que se conservan para consulta. Las nuevas incorporaciones irán siempre en la parte principal.</p>
+
 <article class="launch-featured launch-item" data-published="2026-11-28">
 <span class="launch-country-sticker" aria-label="País: ESPAÑA">ESPAÑA</span>
 <a class="launch-cover" href="https://angelusapatrida.bandcamp.com/album/the-reckoning" target="_blank" rel="noopener noreferrer" aria-label="Escuchar The Reckoning de Angelus Apatrida"><img src="https://www.hellpress.com/wp-content/uploads/2026/08/angelus-apatrida-the-reckoning-600x600.jpg" alt="Portada de The Reckoning de Angelus Apatrida" loading="lazy"></a>
@@ -1225,6 +1205,25 @@ header .tagline{margin:4px 220px 5px 0!important}
   <p style="margin-top:1rem;font-size:.9rem">¿No se carga el formulario? <a href="https://radikalsonororadio.substack.com" target="_blank" rel="noopener noreferrer" style="color:#f5d328;font-weight:900">Suscríbete gratis en Substack ↗</a></p>
 </section>
 <section id="contacto"><div class="section-head"><h2>Contacto y redes</h2><small>Estamos al otro lado</small></div><div class="box"><p><strong>¿Tienes una noticia, propones una entrevista o quieres presentar un especial?</strong></p><p class="small">Rellena el formulario y tu mensaje llegará directamente al equipo de Radikal Sonoro. No necesitas abrir ninguna aplicación de correo.</p><div style="background:#111;border:3px solid #111;box-shadow:5px 5px #d7192d;padding:16px;margin:14px 0"><p style="margin:0 0 6px;color:#f0ece3;font-weight:900;text-transform:uppercase;letter-spacing:.04em">📩 Bandas, salas y promotoras</p><p style="margin:0 0 14px;color:#f0ece3">Envíanos notas de prensa, conciertos y lanzamientos a <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contacto@radikalsonoro.es&su=Info%20para%20Radikal%20Sonoro%3A%20banda%2Fevento" target="_blank" rel="noopener noreferrer" style="color:#f5d328;font-weight:900;overflow-wrap:anywhere">contacto@radikalsonoro.es</a></p><a class="cta" href="https://mail.google.com/mail/?view=cm&fs=1&to=contacto@radikalsonoro.es&su=Info%20para%20Radikal%20Sonoro%3A%20banda%2Fevento" target="_blank" rel="noopener noreferrer">✉ Envíanos tu info</a> <button type="button" class="cta" style="cursor:pointer" onclick="navigator.clipboard&&navigator.clipboard.writeText('contacto@radikalsonoro.es').then(function(){this.textContent='✓ Correo copiado'}.bind(this))">Copiar correo</button></div><form id="contact-form" action="https://formsubmit.co/radikalsonororadio@gmail.com" method="POST" enctype="multipart/form-data"><input type="hidden" name="_subject" value="Nuevo mensaje · Radikal Sonoro"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://radikalsonoro.es/gracias.html"><input type="text" name="_honey" style="display:none"><label>¿Qué quieres proponernos? *<select name="tipo" required><option value="">Selecciona una opción</option><option>Enviar una noticia</option><option>Proponer una entrevista</option><option>Proponer un programa especial</option><option>Otra colaboración</option></select></label><div class="formrow"><label>Nombre o banda *<input name="nombre" required></label><label>Tu correo *<input type="email" name="email" required></label></div><label>País / Ciudad *<input name="pais_ciudad" required placeholder="Ej.: España / Madrid"></label><label>Asunto *<input name="asunto" required></label><label>Cuéntanos la propuesta *<textarea name="mensaje" rows="5" required placeholder="Información, enlaces, fechas y cualquier detalle importante…"></textarea></label><label>Adjuntar fotos, cartel o dossier (opcional)<input type="file" name="adjunto" accept="image/*,.pdf"></label><button class="chip" type="submit">Enviar propuesta</button><p class="small">El envío se realiza desde la web. Puedes adjuntar imágenes o un PDF (límite total de 10 MB).</p></form><ul class="list" id="contactlist"></ul><div class="socials" id="redes"></div></div></section>
+<section id="app-radikal" class="app-promo" style="margin:2rem auto;padding:1.5rem;border:2px solid #d71920;background:#111;color:#fff;max-width:1100px">
+  <div class="section-head"><h2>Radikal Sonoro en tu móvil</h2><small>APP GRATUITA</small></div>
+  <p>Instala Radikal Sonoro directamente desde esta web. Tendrás un icono en tu pantalla y acceso rápido a la radio, noticias y conciertos.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem">
+    <div style="padding:1rem;background:#1b1b1b">
+      <h3>Android</h3>
+      <p>Instala Radikal Sonoro en tu móvil. No necesitas descargar un archivo APK.</p>
+      <button id="install-app" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:14px 20px;background:#d71920;color:#fff;border:2px solid #fff;text-decoration:none;font-weight:900;letter-spacing:.04em;box-shadow:4px 4px #f5d328;cursor:pointer">⬇ INSTALAR RADIKAL SONORO</button>
+      <p style="margin-top:.8rem;font-size:.85rem;color:#ddd">Se instala desde Chrome cuando el navegador ofrece la opción. Si no aparece, el botón te mostrará cómo añadirla a la pantalla de inicio.</p>
+      <p style="margin-top:1rem;font-size:.85rem"><a href="https://github.com/radikalsonoro/radikal-sonoro/releases/latest/download/radikal-sonoro.apk" style="color:#f5d328">¿Prefieres la versión APK anterior? Descárgala aquí.</a></p>
+    </div>
+    <div style="padding:1rem;background:#1b1b1b">
+      <h3>iPhone</h3>
+      <p>Abre esta web en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». Radikal Sonoro aparecerá con su propio icono.</p>
+      <p style="margin-top:1rem;font-size:.85rem;color:#ddd">Sin suscripciones ni pagos. Puedes quitar el icono cuando quieras.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 <footer>RADIKAL SONORO RADIO SHOW · HECHO POR LA ESCENA, PARA LA ESCENA.</footer>
 <script>
