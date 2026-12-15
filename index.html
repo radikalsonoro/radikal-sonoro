@@ -798,14 +798,17 @@ header .tagline{margin:4px 220px 5px 0!important}
  header h1{font-size:34px!important;margin:4px 0 2px!important}
  header .tagline{font-size:7.5px!important;margin:3px 0!important}
  .header-stamp{display:none}
- #programa-hero{margin-top:8px;padding:14px}
- .programa-hero-grid{grid-template-columns:minmax(0,1fr) 128px;gap:12px;align-items:start}
- .programa-badge{font-size:9px;padding:5px 8px}
- #programa-hero h2{font-size:31px;line-height:.95}
- #programa-hero .programa-lead{font-size:13.5px;line-height:1.35}
- .programa-cartel{width:128px;justify-self:end}
- .programa-play{width:52px;height:52px;font-size:21px}
- .programa-cartel small{font-size:9px;padding:7px 4px}
+ #programa-hero{margin-top:8px;padding:18px 16px 20px}
+ .programa-hero-grid{grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+ .programa-badges{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:14px}
+ .programa-badge{font-size:clamp(10px,3.1vw,12px);padding:7px 11px;white-space:nowrap;max-width:100%;box-sizing:border-box}
+ #programa-hero h2{font-size:clamp(42px,11.5vw,56px);line-height:.98;padding-top:4px;overflow:visible}
+ #programa-hero h2 span{display:block}
+ #programa-hero .programa-lead{font-size:15.5px;line-height:1.45;margin-top:14px}
+ .programa-cartel{width:min(360px,100%);justify-self:center;box-shadow:6px 6px var(--yellow)}
+ .programa-cartel img{aspect-ratio:auto;object-fit:contain}
+ .programa-play{width:76px;height:76px;font-size:30px}
+ .programa-cartel small{font-size:12px;padding:10px 6px}
  .programa-next{padding:9px 10px}
 }
 </style>
