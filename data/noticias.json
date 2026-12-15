@@ -58,6 +58,10 @@
     "video": "https://www.youtube.com/watch?v=BhWAsUNeOSI",
     "enlaces": [
       {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/marsteelgt/"
+      },
+      {
         "texto": "YouTube",
         "url": "https://www.youtube.com/@marsteelgt"
       }
