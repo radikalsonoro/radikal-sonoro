@@ -862,6 +862,14 @@ header .tagline{margin:4px 220px 5px 0!important}
  .escena-strip b{grid-column:1/-1;justify-content:center;text-align:center;font-size:28px;padding:14px 10px}
  .escena-strip a{min-height:62px;padding:14px 8px;font-size:21px}
 }
+
+#back-to-top{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:14px 18px;border:3px solid var(--yellow);background:var(--red);color:#fff;box-shadow:6px 6px 0 #000;font:900 20px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(18px) rotate(-1deg);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+#back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0) rotate(-1deg);pointer-events:auto}
+#back-to-top:hover,#back-to-top:focus-visible{background:var(--yellow);color:#000;transform:translateY(-3px) rotate(-1deg);outline:3px solid #fff;outline-offset:2px}
+#back-to-top .back-arrow{color:var(--yellow);font-size:24px;line-height:1}
+#back-to-top:hover .back-arrow,#back-to-top:focus-visible .back-arrow{color:var(--red)}
+@media(max-width:700px){#back-to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:54px;padding:13px 15px;font-size:18px;box-shadow:5px 5px 0 #000}}
+@media(prefers-reduced-motion:reduce){#back-to-top{transition:none}}
 </style>
 
 <!-- Google Analytics 4 · Radikal Sonoro -->
@@ -1695,6 +1703,34 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
   if(grids.length<2)return;
   var main=grids[0],archive=grids[grids.length-1];
   Array.from(main.querySelectorAll(".launch-item")).slice(6).forEach(function(c){archive.appendChild(c);});
+})();
+</script>
+
+<button id="back-to-top" type="button" aria-label="Volver arriba, al inicio" aria-hidden="true" tabindex="-1"><span class="back-arrow" aria-hidden="true">↑</span> Inicio</button>
+<script>
+(function(){
+  var btn=document.getElementById("back-to-top");
+  if(!btn)return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var show=window.scrollY>520;
+    btn.classList.toggle("is-visible",show);
+    btn.setAttribute("aria-hidden",show?"false":"true");
+    btn.tabIndex=show?0:-1;
+  }
+  window.addEventListener("scroll",function(){
+    if(!ticking){ticking=true;requestAnimationFrame(update);}
+  },{passive:true});
+  window.addEventListener("resize",update,{passive:true});
+  btn.addEventListener("click",function(){
+    var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+    if(window.history&&window.history.replaceState){
+      window.history.replaceState(null,"",window.location.pathname+window.location.search);
+    }
+  });
+  update();
 })();
 </script>
 </body></html>
