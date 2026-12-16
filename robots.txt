@@ -2,5 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /gracias.html
 Disallow: /newsletter-demo.html
+Disallow: /vista-previa.html
+Disallow: /preview/
+Disallow: /preview-fanzine/
+Disallow: /propuesta/
+Disallow: /backup/
 
 Sitemap: https://radikalsonoro.es/sitemap.xml
