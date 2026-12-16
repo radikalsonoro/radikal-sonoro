@@ -1020,5 +1020,21 @@
     "promotor": "CHNSW! Entertainment",
     "categoria": "PUNK ROCK",
     "cartel_ajuste": "contain"
+  },
+  {
+    "fecha": "2027-04-30",
+    "hora": "",
+    "evento": "Wolfbrigade — Howl Across Europe 2027",
+    "artistas": "Wolfbrigade",
+    "sala": "Dos Rombos",
+    "ciudad": "Badalona",
+    "pais": "España",
+    "url": "https://www.hfmncrew.cat/es/tickets/",
+    "cartel": "https://www.hellpress.com/wp-content/uploads/2026/09/wolfbrigade-howl-from-the-underground-600x600.jpg",
+    "fecha_publicacion": "2026-12-16",
+    "prioridad_radikal": true,
+    "promotor": "HFMN Crew",
+    "categoria": "CRUST",
+    "cartel_ajuste": "contain"
   }
 ]
