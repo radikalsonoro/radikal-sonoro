@@ -1005,6 +1005,65 @@ header .tagline{margin:4px 220px 5px 0!important}
  </div>
  <nav class="escena-strip" aria-label="La escena"><b>Y además, la escena:</b><a href="#noticias">Noticias</a><span aria-hidden="true">·</span><a href="#lanzamientos">Lanzamientos</a><span aria-hidden="true">·</span><a href="#videos">Bandas Libres</a><span aria-hidden="true">·</span><a href="#newsletter">Newsletter</a></nav>
 </section>
+<section id="hoy-escena" aria-labelledby="hoy-escena-title">
+<style>
+#hoy-escena{order:4;grid-column:1/-1;width:100%;box-sizing:border-box;margin:0;padding:clamp(18px,2.5vw,30px);background:#0a0a0a;border:2px solid var(--red,#d71920);border-radius:14px;box-shadow:8px 8px #000;color:#fff}
+#hoy-escena .hoy-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:16px}
+#hoy-escena h2{margin:0;font:900 clamp(30px,4.5vw,52px)/1 var(--display,sans-serif);text-transform:uppercase;color:#fff}
+#hoy-escena h2 span{color:var(--yellow,#ffd400)}
+#hoy-escena .hoy-fecha{font:900 13px/1 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;background:var(--yellow,#ffd400);color:#111;padding:7px 12px;border-radius:999px;transform:rotate(-1.5deg)}
+#hoy-escena .hoy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#hoy-escena .hoy-card{display:flex;flex-direction:column;background:#151515;border:2px solid #333;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none}
+#hoy-escena .hoy-card img{width:100%;height:190px;object-fit:cover;display:block;background:#222}
+#hoy-escena .hoy-card .hoy-body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+#hoy-escena .hoy-tag{align-self:flex-start;font:900 11px/1 var(--mono,monospace);letter-spacing:.07em;text-transform:uppercase;background:var(--red,#d71920);color:#fff;padding:6px 9px;transform:rotate(-1deg)}
+#hoy-escena .hoy-tag.yellow{background:var(--yellow,#ffd400);color:#111}
+#hoy-escena .hoy-card strong{font-size:19px;line-height:1.2}
+#hoy-escena .hoy-card span{color:#ddd;font-size:14px;line-height:1.45}
+#hoy-escena .hoy-card .hoy-go{margin-top:auto;font:900 13px/1 var(--mono,monospace);text-transform:uppercase;color:var(--yellow,#ffd400)}
+#hoy-escena .finde{margin-top:22px;border-top:3px dashed #444;padding-top:18px}
+#hoy-escena .finde h3{margin:0 0 4px;font:900 clamp(24px,3.5vw,38px)/1 var(--display,sans-serif);text-transform:uppercase}
+#hoy-escena .finde h3 span{color:var(--red,#d71920)}
+#hoy-escena .finde>p{margin:0 0 14px;color:#ccc}
+#hoy-escena .finde-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#hoy-escena .finde-day{background:#111;border:2px solid #333;border-radius:10px;padding:14px}
+#hoy-escena .finde-day>h4{margin:0 0 12px;font:900 15px/1 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--yellow,#ffd400)}
+#hoy-escena .finde-item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:11px;align-items:center;padding:9px 0;border-top:1px solid #2c2c2c;color:#fff;text-decoration:none}
+#hoy-escena .finde-item:first-of-type{border-top:0;padding-top:0}
+#hoy-escena .finde-item img{width:64px;height:80px;object-fit:cover;border-radius:6px;background:#222}
+#hoy-escena .finde-item strong{display:block;line-height:1.25}
+#hoy-escena .finde-item .sala{display:block;margin-top:4px;font:900 12px/1.3 var(--mono,monospace);text-transform:uppercase;color:var(--yellow,#ffd400)}
+#hoy-escena .finde-item .entradas{display:block;margin-top:3px;font-size:13px;color:#bbb}
+#hoy-escena .finde-more{display:inline-block;margin-top:16px;background:var(--red,#d71920);color:#fff;font:900 14px/1 var(--mono,monospace);text-transform:uppercase;text-decoration:none;padding:13px 18px;border-radius:8px}
+@media(max-width:820px){#hoy-escena .hoy-grid,#hoy-escena .finde-grid{grid-template-columns:1fr}#hoy-escena .hoy-card img{height:210px}}
+</style>
+<div class="hoy-head"><h2 id="hoy-escena-title">Hoy en <span>la escena</span></h2><span class="hoy-fecha" id="hoy-fecha">Hoy</span></div>
+<div class="hoy-grid">
+<a class="hoy-card" href="#noticias"><img src="https://www.hellpress.com/wp-content/uploads/2026/09/wolfbrigade-howl-from-the-underground-600x600.jpg" alt="Wolfbrigade, portada de Howl From Underground" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Noticia del día · Crust</span><strong>Wolfbrigade traen su crust a Badalona</strong><span>Única fecha española anunciada: 30 de abril de 2027 en Dos Rombos, con HFMN Crew.</span><span class="hoy-go">Leer la noticia ↓</span></span></a>
+<a class="hoy-card" href="#conciertos"><img src="https://salaelsol.com/wp-content/uploads/2026/11/los-chicos.jpg" alt="Cartel de Los Chicos en Sala El Sol" loading="lazy"><span class="hoy-body"><span class="hoy-tag yellow">Concierto próximo · Vie 18</span><strong>Los Chicos + The Oddballs + Johnny Casino</strong><span>Sala El Sol, Madrid · 20:30 h. Empieza el finde como se merece.</span><span class="hoy-go">Ver la agenda ↓</span></span></a>
+<a class="hoy-card" href="https://www.youtube.com/watch?v=ZtDJz2_13Zk" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/ZtDJz2_13Zk/hqdefault.jpg" alt="Videoclip Baixo Control de Dakidarría" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Vídeo del día · Ska punk</span><strong>Dakidarría — «Baixo Control»</strong><span>Single en gallego con videoclip, adelanto de su próximo disco.</span><span class="hoy-go">▶ Ver el videoclip ↗</span></span></a>
+</div>
+<div class="finde" id="este-finde-madrid">
+<h3>Este finde en <span>Madrid</span></h3>
+<p>Viernes 18, sábado 19 y domingo 20 de diciembre, sala a sala. Cartel oficial y entradas en cada concierto.</p>
+<div class="finde-grid">
+<div class="finde-day"><h4>Viernes 18</h4>
+<a class="finde-item" href="https://salaelsol.com/eventos/los-chicos-the-oddballs-johnny-casino/" target="_blank" rel="noopener noreferrer"><img src="https://salaelsol.com/wp-content/uploads/2026/11/los-chicos.jpg" alt="Cartel Los Chicos Sala El Sol" loading="lazy"><span><strong>Los Chicos + The Oddballs + Johnny Casino</strong><span class="sala">Sala El Sol · 20:30</span><span class="entradas">Entradas ↗</span></span></a>
+<a class="finde-item" href="https://primeralineavkbar.com/index.php/trinchera/" target="_blank" rel="noopener noreferrer"><img src="https://primeralineavkbar.com/wp-content/uploads/2026/12/18.12-viernes-150x150.jpeg" alt="Cartel Nōmād La Trinchera" loading="lazy"><span><strong>Nōmād + Brea + Vulgar</strong><span class="sala">La Trinchera · 19:30</span><span class="entradas">Info y entradas ↗</span></span></a>
+</div>
+<div class="finde-day"><h4>Sábado 19</h4>
+<a class="finde-item" href="https://wurlitzerballroom.com/agenda" target="_blank" rel="noopener noreferrer"><img src="https://images.hoobaweb.com/3525/img-480-480/whatsapp-image-2026-05-15-at-10-11-42.jpg" alt="Cartel Chuck Ragan Wurlitzer Ballroom" loading="lazy"><span><strong>Chuck Ragan — punk acústico</strong><span class="sala">Wurlitzer Ballroom · 19:30</span><span class="entradas">Entradas ↗</span></span></a>
+<a class="finde-item" href="https://primeralineavkbar.com/index.php/2026/12/02/sabado-19-de-diciembre-sesion-vermut-la-rabia-giganta/" target="_blank" rel="noopener noreferrer"><img src="https://primeralineavkbar.com/wp-content/uploads/2026/12/19.12-sabado-vermut--724x1024.jpeg" alt="Cartel La Rabia y Giganta La Trinchera" loading="lazy"><span><strong>La Rabia + Giganta — sesión vermut</strong><span class="sala">La Trinchera · 12:00</span><span class="entradas">Info y entradas ↗</span></span></a>
+</div>
+<div class="finde-day"><h4>Domingo 20</h4>
+<a class="finde-item" href="https://primeralineavkbar.com/index.php/2026/12/02/domingo-20-de-diciembre-sesion-vermut-black-verraco-matarte-seria-poco-el-senor-que-te-molesta/" target="_blank" rel="noopener noreferrer"><img src="https://primeralineavkbar.com/wp-content/uploads/2026/12/20.12-domingo-vermut-724x1024.jpeg" alt="Cartel Black Verraco La Trinchera" loading="lazy"><span><strong>Black Verraco + Matarte Sería Poco + El Señor Que Te Molesta</strong><span class="sala">La Trinchera · Vermut 12:00</span><span class="entradas">Info y entradas ↗</span></span></a>
+<a class="finde-item" href="https://salaelsol.com/eventos/peawees/" target="_blank" rel="noopener noreferrer"><img src="https://salaelsol.com/wp-content/uploads/2026/11/peawees.png" alt="Cartel Peawees Sala El Sol" loading="lazy"><span><strong>Peawees</strong><span class="sala">Sala El Sol · 21:00</span><span class="entradas">Entradas ↗</span></span></a>
+</div>
+</div>
+<a class="finde-more" href="/conciertos-punk-madrid/">Agenda completa de conciertos →</a>
+</div>
+<script>(function(){var f=document.getElementById('hoy-fecha');if(f){var t=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});f.textContent=t.charAt(0).toUpperCase()+t.slice(1);}var w=document.getElementById('este-finde-madrid');if(w&&new Date()>new Date('2026-12-20T23:59:59+01:00')){w.style.display='none';}})();</script>
+</section>
 <div id="escena-head">Y además, la escena</div>
 
 
