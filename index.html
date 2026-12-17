@@ -834,17 +834,6 @@ header .tagline{margin:4px 220px 5px 0!important}
 .programa-caption{grid-column:2;justify-self:end;text-align:right;color:#ccc;font-size:15px;margin-top:-8px}
 .programa-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
 .programa-card{display:block;background:#101010;border:1px solid #333;border-left:8px solid var(--red);border-radius:10px;padding:20px 22px;color:#fff;text-decoration:none}
-.programa-card{position:relative}
-.programa-card .flash{position:absolute;top:-26px;right:-12px;z-index:4;width:148px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-style:normal;text-transform:uppercase;transform:rotate(8deg);clip-path:polygon(50% 0,58% 12%,70% 3%,74% 16%,88% 10%,87% 24%,100% 24%,93% 36%,100% 47%,90% 54%,98% 66%,86% 70%,90% 84%,77% 82%,76% 97%,64% 88%,54% 100%,46% 88%,33% 98%,31% 84%,17% 90%,18% 75%,4% 76%,10% 63%,0 53%,11% 45%,3% 33%,15% 30%,12% 16%,25% 19%,29% 5%,40% 13%);filter:drop-shadow(4px 5px 0 #000);animation:flash-pulso 1.6s ease-in-out infinite;pointer-events:none}
-.programa-card .flash b{font:900 25px/1 var(--display);letter-spacing:.02em}
-.programa-card .flash i{font:900 14px/1 var(--display);font-style:normal;letter-spacing:.06em}
-.programa-card .flash-especial{background:var(--yellow);color:#000}
-.programa-card .flash-especial i{color:var(--red)}
-.programa-card .flash-podcast{background:var(--red);color:#fff}
-.programa-card .flash-podcast i{color:var(--yellow)}
-@keyframes flash-pulso{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(6deg) scale(1.07)}}
-@media(max-width:700px){.programa-card .flash{top:-22px;right:2px;width:126px;height:96px}.programa-card .flash b{font-size:22px}.programa-card .flash i{font-size:12px}.programa-cards{gap:30px}}
-@media(prefers-reduced-motion:reduce){.programa-card .flash{animation:none}}
 .programa-card:nth-child(2){border-left-color:var(--yellow)}
 .programa-card:nth-child(3){border-left-color:#fff}
 .programa-card small{display:block;color:var(--red);font:900 14px var(--display);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
@@ -1002,35 +991,8 @@ header .tagline{margin:4px 220px 5px 0!important}
   <p class="programa-caption">Toca el cartel y suena la sintonía «Miércoles»</p>
  </div>
  <div class="programa-cards">
-  <!-- FLASH REUTILIZABLE: pon activo:true solo cuando haya especial/entrevista o podcast nuevo.
-       Cambia titulo/subtitulo si hace falta y pon en hasta la fecha (AAAA-MM-DD) en que debe apagarse solo.
-       Amarillo = especial/entrevista en Próximo programa. Rojo = podcast nuevo. -->
-  <script>
-  window.RADIKAL_FLASH={
-    especial:{activo:true,titulo:"¡ESPECIAL!",subtitulo:"VUELTA 13 ENERO",hasta:"2027-01-13"},
-    podcast:{activo:true,titulo:"¡NUEVO!",subtitulo:"YA DISPONIBLE",hasta:"2027-01-13"}
-  };
-  </script>
   <a class="programa-card" id="card-proximo-programa" href="#proximamente"><small>Próximo programa</small><strong>Miércoles 13 de enero</strong><span>20:00–22:00 · En directo</span></a>
   <a class="programa-card" id="card-podcast" href="#spotify"><small>Podcast</small><strong>Escucha el último programa</strong><span>Cuando quieras, donde quieras</span></a>
-  <script>
-  (function(){
-    var cfg=window.RADIKAL_FLASH||{};
-    function pinta(id,clase,f){
-      if(!f||!f.activo)return;
-      if(f.hasta&&new Date(f.hasta+"T23:59:59")<new Date())return;
-      var card=document.getElementById(id);if(!card)return;
-      var el=document.createElement("em");
-      el.className="flash "+clase;
-      el.setAttribute("aria-label",f.titulo+" "+f.subtitulo);
-      var b=document.createElement("b");b.textContent=f.titulo;
-      var i=document.createElement("i");i.textContent=f.subtitulo;
-      el.appendChild(b);el.appendChild(i);card.appendChild(el);
-    }
-    pinta("card-proximo-programa","flash-especial",cfg.especial);
-    pinta("card-podcast","flash-podcast",cfg.podcast);
-  })();
-  </script>
   <a class="programa-card" href="#conciertos"><small>Agenda</small><strong>Conciertos de esta semana</strong><span>Madrid, sala a sala, con cartel</span></a>
  </div>
  <nav class="escena-strip" aria-label="La escena"><b>Y además, la escena:</b><a href="#noticias">Noticias</a><span aria-hidden="true">·</span><a href="#lanzamientos">Lanzamientos</a><span aria-hidden="true">·</span><a href="#videos">Bandas Libres</a><span aria-hidden="true">·</span><a href="#newsletter">Newsletter</a></nav>
