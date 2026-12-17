@@ -396,14 +396,6 @@ nav a.app-nav-link:hover,nav a.app-nav-link.active{background:var(--red);color:#
 #news-list li.featured-news .featured-cta{display:inline-flex;margin-top:12px;padding:10px 13px;background:#d7192d;color:#fff;border:2px solid #fff;box-shadow:4px 4px #f4d52f;font:900 11px "DM Mono",monospace;text-decoration:none;letter-spacing:.06em}
 #news-list li.featured-news .featured-cta:hover{background:#f4d52f;color:#111}
 @media(max-width:620px){#news-list li.featured-news{grid-template-columns:1fr;gap:10px;padding:11px}#news-list li.featured-news .featured-visual{min-height:180px}#news-list li.featured-news .featured-visual img{min-height:180px;max-height:230px}#news-list li.featured-news .featured-copy{padding:22px 4px 5px}#news-list li.featured-news>a{font-size:clamp(30px,9vw,42px)}}
-/* Rotación automática de noticias principales (la destacada no se mueve) */
-.news-rotation{display:none;position:relative;z-index:1;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
-.news-rotation.is-on{display:flex}
-.news-rotation span{padding:7px 10px;background:#111;color:#f4d52f;border:2px solid #111;box-shadow:3px 3px #d7192d;font:900 10px "DM Mono",monospace;letter-spacing:.08em;transform:rotate(-1deg)}
-.news-rotation button{min-height:36px;padding:7px 11px;background:#fff;color:#111;border:2px solid #111;box-shadow:3px 3px #111;font:900 10px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.news-rotation button:hover{background:#d7192d;color:#fff}
-.news-rotation button[aria-pressed="true"]{background:#f4d52f;color:#111}
-#news-list li.news-card.news-rotation-front{outline:4px solid #f4d52f;outline-offset:-4px;box-shadow:7px 7px #d7192d}
 @media(prefers-reduced-motion:reduce){#news-list li.news-card{transition:none}}
 
 /* Agenda compacta y formulario de conciertos en ventana emergente */
@@ -1107,7 +1099,7 @@ header .tagline{margin:4px 220px 5px 0!important}
 
 </script>
 
-<section id="noticias"><div class="section-head"><h2>Últimas noticias</h2></div><div id="news-status" role="status" aria-live="polite" style="display:none"></div><div class="news-rotation" aria-label="Rotación automática de noticias principales"><span>↻ NOTICIAS PRINCIPALES ROTANDO</span><button type="button" id="news-rotation-toggle" aria-pressed="false">Pausar</button><button type="button" id="news-rotation-next">Siguiente ↻</button></div><ul class="list" id="news-list"></ul>
+<section id="noticias"><div class="section-head"><h2>Últimas noticias</h2></div><div id="news-status" role="status" aria-live="polite" style="display:none"></div><ul class="list" id="news-list"></ul>
 <p class="archive-entry"><a href="archivo-noticias.html">VER TODAS LAS NOTICIAS ↗</a></p></section>
 <section id="lanzamientos" aria-labelledby="lanzamientos-title">
 <div class="section-head"><h2 id="lanzamientos-title">Lanzamientos</h2><small>Punk · Metal · Ska · Hardcore · Oi!</small></div>
@@ -1398,59 +1390,6 @@ async function loadNews(){
     if(response.ok){var saved=await response.json();if(Array.isArray(saved))fallback=saved;}
   }catch(error){console.warn("Noticias: no se pudo cargar el archivo local",error);}
   function dateValue(n){var d=new Date(n.fecha||n.pubDate||"");return isNaN(d.getTime())?0:d.getTime();}
-  // Rotación automática de las noticias principales: la destacada de
-  // Underoath se queda fija por compromiso y las demás van rotando de
-  // posición cada 12 s. Solo cambia el orden visual (CSS order), sin
-  // mover nodos, para que los vídeos incrustados no se recarguen.
-  function setupNewsRotation(list){
-    if(window.__rsNewsTimer){clearInterval(window.__rsNewsTimer);window.__rsNewsTimer=null;}
-    var cards=Array.prototype.slice.call(list.children).filter(function(c){return c.classList&&c.classList.contains("news-card");});
-    var featured=cards.filter(function(c){return c.classList.contains("featured-news");})[0];
-    var rotating=cards.filter(function(c){return !c.classList.contains("featured-news");});
-    var bar=document.querySelector(".news-rotation");
-    if(rotating.length<2){if(bar)bar.classList.remove("is-on");return;}
-    if(featured)featured.style.order="0";
-    var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(reduce)window.__rsNewsPaused=true;
-    function paint(highlight){
-      rotating.forEach(function(card,i){
-        card.style.order=String(i+1);
-        card.setAttribute("data-number",String(i+2).padStart(2,"0"));
-        var num=card.querySelector(".news-number");if(num)num.textContent=String(i+2).padStart(2,"0");
-        card.classList.toggle("news-rotation-front",!!highlight&&i===0);
-      });
-      if(highlight)setTimeout(function(){rotating.forEach(function(c){c.classList.remove("news-rotation-front");});},1800);
-    }
-    function rotate(){rotating.push(rotating.shift());paint(true);}
-    paint(false);
-    var section=document.getElementById("noticias");
-    if(section&&!section.__rsRotationBound){
-      section.__rsRotationBound=true;
-      // Al tocar/leer dentro de la sección, la rotación espera.
-      section.addEventListener("pointerdown",function(){window.__rsNewsPauseUntil=Date.now()+45000;},true);
-      section.addEventListener("focusin",function(){window.__rsNewsPauseUntil=Date.now()+45000;},true);
-      // Clic en un vídeo incrustado: pausa larga para que no salte de sitio.
-      window.addEventListener("blur",function(){
-        var el=document.activeElement;
-        if(el&&el.tagName==="IFRAME"&&section.contains(el))window.__rsNewsPauseUntil=Date.now()+120000;
-      });
-    }
-    if(bar){
-      bar.classList.add("is-on");
-      var toggle=document.getElementById("news-rotation-toggle"),next=document.getElementById("news-rotation-next");
-      function paintToggle(){if(toggle){toggle.textContent=window.__rsNewsPaused?"Seguir":"Pausar";toggle.setAttribute("aria-pressed",window.__rsNewsPaused?"true":"false");}}
-      paintToggle();
-      if(toggle)toggle.onclick=function(){window.__rsNewsPaused=!window.__rsNewsPaused;if(!window.__rsNewsPaused)window.__rsNewsPauseUntil=0;paintToggle();this.blur();};
-      if(next)next.onclick=function(){rotate();window.__rsNewsPauseUntil=Date.now()+30000;this.blur();};
-    }
-    if(reduce)return;
-    window.__rsNewsTimer=setInterval(function(){
-      if(window.__rsNewsPaused||document.hidden)return;
-      if(window.__rsNewsPauseUntil&&Date.now()<window.__rsNewsPauseUntil)return;
-      if(section&&(section.matches(":hover")||section.matches(":focus-within")))return;
-      rotate();
-    },12000);
-  }
   function renderNews(source){
     // Si la misma noticia llega por feed externo (sin imagen/vídeo) y en local
     // (con imagen/vídeo), gana la versión completa.
@@ -1547,7 +1486,6 @@ async function loadNews(){
       list.appendChild(li);
     });
     status.textContent=items.length+"/6 noticias · selección equilibrada por género · "+(new Date()).toLocaleDateString("es-ES");
-    setupNewsRotation(list);
   }
   // Mostrar primero el contenido publicado en el repositorio: no depender de servicios RSS externos.
   renderNews(fallback);
