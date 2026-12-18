@@ -1036,5 +1036,36 @@
     "promotor": "HFMN Crew",
     "categoria": "CRUST",
     "cartel_ajuste": "contain"
+  },
+  {
+    "fecha": "2027-07-04",
+    "hora": "",
+    "evento": "Dropkick Murphys — Europe 2027",
+    "artistas": "Dropkick Murphys",
+    "sala": "Razzmatazz 1",
+    "ciudad": "Barcelona",
+    "pais": "España",
+    "url": "https://route.resurrectionfest.es",
+    "cartel": "https://www.themetalcircus.com/wp-content/uploads/2026/12/cartel-dropkick-murphys-barcelona-razzmatazz-2027-765x1020.jpg",
+    "fecha_publicacion": "2026-12-18",
+    "prioridad_radikal": true,
+    "promotor": "Route Resurrection / Bring The Noise",
+    "categoria": "PUNK ROCK"
+  },
+  {
+    "fecha": "2027-03-18",
+    "hora": "",
+    "evento": "Fléau — Immortels Tour",
+    "artistas": "Fléau",
+    "sala": "Wurlitzer Ballroom",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.hfmncrew.cat/es/agenda/fleau/",
+    "cartel": "https://idioteq.com/wp-content/uploads/2026/12/pochette-carre-immortels-hd-1.jpg",
+    "fecha_publicacion": "2026-12-18",
+    "prioridad_radikal": true,
+    "promotor": "HFMN Crew",
+    "categoria": "HARDCORE",
+    "cartel_ajuste": "contain"
   }
 ]

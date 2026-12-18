@@ -1,5 +1,81 @@
 [
   {
+    "titulo": "Dropkick Murphys vuelven a Barcelona: domingo 4 de julio de 2027 en Razzmatazz 1",
+    "resumen": "Tras pasar por el Resurrection Fest en Viveiro, Dropkick Murphys se quedan un día más para tocar en sala: domingo 4 de julio de 2027 en Razzmatazz 1, Barcelona, con un artista invitado aún por anunciar. Punk rock celta a pocos metros del público, como manda la casa. Entradas ya a la venta en Route Resurrection.",
+    "fecha": "2026-12-18",
+    "fuente": "The Metal Circus",
+    "url": "https://route.resurrectionfest.es",
+    "categoria": "PUNK ROCK",
+    "video": "https://www.youtube.com/watch?v=5BRHuiRyVEE",
+    "enlaces": [
+      {
+        "texto": "Entradas",
+        "url": "https://route.resurrectionfest.es"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://dropkickmurphys.com"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/dropkickmurphys/"
+      },
+      {
+        "texto": "YouTube",
+        "url": "https://www.youtube.com/watch?v=5BRHuiRyVEE"
+      }
+    ],
+    "imagen": "https://www.themetalcircus.com/wp-content/uploads/2026/12/cartel-dropkick-murphys-barcelona-razzmatazz-2027-765x1020.jpg"
+  },
+  {
+    "titulo": "Fléau traen «Immortels» a la península: Madrid, jueves 18 de marzo de 2027 en Wurlitzer Ballroom",
+    "resumen": "Los franceses Fléau, yelmos en alto, presentan Immortels, su primer larga duración (Contra Records en Europa, Red Scare en EE. UU.), con cuatro fechas: 17/03 Barcelona (Club P62), 18/03 Madrid (Wurlitzer Ballroom), 19/03 Bilbao (Nave 9) y 20/03 Tolosa (Bonberenea). Hardcore directo y sin adornos. Entradas ya en HFMN Crew.",
+    "fecha": "2026-12-18",
+    "fuente": "Insonoro",
+    "url": "https://www.hfmncrew.cat/es/agenda/fleau/",
+    "categoria": "HARDCORE",
+    "video": "https://www.youtube.com/watch?v=iut0VELwJlE",
+    "enlaces": [
+      {
+        "texto": "Entradas",
+        "url": "https://www.hfmncrew.cat/es/agenda/fleau/"
+      },
+      {
+        "texto": "Bandcamp",
+        "url": "https://fleau.bandcamp.com/album/immortels"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/fleau.destruction/"
+      },
+      {
+        "texto": "YouTube",
+        "url": "https://www.youtube.com/watch?v=iut0VELwJlE"
+      }
+    ],
+    "imagen": "https://idioteq.com/wp-content/uploads/2026/12/pochette-carre-immortels-hd-1.jpg"
+  },
+  {
+    "titulo": "Vönder Leyen estrenan su primer videoclip, «Lo más normal», desde Gasteiz",
+    "resumen": "El quinteto gasteiztarra Vönder Leyen pone imágenes por primera vez a su punk rock directo con «Lo más normal», el tema que da nombre a su primer disco. Fallar, protestar y alzar la voz frente a un rebaño que mira al suelo: directo a la yugular, como ellos mismos lo definen.",
+    "fecha": "2026-12-18",
+    "fuente": "MariskalRock",
+    "url": "https://www.youtube.com/watch?v=i6zVi5v7yFo",
+    "categoria": "PUNK ROCK",
+    "video": "https://www.youtube.com/watch?v=i6zVi5v7yFo",
+    "enlaces": [
+      {
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=i6zVi5v7yFo"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/vonderleyen.band/"
+      }
+    ],
+    "imagen": "https://i.ytimg.com/vi/i6zVi5v7yFo/hqdefault.jpg"
+  },
+  {
     "titulo": "Los Kultura sueltan «Ratas» con Vikingo M.D.: punk y thrash contra el poder",
     "resumen": "Desde Linares, Los Kultura estrenan el videoclip de «Ratas», tema de su álbum Error de Sistema con la colaboración de Vikingo M.D. (Avancarga, ex Narco). Punk rock de raíz con dentellada thrash para señalar la desigualdad y a quienes mueven los hilos. Diez canciones de denuncia sin bajar la mirada, ya con imágenes.",
     "fecha": "2026-12-17",
