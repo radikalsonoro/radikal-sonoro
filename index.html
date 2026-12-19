@@ -950,6 +950,30 @@ header .tagline{margin:4px 220px 5px 0!important}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RadioSeries","name":"Radikal Sonoro","url":"https://radikalsonoro.es/programa/","inLanguage":"es-ES","genre":["Punk","Hardcore","Ska","Metal"],"publication":{"@type":"BroadcastEvent","name":"Radikal Sonoro — vuelta el 13 de enero de 2027","startDate":"2027-01-13T20:00:00+01:00","endDate":"2027-01-13T22:00:00+01:00","isLiveBroadcast":true,"publishedOn":{"@type":"BroadcastService","name":"Ágora Sol Radio","url":"https://www.agorasolradio.org"}}}
 </script>
+
+<style id="rs-movil-ligero">
+/* Móvil ligero 2026-12-20: menos scroll y menos peso visual, mismo contenido */
+@media(max-width:680px){
+ main{gap:10px!important;padding:0 10px 34px!important}
+ main section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+ .section-head h2,main h2{font-size:30px!important;line-height:1.02}
+ #programa-hero img{max-height:52vh;object-fit:cover}
+ #hoy-escena .hoy-card img{max-height:150px;object-fit:cover}
+ #news-list li.news-card{padding:12px 12px 10px 44px!important;box-shadow:3px 3px #111}
+ #news-list .news-card img{max-height:165px!important;object-fit:cover}
+ #noticias:not(.rs-expanded) #news-list>*:nth-child(n+5){display:none!important}
+ #lanzamientos .launch-cover img,#lanzamientos .launch-item img{max-height:175px!important;object-fit:cover}
+ #lanzamientos .launch-copy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ #lanzamientos:not(.rs-expanded) .launch-grid:first-of-type>*:nth-child(n+5){display:none!important}
+ #videos .band-media{aspect-ratio:16/9!important;max-height:185px}
+ #videos .band-media img{height:100%!important;object-fit:cover}
+ #videos:not(.rs-expanded) .band-card:nth-child(n+7){display:none!important}
+ #conciertos:not(.rs-expanded) .venue-group:nth-of-type(n+4){display:none!important}
+ #spotify iframe{max-height:300px}
+ .rs-ver-mas{display:block;width:100%;margin:12px 0 2px;padding:12px;background:#111;color:#ffd400;border:2px solid #ffd400;font:900 13px var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+}
+@media(min-width:681px){.rs-ver-mas{display:none!important}}
+</style>
 </head>
 <body id="inicio">
 <div class="topline"></div>
@@ -1995,6 +2019,19 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
     popup.classList.add("is-visible");
     popup.setAttribute("aria-hidden","false");
   },1200);
+})();
+</script>
+
+<script id="rs-movil-ligero-js">
+(function(){
+ if(!window.matchMedia('(max-width:680px)').matches)return;
+ var secs=[['noticias','Ver más noticias'],['lanzamientos','Ver más lanzamientos'],['videos','Ver más bandas'],['conciertos','Ver más salas y conciertos']];
+ secs.forEach(function(s){
+  var sec=document.getElementById(s[0]);if(!sec||sec.querySelector('.rs-ver-mas'))return;
+  var b=document.createElement('button');b.type='button';b.className='rs-ver-mas';b.textContent=s[1]+' ▾';
+  b.addEventListener('click',function(){var open=sec.classList.toggle('rs-expanded');b.textContent=open?'Ver menos ▴':s[1]+' ▾';});
+  sec.appendChild(b);
+ });
 })();
 </script>
 </body></html>
