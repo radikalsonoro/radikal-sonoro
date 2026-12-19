@@ -301,7 +301,7 @@
     "ciudad": "Madrid",
     "pais": "España",
     "url": "https://salaelsol.com/eventos/los-chicos-the-oddballs-johnny-casino/",
-    "cartel": "https://salaelsol.com/wp-content/uploads/2026/11/los-chicos.jpg",
+    "cartel": "/images/cartel-los-chicos-sala-el-sol.svg",
     "fecha_publicacion": "2026-12-07"
   },
   {
@@ -339,7 +339,7 @@
     "ciudad": "Madrid",
     "pais": "España",
     "url": "https://salaelsol.com/eventos/los-chicos-discipulos-de-dionisos-johnny-casino/",
-    "cartel": "https://salaelsol.com/wp-content/uploads/2026/11/los-chicos.jpg",
+    "cartel": "/images/cartel-los-chicos-sala-el-sol.svg",
     "fecha_publicacion": "2026-12-07"
   },
   {
@@ -377,7 +377,7 @@
     "ciudad": "Madrid",
     "pais": "España",
     "url": "https://salaelsol.com/eventos/peawees/",
-    "cartel": "https://salaelsol.com/wp-content/uploads/2026/11/peawees.png",
+    "cartel": "/images/cartel-peawees-sala-el-sol.svg",
     "fecha_publicacion": "2026-12-07"
   },
   {
