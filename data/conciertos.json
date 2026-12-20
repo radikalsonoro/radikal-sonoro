@@ -582,6 +582,17 @@
   },
   {
     "fecha": "2027-01-23",
+    "hora": "19:30",
+    "evento": "Astray Valley + Heleven + Kubika",
+    "artistas": "Astray Valley + Heleven + Kubika",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.tomaticket.es/es-es/entradas-astray-valley-en-madrid",
+    "cartel": "https://images.tomaticket.com/eventos/e988797-entradas-astray-valley-en-madrid"
+  },
+  {
+    "fecha": "2027-01-23",
     "hora": "20:00",
     "evento": "Moñigo + Zuriak + Desorden Subterráneo",
     "artistas": "Moñigo + Zuriak + Desorden Subterráneo",
@@ -950,6 +961,28 @@
     "promotor": "Madness Live"
   },
   {
+    "fecha": "2027-04-14",
+    "hora": "",
+    "evento": "Ministry + Die Krupps — gira de despedida",
+    "artistas": "Ministry + Die Krupps",
+    "sala": "La Riviera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.resurrectionfest.es/route/ministry-tour-2027/",
+    "cartel": "https://www.resurrectionfest.es/wp-content/uploads/2026/07/RR27-Ministry-Post-1080x1350px-819x1024.jpg"
+  },
+  {
+    "fecha": "2027-04-17",
+    "hora": "",
+    "evento": "Boundaries + The Callous Daoboys + Heavensgate + Crowquill",
+    "artistas": "Boundaries + The Callous Daoboys + Heavensgate + Crowquill",
+    "sala": "Sala Lab / Wagon",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.resurrectionfest.es/route/boundaries-tour-2027/",
+    "cartel": "https://www.resurrectionfest.es/wp-content/uploads/2026/10/RR27-Boundaries-Post-1080x1440px-2-768x1024-1.jpg"
+  },
+  {
     "fecha": "2027-04-27",
     "hora": "17:00",
     "evento": "Revocation + Defeated Sanity + Gorod + Carnosus",
@@ -1028,6 +1061,17 @@
     "cartel": "https://images.hoobaweb.com/3525/img-480-480/cartel-del-madrid-reconstruction-tour.png",
     "fecha_publicacion": "2026-11-28",
     "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-05-23",
+    "hora": "",
+    "evento": "Suicide Silence + Fleshgod Apocalypse + To The Grave + The Gloom In The Corner",
+    "artistas": "Suicide Silence + Fleshgod Apocalypse + To The Grave + The Gloom In The Corner",
+    "sala": "Mon Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.resurrectionfest.es/route/suicide-silence-fleshgod-apocalypse-tour-2027/",
+    "cartel": "https://www.bringthenoise.events/wp-content/uploads/2026/11/RR27-Suicide-Silence-Post-1080x1350px.jpg"
   },
   {
     "fecha": "2027-05-26",
