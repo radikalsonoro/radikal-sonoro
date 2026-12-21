@@ -983,6 +983,28 @@
     "cartel": "https://www.resurrectionfest.es/wp-content/uploads/2026/10/RR27-Boundaries-Post-1080x1440px-2-768x1024-1.jpg"
   },
   {
+    "fecha": "2027-04-22",
+    "hora": "19:30",
+    "evento": "EYEHATEGOD + BL'AST!",
+    "artistas": "EYEHATEGOD + BL'AST!",
+    "sala": "Sala Upload",
+    "ciudad": "Barcelona",
+    "pais": "España",
+    "url": "https://entradium.com/es/events/eyehategod-bl-ast-en-bcn",
+    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/314b64c4ebe6641b7980beedf504df83b6fe986a/event_m_ehg.jpg?v=1797864909"
+  },
+  {
+    "fecha": "2027-04-23",
+    "hora": "19:30",
+    "evento": "EYEHATEGOD + BL'AST!",
+    "artistas": "EYEHATEGOD + BL'AST!",
+    "sala": "Sala Nazca",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradium.com/es/events/eyehategod-bl-ast-en-madrid",
+    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/2a6be4a3f15496c20e703ba03697595188c75168/event_m_ehg.jpg?v=1797865185"
+  },
+  {
     "fecha": "2027-04-27",
     "hora": "17:00",
     "evento": "Revocation + Defeated Sanity + Gorod + Carnosus",
@@ -1037,6 +1059,28 @@
     "promotor": "Madness Live"
   },
   {
+    "fecha": "2027-05-17",
+    "hora": "",
+    "evento": "The Interrupters",
+    "artistas": "The Interrupters",
+    "sala": "La Riviera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://tickets.hfmncrew.com/web/?menu=1162&pagina=entradas&item=63169&siteID=hfmncrew",
+    "cartel": "https://tickets.hfmncrew.com/phpThumb/phpThumb.php?src=%2Fupload%2Fusrs%2F02013%2Fweb%2Ftheinterrupeers_musikaze.jpg&w=1024&hash=d677b2944e1291a7b14fab3b974cffd2"
+  },
+  {
+    "fecha": "2027-05-21",
+    "hora": "",
+    "evento": "Bilbo'n'Roll: The Interrupters + Pennywise + Descendents + Haywire + End It",
+    "artistas": "The Interrupters + Pennywise + Descendents + Haywire + End It",
+    "sala": "BEC (Bizkaia Arena)",
+    "ciudad": "Barakaldo",
+    "pais": "España",
+    "url": "https://tickets.hfmncrew.com/web/?menu=1162&pagina=&item=63171&siteID=hfmncrew",
+    "cartel": "https://tickets.hfmncrew.com/phpThumb/phpThumb.php?src=%2Fupload%2Fusrs%2F02013%2Fweb%2FBILBONROLL_musikaze.jpg&w=1024&hash=4804ebcb2aa043e72ba18191b91061ce"
+  },
+  {
     "fecha": "2027-05-21",
     "hora": "18:30",
     "evento": "Nevermore + Rivers Of Nihil + Urne",
@@ -1048,6 +1092,17 @@
     "cartel": "https://www.madnesslive.es/6290-home_default/comprar-entrada-nevermore-rivers-of-nihil-urne-madrid.jpg",
     "fecha_publicacion": "2026-12-03",
     "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2027-05-22",
+    "hora": "",
+    "evento": "Barna'n'Roll: The Interrupters + Pennywise + Descendents + Haywire + End It",
+    "artistas": "The Interrupters + Pennywise + Descendents + Haywire + End It",
+    "sala": "Poble Espanyol",
+    "ciudad": "Barcelona",
+    "pais": "España",
+    "url": "https://tickets.hfmncrew.com/web/?menu=1162&pagina=entradas&item=63172&siteID=hfmncrew",
+    "cartel": "https://tickets.hfmncrew.com/phpThumb/phpThumb.php?src=%2Fupload%2Fusrs%2F02013%2Fweb%2FBARNANROLL_musikaze.jpg&w=1024&hash=49e4aebf6a5fdbae77ae31435c7c3ae1"
   },
   {
     "fecha": "2027-05-23",
