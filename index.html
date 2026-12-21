@@ -1050,6 +1050,8 @@ header .tagline{margin:4px 220px 5px 0!important}
 #hoy-escena .panel-buscador label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #hoy-escena .panel-buscador input{width:100%;box-sizing:border-box;font:400 16px/1.3 var(--sans,system-ui,sans-serif);color:#111;background:#fff;border:3px solid var(--red,#d71920);border-radius:12px;padding:13px 48px 13px 16px;min-height:50px}
 #hoy-escena .panel-buscador input:focus{outline:3px solid var(--yellow,#ffd400);outline-offset:2px}
+#hoy-escena .panel-buscador input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#hoy-escena .panel-filtros button[aria-pressed="true"]{color:#111!important}
 #hoy-escena .panel-limpiar{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#111;color:#fff;font:900 18px/1 var(--mono,monospace);cursor:pointer}
 #hoy-escena .panel-filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 #hoy-escena .panel-filtros button{font:900 12px/1 var(--mono,monospace);letter-spacing:.04em;text-transform:uppercase;background:#1a1a1a;color:#fff;border:2px solid #444;border-radius:999px;padding:10px 14px;cursor:pointer;min-height:38px}
@@ -1076,7 +1078,6 @@ header .tagline{margin:4px 220px 5px 0!important}
 <div class="hoy-grid"><a class="hoy-card" href="#noticias"><img src="https://cuarteldelmetal.com/wp-content/uploads/2026/12/pignoise-reedicion-anunciado-en-television-gira-portada-1800x960.jpg" alt="Pignoise" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Noticia del día · Pop Punk</span><strong>Pignoise</strong><span>Pop punk desde Madrid: Pignoise recuperan Anunciado en Televisión, su disco de 2006, en edición aniversario co…</span><span class="hoy-go">Ver noticia →</span></span></a><a class="hoy-card" href="#noticias"><img src="https://i.ytimg.com/vi/5E9pzLEqqaY/maxresdefault.jpg" alt="Mind Traveller" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Noticia del día · Metalcore</span><strong>Mind Traveller</strong><span>Metalcore desde Cáceres: Mind Traveller estrenan «Scars», single y videoclip grabado en el Auditorio del Compl…</span><span class="hoy-go">Ver noticia →</span></span></a><a class="hoy-card" href="#noticias"><img src="https://easystar.com/wp-content/uploads/2026/12/ES-3292Cvr3000-scaled.webp" alt="The Skints" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Noticia del día · Reggae / Ska / Dub</span><strong>The Skints</strong><span>Reggae / ska / dub desde Londres: The Skints estrenan «The Ground», single y videoclip vía Easy Star Records y…</span><span class="hoy-go">Ver noticia →</span></span></a></div>
 <div class="finde panel-conciertos" id="este-finde-madrid">
 <h3>Panel de conciertos <span>Madrid</span></h3>
-<p id="panel-resumen">Este finde, sala a sala. Cartel oficial y entradas en cada concierto.</p>
 <div class="panel-buscador">
 <label for="panel-buscar">Busca banda, sala o ciudad</label>
 <input type="search" id="panel-buscar" placeholder="Busca banda o sala…" autocomplete="off" enterkeyhint="search">
@@ -1088,6 +1089,7 @@ header .tagline{margin:4px 220px 5px 0!important}
 <button type="button" data-filtro="mes" aria-pressed="false">Este mes</button>
 <button type="button" data-filtro="marcados" aria-pressed="false">Mis marcados <span id="panel-marcados-n"></span></button>
 </div>
+<p id="panel-resumen">Este finde, sala a sala. Cartel oficial y entradas en cada concierto.</p>
 <div class="panel-grid" id="panel-grid" aria-live="polite"><p class="panel-vacio">Cargando conciertos…</p></div>
 <div class="panel-pie">
 <button type="button" class="panel-mas" id="panel-mas" hidden>Ver más conciertos</button>
