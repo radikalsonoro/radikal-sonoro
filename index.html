@@ -2191,7 +2191,7 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
   var ticking=false;
   function update(){
     ticking=false;
-    var show=window.scrollY>520;
+    var show=window.scrollY>1000;
     btn.classList.toggle("is-visible",show);
     btn.setAttribute("aria-hidden",show?"false":"true");
     btn.tabIndex=show?0:-1;
@@ -2310,6 +2310,24 @@ nav .nav-links a.nav-newsletter{background:var(--yellow,#ffd400)!important;color
  nav .nav-links{grid-template-columns:1fr!important}
  nav .nav-links a{min-height:56px;font-size:20px;justify-content:flex-start;padding:14px 18px;text-align:left}
  nav .nav-links a.nav-newsletter{justify-content:center}
+}
+</style>
+<style id="rs-popup-inicio-css">
+/* Arreglo 22/12/2026: popup compacto en movil, INICIO discreto */
+#back-to-top{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:44px;padding:10px 14px;border-width:2px;box-shadow:4px 4px 0 #000;font-size:16px;gap:6px;opacity:0}
+#back-to-top.is-visible{opacity:.94}
+#back-to-top:hover,#back-to-top:focus-visible{opacity:1}
+#back-to-top .back-arrow{font-size:18px}
+@media(max-width:700px){
+ #back-to-top{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));min-height:40px;padding:8px 11px;font-size:14px;box-shadow:3px 3px 0 #000}
+ #vuelta-popup{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:10px;grid-template-columns:64px 1fr;gap:11px;box-shadow:5px 5px 0 var(--red)}
+ #vuelta-popup .vuelta-cartel{min-height:0;height:100%;max-height:150px}
+ #vuelta-popup .vuelta-copy{padding:2px 0}
+ #vuelta-popup .vuelta-kicker{font-size:11px;letter-spacing:.08em;padding:4px 7px;margin-right:46px;white-space:normal;line-height:1.25}
+ #vuelta-popup h2{font-size:25px;margin:8px 42px 4px 0}
+ #vuelta-popup p{font-size:13.5px;line-height:1.35;margin-bottom:10px}
+ #vuelta-popup .vuelta-cta{min-height:42px;padding:10px 12px;font-size:16px}
+ #vuelta-close{top:8px;right:8px;width:38px;height:38px;font-size:19px}
 }
 </style>
 <script id="rs-portada-ligera-js">
