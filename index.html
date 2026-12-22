@@ -863,9 +863,10 @@ header .tagline{margin:4px 220px 5px 0!important}
  .programa-cartel img{aspect-ratio:auto;object-fit:contain}
  .programa-caption{grid-column:1;justify-self:center;text-align:center;margin-top:-10px}
  .programa-cards{grid-template-columns:1fr;gap:12px;margin-top:24px}
- .escena-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
- .escena-strip b{grid-column:1/-1;justify-content:center;text-align:center;font-size:28px;padding:14px 10px}
- .escena-strip a{min-height:62px;padding:14px 8px;font-size:21px}
+ .escena-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:16px;max-width:100%}
+ .escena-strip b{grid-column:1/-1;justify-content:center;text-align:center;font-size:clamp(19px,5.8vw,28px);padding:14px 8px;min-width:0;max-width:100%}
+ .escena-strip a{min-height:62px;padding:14px 4px;font-size:clamp(14px,4.2vw,20px);letter-spacing:0;min-width:0;max-width:100%}
+ .escena-strip a::after{margin-left:3px}
 }
 
 #back-to-top{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:14px 18px;border:3px solid var(--yellow);background:var(--red);color:#fff;box-shadow:6px 6px 0 #000;font:900 20px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(18px) rotate(-1deg);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s}
@@ -1162,7 +1163,7 @@ header .tagline{margin:4px 220px 5px 0!important}
 #hoy-escena .panel-pie{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 #hoy-escena .panel-mas{font:900 13px/1 var(--mono,monospace);text-transform:uppercase;background:#fff;color:#111;border:0;border-radius:8px;padding:13px 16px;cursor:pointer;min-height:42px}
 #hoy-escena .panel-pie .finde-more{margin-top:0}
-@media(max-width:820px){#hoy-escena .hoy-grid,#hoy-escena .panel-grid{grid-template-columns:1fr}#hoy-escena .hoy-card img{height:210px}#hoy-escena .panel-filtros{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}#hoy-escena .panel-filtros button{white-space:nowrap}#hoy-escena .panel-card{grid-template-columns:64px minmax(0,1fr);padding:10px}#hoy-escena .panel-card img{width:64px;height:82px}}
+@media(max-width:820px){#hoy-escena .hoy-grid,#hoy-escena .panel-grid{grid-template-columns:1fr}#hoy-escena .hoy-card img{height:210px}#hoy-escena .panel-filtros{flex-wrap:wrap;overflow:visible;gap:6px}#hoy-escena .panel-filtros button{white-space:nowrap;font-size:11px;padding:9px 10px;min-height:36px}#hoy-escena .panel-card{grid-template-columns:64px minmax(0,1fr);padding:10px}#hoy-escena .panel-card img{width:64px;height:82px}}
 </style>
 <div class="hoy-head"><h2 id="hoy-escena-title">Hoy en <span>la escena</span></h2><span class="hoy-fecha" id="hoy-fecha">Hoy</span></div>
 <div class="hoy-grid"><a class="hoy-card" href="#noticias"><img src="https://radikalsonoro.es/images/cartel-hamlet-wagon.svg" alt="Cartel oficial Hamlet Gira 35 Aniversario, Madrid Wagon 13 feb" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Noticia del día · Metal Alternativo</span><strong>Hamlet</strong><span>35 años tocando «El Inferno» íntegro: la gira arranca el 13 de febrero en la Sala Wagon de Madrid…</span><span class="hoy-go">Ver noticia →</span></span></a><a class="hoy-card" href="#noticias"><img src="https://distortedsoundmag.com/wp-content/uploads/2026/11/Welcome-2-The-Real-World-South-Arcade.jpg" alt="South Arcade" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Noticia del día · Pop Punk</span><strong>South Arcade</strong><span>Pop punk desde Oxford: South Arcade publican Welcome 2 The Real World, su tercer EP con 5 temas vía BKM Artist…</span><span class="hoy-go">Ver noticia →</span></span></a><a class="hoy-card" href="#noticias"><img src="https://i.ytimg.com/vi/5E9pzLEqqaY/maxresdefault.jpg" alt="Mind Traveller" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Noticia del día · Metalcore</span><strong>Mind Traveller</strong><span>Metalcore desde Cáceres: Mind Traveller estrenan «Scars», single y videoclip grabado en el Auditorio del Compl…</span><span class="hoy-go">Ver noticia →</span></span></a></div>
@@ -1333,7 +1334,7 @@ var f=document.getElementById('hoy-fecha');if(f){var t=new Date().toLocaleDateSt
 <p class="archive-entry"><a href="archivo-noticias.html">VER TODAS LAS NOTICIAS ↗</a></p></section>
 <section id="lanzamientos" aria-labelledby="lanzamientos-title">
 <div class="section-head"><h2 id="lanzamientos-title">Lanzamientos</h2><small>Punk · Metal · Ska · Hardcore · Oi!</small></div>
-<p class="launch-intro">Discos, EPs, singles y videoclips de la escena independiente, con enlaces oficiales.</p>
+<p class="launch-intro">Discos completos de la escena independiente, con enlaces oficiales. Los singles van en Noticias.</p>
 <div class="launch-grid">
 <article class="launch-card launch-item" data-published="2026-12-21">
 <span class="launch-sticker rs-new-sticker" aria-label="Lanzamiento nuevo">NEW</span>
@@ -1463,7 +1464,7 @@ var f=document.getElementById('hoy-fecha');if(f){var t=new Date().toLocaleDateSt
 </article>
 </div>
 <div class="launch-submit">
-<p><strong>¿Tu banda acaba de publicar material?</strong> Envíanos discos, EPs, singles y videoclips con portada y enlace oficial. Rellena el formulario: no necesitas abrir tu aplicación de correo.</p>
+<p><strong>¿Tu banda acaba de publicar un disco completo?</strong> Envíanoslo con portada y enlace oficial. Esta sección es solo para discos completos; los singles van en Noticias. Rellena el formulario: no necesitas abrir tu aplicación de correo.</p>
 <form id="launch-form" class="launch-form" action="https://formsubmit.co/radikalsonororadio@gmail.com" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="_subject" value="Nuevo lanzamiento propuesto · Radikal Sonoro">
 <input type="hidden" name="_template" value="table">
@@ -1472,7 +1473,7 @@ var f=document.getElementById('hoy-fecha');if(f){var t=new Date().toLocaleDateSt
 <input type="text" name="_honey" style="display:none">
 <label>Banda o artista *<input type="text" name="Banda o artista" required></label>
 <div class="launch-form-row">
-<label>Tipo de lanzamiento *<select name="Formato" required><option value="">Selecciona</option><option>Álbum</option><option>EP</option><option>Single</option><option>Videoclip</option><option>Demo</option><option>Recopilatorio</option></select></label>
+<label>Tipo de lanzamiento *<select name="Formato" required><option value="">Selecciona</option><option>Disco completo</option><option>Álbum</option></select></label>
 <label>Fecha de publicación *<input type="date" name="Fecha de publicación" required></label>
 </div>
 <div class="launch-form-row">
@@ -1782,7 +1783,7 @@ async function loadNews(){
         visual.className="featured-visual";
         visual.style.cssText="display:flex;min-height:230px;align-items:center;justify-content:center;padding:22px;background:repeating-linear-gradient(135deg,#181818 0 5px,#080808 5px 12px);border:2px solid #d7192d";
         stamp.textContent="UNDEROATH · MADRID 2027";stamp.style.cssText="padding:12px;background:#d7192d;color:#fff;font:900 30px Anton,Impact,sans-serif;text-align:center";
-        visual.appendChild(stamp);copy.className="featured-copy";copy.appendChild(tag);var genreSticker=document.createElement("span");genreSticker.className="featured-genre-sticker";genreSticker.textContent="HARDCORE";copy.appendChild(genreSticker);copy.appendChild(a);copy.appendChild(summary);copy.appendChild(meta);
+        visual.appendChild(stamp);copy.className="featured-copy";copy.appendChild(tag);copy.appendChild(a);copy.appendChild(summary);copy.appendChild(meta);
         cta.href=n.url;cta.target="_blank";cta.rel="noopener noreferrer";cta.className="featured-cta";cta.textContent="LEER NOTICIA COMPLETA ↗";copy.appendChild(cta);var featuredBtns=linkButtons(n);if(featuredBtns)copy.appendChild(featuredBtns);
         if(thumb)li.appendChild(thumb);li.appendChild(visual);li.appendChild(copy);
       }else{li.appendChild(number);li.appendChild(tag);if(thumb)li.appendChild(thumb);li.appendChild(a);li.appendChild(summary);var vid=videoEmbed(n);if(vid)li.appendChild(vid);var btns=linkButtons(n);if(btns)li.appendChild(btns);li.appendChild(meta);}
@@ -1897,13 +1898,10 @@ async function loadConcertNews(){
         if(/metal|thrash|death|black metal|doom|stoner|sludge|heavy|rhapsody|obscura|amorphis|meshuggah|anthrax|udo|flotsam|jetsam|brujer[ií]a|nevermore|epica|till lindemann|revocation|frozen soul/.test(s))return ["METAL","style-metal"];
         if(/punk|oi!?|street punk|anarcho|crust|d-beat|hard.?punk|gbh|negative approach|pennywise|descendents|airbag|peawees|los chicos|sujeto k|muñ[oó]n|ruina pura|kulpables|alkayata|engaño manifiesto|radio clash|mugre|la rabia/.test(s))return ["PUNK","style-punk"];
         if(/rock|grunge|alternative|alternativo|post.?rock|indie|the ocean|slift|karnivool|pineapple thief|hippotraktor|saosin|underoath/.test(s))return ["ROCK / ALTERNATIVO","style-rock"];
-        return ["ROCK / ALTERNATIVO","style-rock"];
+        return null;
       }
-      var styleInfo=getConcertStyleLabel(ev),styleSticker=document.createElement("span");
-      styleSticker.className="concert-style-sticker "+styleInfo[1];
-      styleSticker.textContent=styleInfo[0];
-      styleSticker.setAttribute("aria-label","Estilo musical: "+styleInfo[0]);
-      body.appendChild(styleSticker);
+      var styleInfo=getConcertStyleLabel(ev);
+      if(styleInfo){var styleSticker=document.createElement("span");styleSticker.className="concert-style-sticker "+styleInfo[1];styleSticker.textContent=styleInfo[0];styleSticker.setAttribute("aria-label","Estilo musical: "+styleInfo[0]);body.appendChild(styleSticker);}
       var date=document.createElement("div"),small=document.createElement("small"),title=document.createElement("a"),meta=document.createElement("div"),more=document.createElement("a");
       date.className="concert-date";small.textContent="FECHA";date.appendChild(small);
       date.appendChild(document.createTextNode(new Date(ev.fecha+"T00:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"2-digit",month:"short",year:"numeric"})+(ev.hora?" · "+ev.hora+" h":" · hora por confirmar")));
