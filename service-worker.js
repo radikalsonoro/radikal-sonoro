@@ -1,4 +1,4 @@
-const CACHE_NAME = "radikal-sonoro-v79";
+const CACHE_NAME = "radikal-sonoro-v80";
 const CORE = ["/", "/index.html", "/manifest.webmanifest", "/app-icon.svg?v=6", "/favicon.svg?v=6"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => Promise.all(CORE.map(url => cache.add(url).catch(() => null)))).then(() => self.skipWaiting()));
