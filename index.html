@@ -1077,8 +1077,8 @@ header .tagline{margin:4px 220px 5px 0!important}
 </header>
 <nav aria-label="Navegación principal">
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-links">☰ MENÚ</button><div class="nav-links" id="primary-nav-links">
-<a href="#inicio">Inicio</a><a href="#radio">La radio</a><a href="#noticias">Noticias</a><a href="#lanzamientos">Lanzamientos</a><a href="#proximamente">Próximo programa</a><a href="#conciertos">Agenda</a><a href="#spotify">Podcasts</a><a href="#videos">Bandas libres</a><a href="#banda-del-mes">Banda del mes</a><a href="#quienes-somos">Quiénes somos</a><a href="#newsletter">Newsletter</a><a href="#contacto">Contacto</a>
-<a class="app-nav-link" href="#app-radikal"><span aria-hidden="true">⬇</span> DESCARGA LA APP</a></div></nav>
+<a href="#programa-hero">Programa</a><a href="#hoy-escena">Conciertos</a><a href="#noticias">Noticias</a><a href="#videos">Bandas</a><a href="#spotify">Podcast</a><a class="nav-newsletter" href="#newsletter">NEWSLETTER</a>
+</div></nav>
 <main>
 <section id="programa-hero" aria-labelledby="programa-hero-title">
  <div class="programa-hero-grid">
@@ -1086,7 +1086,7 @@ header .tagline{margin:4px 220px 5px 0!important}
    <div class="programa-badges"><span class="programa-badge yellow">⏸ En pausa · Volvemos el 13 de enero</span></div>
    <h2 id="programa-hero-title">Se acabó <span>el silencio</span></h2>
    <p class="programa-lead"><strong>El programa de punk, hardcore, ska y metal</strong><span class="lead-sub">Miércoles · 20:00–22:00 · <a href="https://www.agorasolradio.org" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:900">Ágora Sol Radio</a></span><span class="lead-sub">Con David y Milton. Ruido, resistencia y autogestión.</span></p>
-   <div class="programa-cta-row"><a class="primary" href="#spotify">▶ Escucha el podcast</a><a class="ghost" href="#conciertos">Agenda de conciertos</a></div>
+   <div class="programa-cta-row"><a class="primary" href="#spotify">▶ Escucha el podcast</a><a class="ghost" href="#hoy-escena">Agenda de conciertos</a></div>
   </div>
   <button type="button" class="programa-cartel" id="cartel-sintonia" aria-label="Escuchar la sintonía Miércoles">
    <img src="images/cartel-programa.svg" alt="Cartel de Radikal Sonoro: miércoles en vivo 20:00 a 22:00, Ágora Sol Radio" width="520" height="932" loading="eager" fetchpriority="high" decoding="async">
@@ -1113,9 +1113,9 @@ header .tagline{margin:4px 220px 5px 0!important}
  <div class="programa-cards">
   <a class="programa-card" id="card-proximo-programa" href="#proximamente"><small>Próximo programa</small><strong>Miércoles 13 de enero</strong><span>20:00–22:00 · En directo</span></a>
   <a class="programa-card" id="card-podcast" href="#spotify"><small>Podcast</small><strong>Escucha el último programa</strong><span>Cuando quieras, donde quieras</span></a>
-  <a class="programa-card" href="#conciertos"><small>Agenda</small><strong>Conciertos de esta semana</strong><span>Madrid, sala a sala, con cartel</span></a>
+  <a class="programa-card" href="#hoy-escena"><small>Agenda</small><strong>Conciertos de esta semana</strong><span>Madrid, sala a sala, con cartel</span></a>
  </div>
- <nav class="escena-strip" aria-label="La escena"><b>Y además, la escena:</b><a href="#noticias">Noticias</a><span aria-hidden="true">·</span><a href="#lanzamientos">Lanzamientos</a><span aria-hidden="true">·</span><a href="#videos">Bandas Libres</a><span aria-hidden="true">·</span><a href="#newsletter">Newsletter</a></nav>
+ <nav class="escena-strip" aria-label="La escena"><b>Y además, la escena:</b><a href="#noticias">Noticias</a><span aria-hidden="true">·</span><a href="/lanzamientos/">Lanzamientos</a><span aria-hidden="true">·</span><a href="#videos">Bandas Libres</a><span aria-hidden="true">·</span><a href="#newsletter">Newsletter</a></nav>
 </section>
 <section id="hoy-escena" aria-labelledby="hoy-escena-title">
 <style>
@@ -1165,10 +1165,10 @@ header .tagline{margin:4px 220px 5px 0!important}
 #hoy-escena .panel-pie .finde-more{margin-top:0}
 @media(max-width:820px){#hoy-escena .hoy-grid,#hoy-escena .panel-grid{grid-template-columns:1fr}#hoy-escena .hoy-card img{height:210px}#hoy-escena .panel-filtros{flex-wrap:wrap;overflow:visible;gap:6px}#hoy-escena .panel-filtros button{white-space:nowrap;font-size:11px;padding:9px 10px;min-height:36px}#hoy-escena .panel-card{grid-template-columns:64px minmax(0,1fr);padding:10px}#hoy-escena .panel-card img{width:64px;height:82px}}
 </style>
-<div class="hoy-head"><h2 id="hoy-escena-title">Hoy en <span>la escena</span></h2><span class="hoy-fecha" id="hoy-fecha">Hoy</span></div>
+<div class="hoy-head"><h2 id="hoy-escena-title">Conciertos <span>en Madrid</span></h2><span class="hoy-fecha" id="hoy-fecha">Hoy</span></div>
 <div class="hoy-grid"><a class="hoy-card" href="#noticias"><img src="https://radikalsonoro.es/images/cartel-hamlet-wagon.svg" alt="Cartel oficial Hamlet Gira 35 Aniversario, Madrid Wagon 13 feb" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Noticia del día · Metal Alternativo</span><strong>Hamlet</strong><span>35 años tocando «El Inferno» íntegro: la gira arranca el 13 de febrero en la Sala Wagon de Madrid…</span><span class="hoy-go">Ver noticia →</span></span></a><a class="hoy-card" href="#noticias"><img src="https://distortedsoundmag.com/wp-content/uploads/2026/11/Welcome-2-The-Real-World-South-Arcade.jpg" alt="South Arcade" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Noticia del día · Pop Punk</span><strong>South Arcade</strong><span>Pop punk desde Oxford: South Arcade publican Welcome 2 The Real World, su tercer EP con 5 temas vía BKM Artist…</span><span class="hoy-go">Ver noticia →</span></span></a><a class="hoy-card" href="#noticias"><img src="https://i.ytimg.com/vi/5E9pzLEqqaY/maxresdefault.jpg" alt="Mind Traveller" loading="lazy"><span class="hoy-body"><span class="hoy-tag">Noticia del día · Metalcore</span><strong>Mind Traveller</strong><span>Metalcore desde Cáceres: Mind Traveller estrenan «Scars», single y videoclip grabado en el Auditorio del Compl…</span><span class="hoy-go">Ver noticia →</span></span></a></div>
 <div class="finde panel-conciertos" id="este-finde-madrid">
-<h3>Panel de conciertos <span>Madrid</span></h3>
+<h3>Busca tu <span>concierto</span></h3>
 <div class="panel-buscador">
 <label for="panel-buscar">Busca banda, sala o ciudad</label>
 <input type="search" id="panel-buscar" placeholder="Busca banda o sala…" autocomplete="off" enterkeyhint="search">
@@ -1599,7 +1599,7 @@ var f=document.getElementById('hoy-fecha');if(f){var t=new Date().toLocaleDateSt
 </section>
 
 </main>
-<footer>RADIKAL SONORO RADIO SHOW · HECHO POR LA ESCENA, PARA LA ESCENA.<br><a href="/noticias/">Noticias punk</a> · <a href="/conciertos-punk-madrid/">Conciertos punk en Madrid</a> · <a href="/lanzamientos/">Lanzamientos</a> · <a href="/programa/">Programa de radio</a> · <a href="/cookies/" id="rs-cookies-settings">Cookies</a></footer>
+<footer>RADIKAL SONORO RADIO SHOW · HECHO POR LA ESCENA, PARA LA ESCENA.<br><a href="/noticias/">Noticias punk</a> · <a href="/conciertos-punk-madrid/">Conciertos punk en Madrid</a> · <a href="/lanzamientos/">Lanzamientos</a> · <a href="/programa/">Programa de radio</a> · <a href="#banda-del-mes">Banda del mes</a> · <a href="#quienes-somos">Quiénes somos</a> · <a href="#app-radikal">App</a> · <a href="/cookies/" id="rs-cookies-settings">Cookies</a></footer>
 <script>
 
 /* Aplicación instalable Radikal Sonoro */
@@ -2188,4 +2188,61 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
     <button id="rs-cookies-reject" type="button">Rechazar</button>
   </div>
 </div>
+
+<style id="rs-portada-ligera-css">
+/* Portada aligerada 22/12/2026: mismo orden PC y movil, reversible */
+main{display:flex!important;flex-direction:column!important}
+#programa-hero{order:1!important}
+#spotify{order:2!important}
+#hoy-escena{order:3!important}
+#noticias{order:4!important}
+#videos{order:5!important}
+#newsletter{order:6!important}
+#contacto{order:7!important}
+/* Fuera de portada, accesibles por enlace/hash: se revelan al llegar a su ancla */
+#proximamente,#quienes-somos,#radio,#lanzamientos,#conciertos,#banda-del-mes,#app-radikal,#escena-head{order:20!important}
+#proximamente:not(.rs-revealed),#quienes-somos:not(.rs-revealed),#radio:not(.rs-revealed),#lanzamientos:not(.rs-revealed),#conciertos:not(.rs-revealed),#banda-del-mes:not(.rs-revealed),#app-radikal:not(.rs-revealed),#escena-head{display:none!important}
+/* Hoy en la escena duplica noticias: fuera tarjetas, queda el panel de conciertos */
+#hoy-escena .hoy-grid,#hoy-escena .hoy-fecha{display:none!important}
+/* Limites de entrada en PC y movil */
+#noticias:not(.rs-expanded) #news-list>*:nth-child(n+7){display:none!important}
+#videos:not(.rs-expanded) .band-card:nth-child(n+7){display:none!important}
+@media(max-width:680px){
+ #noticias:not(.rs-expanded) #news-list>*:nth-child(n+5){display:none!important}
+}
+.rs-ver-mas{display:block!important}
+/* Menu sencillo */
+nav .nav-links a.nav-newsletter{background:var(--yellow,#ffd400)!important;color:#111!important;font-weight:900}
+@media(min-width:861px){
+ nav{display:flex!important;align-items:center;justify-content:center}
+ nav .nav-toggle{display:none!important}
+ nav .nav-links{display:flex!important;flex-wrap:nowrap;gap:4px;width:auto}
+ nav .nav-links a{min-height:44px;padding:10px 16px;font-size:16px;white-space:nowrap}
+}
+@media(max-width:860px){
+ nav .nav-links{grid-template-columns:1fr!important}
+ nav .nav-links a{min-height:56px;font-size:20px;justify-content:flex-start;padding:14px 18px;text-align:left}
+ nav .nav-links a.nav-newsletter{justify-content:center}
+}
+</style>
+<script id="rs-portada-ligera-js">
+(function(){
+ var fuera=['proximamente','quienes-somos','radio','lanzamientos','conciertos','banda-del-mes','app-radikal'];
+ function revelar(){
+  var id=(location.hash||'').slice(1);
+  if(fuera.indexOf(id)>-1){var el=document.getElementById(id);if(el){el.classList.add('rs-revealed');setTimeout(function(){el.scrollIntoView();},60);}}
+ }
+ window.addEventListener('hashchange',revelar);revelar();
+ // Ver mas en PC y movil para noticias y bandas
+ [['noticias','Ver más noticias'],['videos','Ver más bandas']].forEach(function(s){
+  var sec=document.getElementById(s[0]);if(!sec||sec.querySelector('.rs-ver-mas'))return;
+  var b=document.createElement('button');b.type='button';b.className='rs-ver-mas';b.textContent=s[1]+' ▾';
+  b.addEventListener('click',function(){var open=sec.classList.toggle('rs-expanded');b.textContent=open?'Ver menos ▴':s[1]+' ▾';});
+  sec.appendChild(b);
+ });
+ // Cerrar menu movil al tocar un apartado
+ var nav=document.querySelector('nav[aria-label="Navegación principal"]');
+ if(nav){nav.addEventListener('click',function(e){if(e.target.closest('.nav-links a')){nav.classList.remove('is-expanded');var t=nav.querySelector('.nav-toggle');if(t)t.setAttribute('aria-expanded','false');}});}
+})();
+</script>
 </body></html>
