@@ -1,0 +1,7 @@
+# Radikal Sonoro se sirve desde GitHub Pages (dominio radikalsonoro.es, CNAME).
+# Netlify quedo conectado al repo y cada push disparaba un despliegue de
+# produccion (15 creditos) sin servir la web, quemando la cuota gratuita.
+# Con ignore = "exit 0" Netlify cancela todos sus builds automaticos.
+# Para reactivar Netlify algun dia, borrar este archivo o cambiar el ignore.
+[build]
+  ignore = "exit 0"
