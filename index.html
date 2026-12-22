@@ -1077,7 +1077,7 @@ header .tagline{margin:4px 220px 5px 0!important}
 </header>
 <nav aria-label="Navegación principal">
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-links">☰ MENÚ</button><div class="nav-links" id="primary-nav-links">
-<a href="#programa-hero">Programa</a><a href="#hoy-escena">Conciertos</a><a href="#noticias">Noticias</a><a href="#videos">Bandas</a><a href="#spotify">Podcast</a><a class="nav-newsletter" href="#newsletter">NEWSLETTER</a>
+<a href="#programa-hero">Programa</a><a href="#radio">Radio</a><a href="#hoy-escena">Conciertos</a><a href="#noticias">Noticias</a><a href="#videos">Bandas</a><a href="#spotify">Podcast</a><a class="nav-newsletter" href="#newsletter">NEWSLETTER</a>
 </div></nav>
 <main>
 <section id="programa-hero" aria-labelledby="programa-hero-title">
@@ -1323,7 +1323,7 @@ var f=document.getElementById('hoy-fecha');if(f){var t=new Date().toLocaleDateSt
 </div>
 </div>
 </section>
-<section id="radio"><div class="section-head"><h2>En directo</h2><small>24 horas de música independiente</small></div><div class="radio-grid"><div class="radio-card"><h3>Radikal Sonoro · 24h</h3><p>Nuestra señal online. Dale al play y acompaña la resistencia sonora.</p><button id="play" type="button" aria-label="Escuchar Radikal Sonoro 24 horas">▶ Escuchar 24H</button><audio id="audio" preload="none" playsinline></audio><div id="zeno-desktop-player" aria-label="Reproductor oficial de Radikal Sonoro"><iframe src="https://zeno.fm/player/radikal-sonoro-radio" title="Radikal Sonoro Radio en directo" loading="lazy" scrolling="no" frameborder="0" allow="autoplay"></iframe></div><p class="msg" id="msg" role="status"></p></div><div class="radio-card" id="agora"><h3>Ágora Sol Radio</h3><p>Escucha la emisión en directo de Ágora Sol Radio.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><a href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">Abrir la web de Ágora Sol Radio ↗</a></div></div></section>
+<section id="radio"><div class="section-head"><h2>📻 Radio en directo</h2><small>Ágora Sol Radio · Radikal Sonoro 24h</small></div><p class="small" style="margin:0 0 12px"><strong>En pausa navideña:</strong> volvemos en directo el <strong>miércoles 13 de enero de 2027, 20:00–22:00</strong> en Ágora Sol Radio. Mientras, escucha la emisora en directo, nuestra señal 24h o los programas anteriores en el podcast de Ágora.</p><div class="radio-grid"><div class="radio-card"><h3>Radikal Sonoro · 24h</h3><p>Nuestra señal online. Dale al play y acompaña la resistencia sonora.</p><button id="play" type="button" aria-label="Escuchar Radikal Sonoro 24 horas">▶ Escuchar 24H</button><audio id="audio" preload="none" playsinline></audio><div id="zeno-desktop-player" aria-label="Reproductor oficial de Radikal Sonoro"><iframe src="https://zeno.fm/player/radikal-sonoro-radio" title="Radikal Sonoro Radio en directo" loading="lazy" scrolling="no" frameborder="0" allow="autoplay"></iframe></div><p class="msg" id="msg" role="status"></p></div><div class="radio-card" id="agora"><h3>Ágora Sol Radio · En directo</h3><p>La casa del programa. Directo los miércoles 20:00–22:00; vuelta el 13/01/2027.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><a href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">Abrir la web de Ágora Sol Radio ↗</a></div></div></section>
 
 
 <script>
@@ -2193,15 +2193,16 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
 /* Portada aligerada 22/12/2026: mismo orden PC y movil, reversible */
 main{display:flex!important;flex-direction:column!important}
 #programa-hero{order:1!important}
-#spotify{order:2!important}
-#hoy-escena{order:3!important}
-#noticias{order:4!important}
-#videos{order:5!important}
-#newsletter{order:6!important}
-#contacto{order:7!important}
+#radio{order:2!important}
+#spotify{order:3!important}
+#hoy-escena{order:4!important}
+#noticias{order:5!important}
+#videos{order:6!important}
+#newsletter{order:7!important}
+#contacto{order:8!important}
 /* Fuera de portada, accesibles por enlace/hash: se revelan al llegar a su ancla */
-#proximamente,#quienes-somos,#radio,#lanzamientos,#conciertos,#banda-del-mes,#app-radikal,#escena-head{order:20!important}
-#proximamente:not(.rs-revealed),#quienes-somos:not(.rs-revealed),#radio:not(.rs-revealed),#lanzamientos:not(.rs-revealed),#conciertos:not(.rs-revealed),#banda-del-mes:not(.rs-revealed),#app-radikal:not(.rs-revealed),#escena-head{display:none!important}
+#proximamente,#quienes-somos,#lanzamientos,#conciertos,#banda-del-mes,#app-radikal,#escena-head{order:20!important}
+#proximamente:not(.rs-revealed),#quienes-somos:not(.rs-revealed),#lanzamientos:not(.rs-revealed),#conciertos:not(.rs-revealed),#banda-del-mes:not(.rs-revealed),#app-radikal:not(.rs-revealed),#escena-head{display:none!important}
 /* Hoy en la escena duplica noticias: fuera tarjetas, queda el panel de conciertos */
 #hoy-escena .hoy-grid,#hoy-escena .hoy-fecha{display:none!important}
 /* Limites de entrada en PC y movil */
@@ -2227,7 +2228,7 @@ nav .nav-links a.nav-newsletter{background:var(--yellow,#ffd400)!important;color
 </style>
 <script id="rs-portada-ligera-js">
 (function(){
- var fuera=['proximamente','quienes-somos','radio','lanzamientos','conciertos','banda-del-mes','app-radikal'];
+ var fuera=['proximamente','quienes-somos','lanzamientos','conciertos','banda-del-mes','app-radikal'];
  function revelar(){
   var id=(location.hash||'').slice(1);
   if(fuera.indexOf(id)>-1){var el=document.getElementById(id);if(el){el.classList.add('rs-revealed');setTimeout(function(){el.scrollIntoView();},60);}}
