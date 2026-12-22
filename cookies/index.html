@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de cookies · Radikal Sonoro</title>
+<meta name="description" content="Qué cookies usa radikalsonoro.es, para qué sirven y cómo aceptarlas, rechazarlas o borrarlas.">
+<link rel="canonical" href="https://radikalsonoro.es/cookies/">
+<style>
+body{margin:0;background:#0a0a0a;color:#f5f5f5;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05;text-transform:uppercase;margin:18px 0 8px}
+h1 span{color:#d71920}
+h2{margin:34px 0 8px;font-size:24px;color:#ffd400}
+p,li{font-size:17px}
+a{color:#ffd400;font-weight:700}
+.badge{display:inline-block;background:#d71920;color:#fff;font-weight:900;letter-spacing:.06em;padding:8px 14px;text-transform:uppercase}
+.card{border:2px solid #333;border-radius:16px;padding:18px 20px;margin:18px 0;background:#151515}
+button{min-height:52px;border-radius:10px;border:2px solid #d71920;background:#d71920;color:#fff;font-weight:900;font-size:16px;letter-spacing:.05em;text-transform:uppercase;padding:12px 22px;cursor:pointer}
+footer{margin-top:44px;color:#bbb;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">Radikal Sonoro</span>
+<h1>Política de <span>cookies</span></h1>
+<p>En llano: una cookie es un archivo pequeño que una web guarda en tu navegador. Algunas hacen falta para que la página funcione y otras sirven para contar visitas o para que suenen los reproductores. Tú decides sobre las que no son imprescindibles.</p>
+
+<h2>Qué usamos</h2>
+<div class="card">
+<p><strong>Cookies técnicas propias.</strong> Guardan tu elección sobre cookies y ajustes de la web, como los conciertos que marcas con «Voy / Me interesa». Sin ellas, la página no recordaría tus decisiones. No se usan para publicidad.</p>
+<p><strong>Google Analytics.</strong> Solo se carga si pulsas «Aceptar» en el banner. Nos dice cuánta gente entra, qué páginas se leen y desde dónde llega la visita, para saber si la web crece. Sus cookies principales (<code>_ga</code> y <code>_ga_*</code>) pueden durar hasta 2 años. Si pulsas «Rechazar», Analytics no se carga.</p>
+<p><strong>Reproductores y vídeos de terceros.</strong> La web incrusta contenido de YouTube, Spotify, iVoox e Instagram para que puedas escuchar el podcast y ver videoclips sin salir de la página. Esos servicios pueden poner sus propias cookies cuando el reproductor se carga o cuando le das al play, según sus propias políticas. No controlamos esas cookies.</p>
+</div>
+
+<h2>Cómo cambiar tu elección</h2>
+<p>Puedes cambiar de opinión cuando quieras. Pulsa el botón y volverás a la portada, donde saldrá otra vez el banner para aceptar o rechazar.</p>
+<p><button type="button" id="cambiar">Cambiar mi elección</button></p>
+<p>También puedes borrar las cookies desde los ajustes de tu navegador, en el apartado de privacidad. Si las borras, la web te volverá a preguntar la próxima vez que entres.</p>
+
+<h2>Para qué no las usamos</h2>
+<p>No vendemos tus datos ni usamos cookies para ponerte publicidad. Radikal Sonoro es un programa de radio autogestionado: las cookies solo sirven para que la web funcione, para contar visitas si tú lo permites y para que suene la música.</p>
+
+<h2>Contacto</h2>
+<p>Si tienes alguna duda sobre esta política, escríbenos a <a href="mailto:contacto@radikalsonoro.es">contacto@radikalsonoro.es</a>.</p>
+<p>Última actualización: 22 de diciembre de 2026.</p>
+
+<footer><a href="/">← Volver a Radikal Sonoro</a> · Miércoles 20:00–22:00 en Ágora Sol Radio</footer>
+</main>
+<script>
+document.getElementById('cambiar').addEventListener('click', function(){
+  try{ localStorage.removeItem('rs_cookie_consent'); }catch(e){}
+  window.location.href = '/';
+});
+</script>
+</body>
+</html>

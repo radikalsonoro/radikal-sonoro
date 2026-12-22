@@ -894,8 +894,73 @@ header .tagline{margin:4px 220px 5px 0!important}
 @media(prefers-reduced-motion:reduce){#vuelta-popup{transition:none}}
 </style>
 
-<!-- Google Analytics 4 · Radikal Sonoro -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VYL8XSD55M"></script>
+<!-- Cookies y Google Analytics 4 · Radikal Sonoro: GA solo tras aceptar -->
+<style>
+#rs-cookies{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;width:min(560px,calc(100% - 24px));background:#181818;color:#fff;border:3px solid var(--yellow,#ffd400);border-radius:18px;padding:18px 20px;box-shadow:0 10px 34px rgba(0,0,0,.65);font-family:var(--body,Arial,sans-serif)}
+#rs-cookies[hidden]{display:none}
+#rs-cookies h2{margin:0 0 8px;font-size:24px;line-height:1.1}
+#rs-cookies p{margin:0 0 14px;font-size:16px;line-height:1.45;color:#f2f2f2}
+#rs-cookies a{color:var(--yellow,#ffd400);font-weight:700}
+.rs-cookies-actions{display:flex;gap:12px}
+.rs-cookies-actions button{flex:1 1 0;min-height:52px;border-radius:10px;font:900 17px/1 var(--display,Arial,sans-serif);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#rs-cookies-accept{background:var(--red,#d71920);border:2px solid var(--red,#d71920);color:#fff}
+#rs-cookies-reject{background:transparent;border:2px solid #fff;color:#fff}
+.rs-cookies-actions button:hover,.rs-cookies-actions button:focus-visible{outline:3px solid var(--yellow,#ffd400);outline-offset:2px}
+@media(max-width:700px){#rs-cookies{padding:16px}#rs-cookies h2{font-size:22px}#rs-cookies p{font-size:15px}.rs-cookies-actions button{font-size:16px}}
+</style>
+<script>
+(function(){
+  var GA_ID='G-VYL8XSD55M', KEY='rs_cookie_consent', VERSION=1, loaded=false;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){ if(consent()==='accepted'){ window.dataLayer.push(arguments); } };
+  function consent(){
+    try{ var raw=localStorage.getItem(KEY); if(!raw) return null;
+      var data=JSON.parse(raw);
+      if(data && data.version===VERSION && (data.choice==='accepted'||data.choice==='rejected')) return data.choice;
+    }catch(e){}
+    return null;
+  }
+  function save(choice){
+    try{ localStorage.setItem(KEY, JSON.stringify({choice:choice, version:VERSION, date:new Date().toISOString()})); }catch(e){}
+  }
+  function loadGA(){
+    if(loaded) return; loaded=true;
+    window['ga-disable-'+GA_ID]=false;
+    var script=document.createElement('script');
+    script.async=true;
+    script.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+    document.head.appendChild(script);
+    window.dataLayer.push(['js', new Date()]);
+    window.dataLayer.push(['config', GA_ID]);
+  }
+  function apply(choice){
+    if(choice==='accepted'){ loadGA(); }
+    else { window['ga-disable-'+GA_ID]=true; }
+  }
+  function show(){ var b=document.getElementById('rs-cookies'); if(b) b.hidden=false; }
+  function hide(){ var b=document.getElementById('rs-cookies'); if(b) b.hidden=true; }
+  window.rsOpenCookies=show;
+  document.addEventListener('DOMContentLoaded', function(){
+    var current=consent();
+    if(current){ apply(current); } else { show(); }
+    var accept=document.getElementById('rs-cookies-accept');
+    var reject=document.getElementById('rs-cookies-reject');
+    var settings=document.getElementById('rs-cookies-settings');
+    if(accept) accept.addEventListener('click', function(){ save('accepted'); apply('accepted'); hide(); });
+    if(reject) reject.addEventListener('click', function(){ save('rejected'); apply('rejected'); hide(); });
+    if(settings) settings.addEventListener('click', function(event){ event.preventDefault(); show(); });
+    var radio=document.getElementById('audio');
+    if(radio){ radio.addEventListener('play', function(){ gtag('event','radio_play',{event_category:'radio',event_label:'Radikal Sonoro 24H'}); }); }
+    document.addEventListener('click', function(event){
+      var link=event.target.closest('#news-list a, #concert-news-list a');
+      if(!link) return;
+      var inNews=!!link.closest('#news-list');
+      gtag('event', inNews?'news_open':'concert_open', {event_category:inNews?'news':'concerts',link_url:link.href,link_text:(link.textContent||'').trim().slice(0,100)});
+    });
+    window.addEventListener('appinstalled', function(){ gtag('event','pwa_installed',{event_category:'pwa',event_label:'Radikal Sonoro'}); });
+  });
+})();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -1533,7 +1598,7 @@ var f=document.getElementById('hoy-fecha');if(f){var t=new Date().toLocaleDateSt
 </section>
 
 </main>
-<footer>RADIKAL SONORO RADIO SHOW · HECHO POR LA ESCENA, PARA LA ESCENA.<br><a href="/noticias/">Noticias punk</a> · <a href="/conciertos-punk-madrid/">Conciertos punk en Madrid</a> · <a href="/lanzamientos/">Lanzamientos</a> · <a href="/programa/">Programa de radio</a></footer>
+<footer>RADIKAL SONORO RADIO SHOW · HECHO POR LA ESCENA, PARA LA ESCENA.<br><a href="/noticias/">Noticias punk</a> · <a href="/conciertos-punk-madrid/">Conciertos punk en Madrid</a> · <a href="/lanzamientos/">Lanzamientos</a> · <a href="/programa/">Programa de radio</a> · <a href="/cookies/" id="rs-cookies-settings">Cookies</a></footer>
 <script>
 
 /* Aplicación instalable Radikal Sonoro */
@@ -2094,10 +2159,13 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape"&&popup.classList.contains("is-visible"))hide();
   });
-  window.setTimeout(function(){
+  function showPopup(){
+    var cookies=document.getElementById("rs-cookies");
+    if(cookies&&!cookies.hidden){window.setTimeout(showPopup,1000);return;}
     popup.classList.add("is-visible");
     popup.setAttribute("aria-hidden","false");
-  },1200);
+  }
+  window.setTimeout(showPopup,1200);
 })();
 </script>
 
@@ -2113,4 +2181,13 @@ rl.innerHTML=r||'<span class="small">Aquí irán tus redes sociales.</span>';
  });
 })();
 </script>
+
+<div id="rs-cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <h2>🍪 Cookies</h2>
+  <p>Usamos cookies propias y de terceros (Analytics, YouTube, Spotify) para saber visitas y que suene la música. Tú decides. <a href="/cookies/">Más info</a></p>
+  <div class="rs-cookies-actions">
+    <button id="rs-cookies-accept" type="button">Aceptar</button>
+    <button id="rs-cookies-reject" type="button">Rechazar</button>
+  </div>
+</div>
 </body></html>
