@@ -1330,13 +1330,83 @@ var f=document.getElementById('hoy-fecha');if(f){var t=new Date().toLocaleDateSt
 .pausa-hora{font:900 clamp(18px,4.5vw,28px)/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase;background:#080808;color:var(--yellow);display:inline-block;padding:6px 10px;margin:4px 0 10px}
 .pausa-banner p{margin:0;font-size:15px;line-height:1.45;font-weight:600;max-width:72ch}
 @media(max-width:680px){.pausa-banner{padding:15px 14px 14px;box-shadow:5px 5px 0 var(--red)}.pausa-fecha{font-size:clamp(38px,12vw,54px)}.pausa-banner p{font-size:14px}}
-</style><div class="pausa-banner" role="note" aria-label="En pausa navideña, volvemos el 13 de enero de 2027"><span class="pausa-sticker">⏸ En pausa navideña</span><div class="pausa-fecha">13 enero 2027</div><div class="pausa-hora">Miércoles · 20:00–22:00 · Ágora Sol Radio</div><p>En pausa navideña: volvemos en directo el miércoles 13 de enero de 2027, 20:00–22:00 en Ágora Sol Radio. Mientras, escucha la emisora en directo, nuestra señal 24h o los programas anteriores en el podcast de Ágora.</p></div><div class="radio-grid"><div class="radio-card"><h3>Radikal Sonoro · 24h</h3><p>Nuestra señal online. Dale al play y acompaña la resistencia sonora.</p><button id="play" type="button" aria-label="Escuchar Radikal Sonoro 24 horas">▶ Escuchar 24H</button><audio id="audio" preload="none" playsinline></audio><div id="zeno-desktop-player" aria-label="Reproductor oficial de Radikal Sonoro"><iframe src="https://zeno.fm/player/radikal-sonoro-radio" title="Radikal Sonoro Radio en directo" loading="lazy" scrolling="no" frameborder="0" allow="autoplay"></iframe></div><p class="msg" id="msg" role="status"></p></div><div class="radio-card" id="agora"><h3>Ágora Sol Radio · En directo</h3><p>La casa del programa. Directo los miércoles 20:00–22:00; vuelta el 13/01/2027.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><a href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">Abrir la web de Ágora Sol Radio ↗</a></div></div></section>
+</style><div class="pausa-banner" role="note" aria-label="En pausa navideña, volvemos el 13 de enero de 2027"><span class="pausa-sticker">⏸ En pausa navideña</span><div class="pausa-fecha">13 enero 2027</div><div class="pausa-hora">Miércoles · 20:00–22:00 · Ágora Sol Radio</div><p>En pausa navideña: volvemos en directo el miércoles 13 de enero de 2027, 20:00–22:00 en Ágora Sol Radio. Mientras, escucha la emisora en directo, nuestra señal 24h o los programas anteriores en el podcast de Ágora.</p></div><style id="rs-agora-directo-llamativo">
+#radio .radio-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:16px;align-items:stretch}
+#radio #agora{order:-1;background:var(--red,#d71920);color:#fff;border:3px solid #080808;box-shadow:7px 7px 0 var(--yellow,#ffd400);padding:20px;box-sizing:border-box}
+#radio .agora-live-sticker{display:inline-block;background:var(--yellow,#ffd400);color:#111;font:900 14px/1 var(--display,Anton,Impact,sans-serif);letter-spacing:.12em;text-transform:uppercase;padding:8px 11px;transform:rotate(-2deg);margin-bottom:12px}
+#radio #agora h3{margin:0;font:900 clamp(34px,6vw,56px)/.95 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;color:#fff}
+#radio #agora p{font-size:16px;line-height:1.45;font-weight:600}
+#radio #agora audio{width:100%;margin:8px 0 14px}
+#radio .agora-live-btn{display:block;background:#080808;color:var(--yellow,#ffd400);text-align:center;text-decoration:none;font:900 clamp(22px,4.5vw,34px)/1 var(--display,Anton,Impact,sans-serif);letter-spacing:.02em;text-transform:uppercase;padding:18px 14px;border:3px solid var(--yellow,#ffd400);border-radius:12px}
+#radio .agora-live-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#radio .radio-card:not(#agora){opacity:.92}
+@media(max-width:820px){
+ #radio .radio-grid{grid-template-columns:1fr}
+ #radio #agora{padding:17px;box-shadow:5px 5px 0 var(--yellow,#ffd400)}
+ #radio .agora-live-btn{padding:17px 10px}
+}
+</style><div class="radio-grid"><div class="radio-card"><h3>Radikal Sonoro · 24h</h3><p>Nuestra señal online. Dale al play y acompaña la resistencia sonora.</p><button id="play" type="button" aria-label="Escuchar Radikal Sonoro 24 horas">▶ Escuchar 24H</button><audio id="audio" preload="none" playsinline></audio><div id="zeno-desktop-player" aria-label="Reproductor oficial de Radikal Sonoro"><iframe src="https://zeno.fm/player/radikal-sonoro-radio" title="Radikal Sonoro Radio en directo" loading="lazy" scrolling="no" frameborder="0" allow="autoplay"></iframe></div><p class="msg" id="msg" role="status"></p></div><div class="radio-card" id="agora"><span class="agora-live-sticker">📻 La casa del programa</span><h3>Ágora Sol Radio · En directo</h3><p>La casa del programa. Directo los miércoles 20:00–22:00; vuelta el 13/01/2027.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><a class="agora-live-btn" href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">▶ Ágora Sol en directo</a></div></div></section>
 
 
 <script>
 
 </script>
 
+<section id="banda-del-mes-franja" class="bom-strip" aria-labelledby="bom-strip-title">
+<style id="rs-banda-mes-franja-css">
+#banda-del-mes-franja{width:100%;box-sizing:border-box;background:#191919;color:#fff;border:3px solid var(--yellow,#ffd400);border-radius:18px;box-shadow:6px 6px 0 #000;padding:20px;overflow:hidden}
+.bom-strip-sticker{display:inline-block;background:var(--red,#d71920);color:#fff;font:900 clamp(20px,4vw,30px)/1 var(--display,Anton,Impact,sans-serif);letter-spacing:.03em;text-transform:uppercase;padding:9px 14px;border-radius:8px;transform:rotate(-1deg)}
+.bom-strip-grid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:center;margin-top:18px}
+.bom-strip-cover{width:190px;height:190px;object-fit:cover;display:block;background:#222;border:2px solid #333}
+.bom-strip-copy{min-width:0}
+.bom-strip-copy h2{margin:0;font:900 clamp(38px,7vw,68px)/.95 var(--display,Anton,Impact,sans-serif);letter-spacing:.01em;text-transform:uppercase;color:#fff}
+.bom-strip-genre{display:inline-block;max-width:100%;box-sizing:border-box;background:var(--yellow,#ffd400);color:#111;font:900 clamp(15px,3vw,21px)/1.1 var(--display,Anton,Impact,sans-serif);letter-spacing:.03em;text-transform:uppercase;padding:8px 12px;border-radius:7px;margin:14px 0 10px}
+.bom-strip-origin{margin:0;color:#eee;font-size:17px;line-height:1.4}
+.bom-strip-play{display:flex;align-items:center;gap:14px;margin-top:16px;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;color:#fff;font:700 16px/1.3 var(--sans,system-ui,sans-serif);text-align:left;cursor:pointer}
+.bom-strip-play-icon{flex:0 0 auto;width:58px;height:58px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:24px;padding-left:4px;box-sizing:border-box}
+.bom-strip-play:focus-visible,.bom-strip-cta:focus-visible{outline:3px solid var(--yellow,#ffd400);outline-offset:3px}
+.bom-strip-video{margin-top:18px;aspect-ratio:16/9;background:#000}
+.bom-strip-video iframe{width:100%;height:100%;display:block;border:0}
+.bom-strip-cta{display:block;margin-top:20px;background:var(--red,#d71920);color:#fff;text-align:center;text-decoration:none;font:900 clamp(20px,4vw,30px)/1 var(--display,Anton,Impact,sans-serif);letter-spacing:.03em;text-transform:uppercase;padding:16px 14px;border-radius:10px}
+@media(max-width:680px){
+ #banda-del-mes-franja{padding:16px;border-radius:16px;box-shadow:4px 4px 0 #000}
+ .bom-strip-grid{grid-template-columns:128px minmax(0,1fr);gap:16px;margin-top:16px}
+ .bom-strip-cover{width:128px;height:128px}
+ .bom-strip-copy h2{font-size:clamp(30px,9vw,40px)}
+ .bom-strip-genre{font-size:15px;padding:7px 9px;margin:10px 0 8px}
+ .bom-strip-origin{font-size:15px}
+ .bom-strip-play{gap:10px;margin-top:12px;font-size:14px}
+ .bom-strip-play-icon{width:48px;height:48px;font-size:20px}
+ .bom-strip-cta{margin-top:16px;padding:15px 10px}
+}
+</style>
+<span class="bom-strip-sticker">Banda del mes</span>
+<div class="bom-strip-grid">
+<img class="bom-strip-cover" src="https://s3.castbox.fm/a4/3c/6d/4295beb206101a56752a65d1581c663b91_scaled_v1_400.jpg" alt="Portada oficial de La última bala, el disco nuevo de Non Servium" width="400" height="400" loading="lazy">
+<div class="bom-strip-copy">
+<h2 id="bom-strip-title">Non Servium</h2>
+<span class="bom-strip-genre">Oi! / Street Punk</span>
+<p class="bom-strip-origin">Móstoles · «La última bala»</p>
+<button class="bom-strip-play" type="button" aria-expanded="false" aria-controls="bom-strip-video"><span class="bom-strip-play-icon" aria-hidden="true">▶</span><span>«El vuelo del fénix»<br>Vídeo al tocar</span></button>
+</div>
+</div>
+<div class="bom-strip-video" id="bom-strip-video" hidden></div>
+<a class="bom-strip-cta" href="#banda-del-mes">Escuchar y ver más</a>
+<script>
+(function(){
+ var sec=document.getElementById('banda-del-mes-franja');if(!sec)return;
+ var btn=sec.querySelector('.bom-strip-play'),box=document.getElementById('bom-strip-video');
+ btn.addEventListener('click',function(){
+  if(box.hidden){
+   box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/LJ5zY0VsaKM?autoplay=1" title="Non Servium - El vuelo del fénix (videolyric oficial)" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+   box.hidden=false;btn.setAttribute('aria-expanded','true');
+  }else{
+   box.innerHTML='';box.hidden=true;btn.setAttribute('aria-expanded','false');
+  }
+ });
+})();
+</script>
+</section>
 <section id="noticias"><div class="section-head"><h2>Últimas noticias</h2></div><div id="news-status" role="status" aria-live="polite" style="display:none"></div><ul class="list" id="news-list"></ul>
 <p class="archive-entry"><a href="archivo-noticias.html">VER TODAS LAS NOTICIAS ↗</a></p></section>
 <section id="lanzamientos" aria-labelledby="lanzamientos-title">
@@ -2203,10 +2273,11 @@ main{display:flex!important;flex-direction:column!important}
 #radio{order:2!important}
 #spotify{order:3!important}
 #hoy-escena{order:4!important}
-#noticias{order:5!important}
-#videos{order:6!important}
-#newsletter{order:7!important}
-#contacto{order:8!important}
+#banda-del-mes-franja{order:5!important}
+#noticias{order:6!important}
+#videos{order:7!important}
+#newsletter{order:8!important}
+#contacto{order:9!important}
 /* Fuera de portada, accesibles por enlace/hash: se revelan al llegar a su ancla */
 #proximamente,#quienes-somos,#lanzamientos,#conciertos,#banda-del-mes,#app-radikal,#escena-head{order:20!important}
 #proximamente:not(.rs-revealed),#quienes-somos:not(.rs-revealed),#lanzamientos:not(.rs-revealed),#conciertos:not(.rs-revealed),#banda-del-mes:not(.rs-revealed),#app-radikal:not(.rs-revealed),#escena-head{display:none!important}
