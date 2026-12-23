@@ -2363,4 +2363,17 @@ nav .nav-links a.nav-newsletter{background:var(--yellow,#ffd400)!important;color
  if(nav){nav.addEventListener('click',function(e){if(e.target.closest('.nav-links a')){nav.classList.remove('is-expanded');var t=nav.querySelector('.nav-toggle');if(t)t.setAttribute('aria-expanded','false');}});}
 })();
 </script>
+<style id="rs-banner-nombre-grande">
+/* Banner principal 23/12/2026: nombre Radikal Sonoro mas grande, PC y movil */
+header{min-height:196px!important;padding:22px 26px 20px 158px!important}
+header .logo{width:122px!important;height:122px!important;left:20px!important;top:20px!important}
+header h1{font-size:clamp(68px,7.4vw,112px)!important;line-height:.82!important;margin:8px 230px 6px 0!important}
+header .tagline{font-size:12px!important;margin-right:230px!important}
+@media(max-width:700px){
+ header{min-height:132px!important;padding:14px 10px 12px 92px!important}
+ header .logo{width:74px!important;height:74px!important;left:10px!important;top:14px!important}
+ header h1{font-size:clamp(43px,11.8vw,60px)!important;line-height:.84!important;margin:5px 0 3px!important}
+ header .tagline{font-size:8.5px!important;margin:4px 0!important}
+}
+</style>
 </body></html>
