@@ -856,6 +856,18 @@
     "fecha_publicacion": "2026-12-13"
   },
   {
+    "fecha": "2027-03-12",
+    "hora": "21:00",
+    "evento": "Skaffolding — presentación de «Gente en un cajón»",
+    "artistas": "Skaffolding",
+    "sala": "Sala Olvido 15",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.tomaticket.es/es-es/entradas-skaffolding-presentacion-de-disco-en-madrid",
+    "cartel": "https://images.tomaticket.com/eventos/e1019017-entradas-skaffolding-presentacion-de-disco-en-madrid",
+    "fecha_publicacion": "2026-12-23"
+  },
+  {
     "fecha": "2027-03-13",
     "hora": "18:30",
     "evento": "The Pineapple Thief",
@@ -959,6 +971,18 @@
     "cartel": "https://www.madnesslive.es/6214-home_default/comprar-entrada-uuhai-acyl-blossom-cult-madrid.jpg",
     "fecha_publicacion": "2026-12-03",
     "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2027-04-03",
+    "hora": "",
+    "evento": "Potato + Begoña Bang-Matu & la Orquesta Kingston",
+    "artistas": "Potato + Begoña Bang-Matu & la Orquesta Kingston",
+    "sala": "Sala Copérnico",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.tomaticket.es/es-es/entradas-potato-begona-bang-matu-la-orquesta-kingston-en-madrid",
+    "cartel": "https://images.tomaticket.com/eventos/e1018231-entradas-potato-begona-bang-matu-la-orquesta-kingston-en-madrid",
+    "fecha_publicacion": "2026-12-23"
   },
   {
     "fecha": "2027-04-11",
