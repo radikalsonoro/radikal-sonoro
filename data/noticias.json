@@ -568,7 +568,8 @@
     "url": "https://www.instagram.com/amilcar.ok"
    }
   ],
-  "imagen": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e5/6a/82/e56a8266-5157-9e72-03f9-c78cfce0e60e/d597cac5-6eb8-4c34-9c47-c5654fdbc73c.jpg/600x600bb.jpg"
+  "imagen": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e5/6a/82/e56a8266-5157-9e72-03f9-c78cfce0e60e/d597cac5-6eb8-4c34-9c47-c5654fdbc73c.jpg/600x600bb.jpg",
+  "ciudad": "Buenos Aires, Argentina"
  },
  {
   "titulo": "Loncha Velasco se ponen de blanco: «El White Álbum» ya está aquí",
@@ -650,7 +651,8 @@
     "url": "https://www.instagram.com/losnarco/"
    }
   ],
-  "imagen": "https://img.laballocomunicacion.com/im/sh/kMlqwv9INeok.jpg?u=1vcqsYC5HMzcSL9ikeGD2ojzuNIU4X"
+  "imagen": "https://img.laballocomunicacion.com/im/sh/kMlqwv9INeok.jpg?u=1vcqsYC5HMzcSL9ikeGD2ojzuNIU4X",
+  "ciudad": "Sevilla, España"
  },
  {
   "titulo": "Our Souls disparan contra el rage-bait con «Touché As A Headshot»",
@@ -1203,7 +1205,8 @@
     "url": "https://juantxoskalari.com/"
    }
   ],
-  "imagen": "https://www.musikaze.net/upload/usrs/02147/newsletters/Skalari_Stop_Train_web.jpg"
+  "imagen": "https://www.musikaze.net/upload/usrs/02147/newsletters/Skalari_Stop_Train_web.jpg",
+  "ciudad": "Pamplona-Iruña, España"
  },
  {
   "titulo": "Scafull King vuelven 27 años después: «JUST STANDING THERE»",
@@ -1343,7 +1346,8 @@
     "url": "https://dazestyle.bandcamp.com/track/telephone"
    }
   ],
-  "imagen": "https://www.saladdaysmag.com/wp-content/uploads/2026/12/unnamed-328-610x406.jpg"
+  "imagen": "https://www.saladdaysmag.com/wp-content/uploads/2026/12/unnamed-328-610x406.jpg",
+  "ciudad": "Houston, Texas, EE. UU."
  },
  {
   "titulo": "Bring On The Storm celebran 10 años deseando en «Wishing Well»",
@@ -1458,7 +1462,8 @@
     "url": "https://www.instagram.com/milliemanders/"
    }
   ],
-  "imagen": "https://punkinfocus.com/wp-content/uploads/2026/12/Shut-Up-Say-It-Again-Artwork.jpg"
+  "imagen": "https://punkinfocus.com/wp-content/uploads/2026/12/Shut-Up-Say-It-Again-Artwork.jpg",
+  "ciudad": "Londres, Inglaterra"
  },
  {
   "titulo": "The Operators bailan el duelo en «Good Grief», su tercer disco",
@@ -1911,7 +1916,8 @@
     "texto": "Web oficial",
     "url": "https://ignitebandofficial.com/"
    }
-  ]
+  ],
+  "ciudad": "Orange County, California, EE. UU."
  },
  {
   "titulo": "Desastre presentan «Santa Remuneración», quinto adelanto de su próximo disco",
@@ -1964,7 +1970,8 @@
     "texto": "Web oficial",
     "url": "https://www.revealband.com"
    }
-  ]
+  ],
+  "ciudad": "Asturias, España"
  },
  {
   "titulo": "Talco anuncian «Freek»: ska-punk italiano con gira española en 2027",
@@ -2030,7 +2037,8 @@
     "texto": "Spotify",
     "url": "https://open.spotify.com/album/2Gj8ckHQ7Pfu8LYSomwoIW"
    }
-  ]
+  ],
+  "ciudad": "Bilbao, España"
  },
  {
   "titulo": "Los Fastidios presentan «Ilegal Ska», adelanto de «Here We Are: 35 Years EP»",
@@ -2054,7 +2062,8 @@
     "texto": "Web oficial",
     "url": "https://www.losfastidios.net/"
    }
-  ]
+  ],
+  "ciudad": "Verona, Italia"
  },
  {
   "titulo": "Reincidentes y Kutxi Romero presentan «El Peine de la Libertad»",
@@ -2078,7 +2087,8 @@
     "texto": "Web oficial",
     "url": "https://reincidentes.online"
    }
-  ]
+  ],
+  "ciudad": "Sevilla, España"
  },
  {
   "titulo": "The Interrupters presentan «Back From The Dead», adelanto de «Battle Scars»",
@@ -2102,7 +2112,8 @@
     "texto": "Web oficial",
     "url": "https://theinterrupters.com"
    }
-  ]
+  ],
+  "ciudad": "Los Ángeles, California, EE. UU."
  },
  {
   "titulo": "YESKA homenajea a ROBE INIESTA versionando «Romperás» de EXTREMODURO",
@@ -2122,7 +2133,8 @@
     "texto": "Instagram",
     "url": "https://www.instagram.com/yeskaofficial/"
    }
-  ]
+  ],
+  "ciudad": "Herencia, España"
  },
  {
   "titulo": "Monument Shift lanza «Thoughts and Prayers», su nuevo single de metalcore",
@@ -2142,7 +2154,8 @@
     "texto": "Instagram",
     "url": "https://www.instagram.com/monumentshift/"
    }
-  ]
+  ],
+  "ciudad": "Turku, Finlandia"
  },
  {
   "titulo": "NOIR FRONTERIZO estrena su nuevo disco, «Otra Vez Ruido»",
@@ -2162,7 +2175,8 @@
     "texto": "Instagram",
     "url": "https://www.instagram.com/noirfronterizo/"
    }
-  ]
+  ],
+  "ciudad": "Valencia, España"
  },
  {
   "titulo": "Ondarru Hardcore Festibala celebra su tercera edición en diciembre",
@@ -2172,7 +2186,8 @@
   "url": "https://www.insonoro.com/noticia/128172/ondarru-hardcore-festibala-celebrara-su-tercera-edicion-el-12-de-diciembre--",
   "categoria": "HARDCORE ESTATAL",
   "imagen": "https://img.youtube.com/vi/_n1J2BSSmng/hqdefault.jpg",
-  "video": "https://www.youtube.com/watch?v=_n1J2BSSmng"
+  "video": "https://www.youtube.com/watch?v=_n1J2BSSmng",
+  "ciudad": "Ondarroa, España"
  },
  {
   "titulo": "Porretas celebran sus 35 años con una nueva cita en Villava",
@@ -2196,7 +2211,8 @@
     "texto": "Web oficial",
     "url": "https://www.porretas.es/"
    }
-  ]
+  ],
+  "ciudad": "Madrid, España"
  },
  {
   "titulo": "Los Pelukeros de Punset presentan un nuevo adelanto de su disco en directo",
@@ -2220,7 +2236,8 @@
     "texto": "Instagram",
     "url": "https://www.instagram.com/lospelukerosdepunset/"
    }
-  ]
+  ],
+  "ciudad": "Venta de Baños, España"
  },
  {
   "titulo": "Escape From The Zoo vuelve con «Sea Of Apathy» y anuncia nuevo álbum",
@@ -2248,7 +2265,8 @@
     "texto": "Web oficial",
     "url": "https://eftztheband.com"
    }
-  ]
+  ],
+  "ciudad": "Houston, Texas, EE. UU."
  },
  {
   "titulo": "Skontra despedirá a su guitarrista Fredo en el Raposu Rock",
@@ -2272,7 +2290,8 @@
     "texto": "Web oficial",
     "url": "https://www.skontra.net/"
    }
-  ]
+  ],
+  "ciudad": "Gijón, España"
  },
  {
   "titulo": "Sons of Aguirre & Scila presentan «Millonario Temporalmente Pobre», segundo adelanto de su nuevo disco",
@@ -2296,7 +2315,8 @@
     "texto": "Web oficial",
     "url": "https://sonsofaguirre.es/"
    }
-  ]
+  ],
+  "ciudad": "Alicante, España"
  },
  {
   "titulo": "Rock a Foc reunirá cuatro bandas de punk este sábado en Valencia",
@@ -2306,7 +2326,8 @@
   "url": "https://www.insonoro.com/noticia/128016/rock-a-foc-reunira-cuatro-bandas-de-punk-el-21-de-noviembre-en-valencia",
   "categoria": "PUNK / CONCIERTOS",
   "imagen": "https://img.youtube.com/vi/xXAhPMk2_fs/hqdefault.jpg",
-  "video": "https://www.youtube.com/watch?v=xXAhPMk2_fs"
+  "video": "https://www.youtube.com/watch?v=xXAhPMk2_fs",
+  "ciudad": "Valencia, España"
  },
  {
   "titulo": "Sick Brains publica «Live at the Rock & Blues», su nuevo disco en directo",
@@ -2326,7 +2347,8 @@
     "texto": "Web oficial",
     "url": "https://www.sickbrains.com/"
    }
-  ]
+  ],
+  "ciudad": "Zaragoza, España"
  },
  {
   "titulo": "Itinerum encabezará la segunda edición del Gabonak Metal Fest en Vitoria-Gasteiz",
@@ -2346,7 +2368,8 @@
     "texto": "Instagram",
     "url": "https://www.instagram.com/itinerum_official/"
    }
-  ]
+  ],
+  "ciudad": "Vitoria-Gasteiz, España"
  },
  {
   "titulo": "Puraposse celebra diez años de punk rock con el recopilatorio «13 The 10»",
@@ -2366,7 +2389,8 @@
     "texto": "Instagram",
     "url": "https://www.instagram.com/puraposse/"
    }
-  ]
+  ],
+  "ciudad": "Agurain, España"
  },
  {
   "titulo": "Manifa anuncia sus primeras fechas de conciertos para 2027 y prepara nuevo disco",
@@ -2386,7 +2410,8 @@
     "texto": "Instagram",
     "url": "https://www.instagram.com/manifa_punk/"
    }
-  ]
+  ],
+  "ciudad": "Portugalete, España"
  },
  {
   "titulo": "Circle Jerks regresan con «Revenge Of Nervous Breakdown», su primera grabación en 31 años",
@@ -2414,7 +2439,8 @@
     "texto": "Web oficial",
     "url": "https://circlejerks.net"
    }
-  ]
+  ],
+  "ciudad": "Hermosa Beach, California, EE. UU."
  },
  {
   "titulo": "Tótem Feral estrena «Malabestia», primer adelanto de su próximo disco",
@@ -2433,7 +2459,9 @@
     "texto": "Escuchar",
     "url": "https://orcd.co/totemferal_malabestia"
    }
-  ]
+  ],
+  "ciudad": "Valencia, España",
+  "categoria": "ROCK / HARD ROCK"
  },
  {
   "titulo": "T.O.C. presenta «Deja Los Miedos Caer», segundo avance de «Tú Eres La Mercancía»",
@@ -2449,7 +2477,8 @@
     "texto": "Spotify",
     "url": "https://open.spotify.com/album/36ApDKMEixBRArjC2yTSWI"
    }
-  ]
+  ],
+  "ciudad": "Madrid, España"
  },
  {
   "titulo": "Underoath actuarán en Madrid en 2027 junto a Saosin e I Promised The World",
@@ -2477,7 +2506,8 @@
     "texto": "Web oficial",
     "url": "https://www.underoath777.com/"
    }
-  ]
+  ],
+  "ciudad": "Tampa, Florida, EE. UU."
  },
  {
   "titulo": "DÜRÜM lanza «Francoland», su single debut",
@@ -2497,6 +2527,8 @@
     "texto": "Escuchar",
     "url": "https://orcd.co/durum_francoland"
    }
-  ]
+  ],
+  "ciudad": "España",
+  "categoria": "HEAVY METAL"
  }
 ]

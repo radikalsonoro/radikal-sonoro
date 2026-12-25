@@ -38,7 +38,7 @@ main{width:min(900px,calc(100% - 30px));margin:28px auto 60px}
 .news h2 a{color:#111;text-decoration:none}.news h2 a:hover{color:var(--red)}
 .news p{margin:7px 0;color:#333;font-size:13px}
 .meta{color:#555;font:10px var(--mono);letter-spacing:.03em}
-.tag{display:inline-block;margin-bottom:8px;padding:4px 7px;background:var(--yellow);color:#111;font:500 9px var(--mono)}
+.tag.city{background:#fff;color:#d7192d;border:2px solid #080808;box-shadow:3px 3px #080808;font-weight:900;text-transform:uppercase;margin-left:6px;transform:rotate(1deg)}.tag{display:inline-block;margin-bottom:8px;padding:4px 7px;background:var(--yellow);color:#111;font:500 9px var(--mono)}
 #status{padding:9px 11px;background:#222;color:var(--yellow);font:10px var(--mono)}
 .empty{padding:18px;background:#222;color:#eee}
 footer{padding:20px;text-align:center;border-top:3px solid var(--red);color:#aaa;font:10px var(--mono)}
@@ -76,14 +76,14 @@ footer{padding:20px;text-align:center;border-top:3px solid var(--red);color:#aaa
    const heading=document.createElement('h2');heading.className='month';heading.textContent=group.label;root.appendChild(heading);
    group.items.forEach(n=>{
     const article=document.createElement('article');article.className='news';
-    const tag=document.createElement('span');tag.className='tag';tag.textContent=n.categoria||'RADIKAL SONORO';
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=n.categoria||'RADIKAL SONORO';const city=document.createElement('span');city.className='tag city';city.textContent=n.ciudad||'';city.style.display=n.ciudad?'inline-block':'none';
     const title=document.createElement('h2'),link=document.createElement('a');link.textContent=n.titulo;link.href=n.url||'#';
     const external=/^https?:\/\//i.test(link.href);
     if(external){link.target='_blank';link.rel='noopener noreferrer';}
     title.appendChild(link);
     const summary=document.createElement('p');summary.textContent=n.resumen||'';
     const meta=document.createElement('div');meta.className='meta';meta.textContent=new Date(n.fecha+'T12:00:00').toLocaleDateString('es-ES')+' · '+(n.fuente||'Radikal Sonoro');
-    article.append(tag,title,summary,meta);root.appendChild(article);
+    article.append(tag,city,title,summary,meta);root.appendChild(article);
    });
   });
   status.textContent=items.length+' noticias conservadas · Ordenadas por mes y año.';
