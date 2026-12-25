@@ -1091,6 +1091,10 @@ header .tagline{margin:4px 220px 5px 0!important}
 #news-list li.featured-news .featured-video .fv-label{position:absolute;left:12px;top:12px;background:#ffd400;color:#111;font:900 12px var(--mono,monospace);letter-spacing:.06em;padding:7px 10px;text-transform:uppercase}
 #news-list li.featured-news .featured-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:760px){#news-list li.featured-news .featured-video{grid-column:1;grid-row:1;min-height:0;aspect-ratio:16/9;height:auto}#news-list li.featured-news .featured-visual{display:none!important}#news-list li.featured-news .featured-video .fv-label{display:none}#news-list li.featured-news .featured-video .fv-play{width:72px;height:72px;font-size:28px}}
+</style><style id="rs-noticias-ciudad">
+/* Ciudad/pais en Noticias 25/12/2026, igual que Bandas Libres */
+#news-list .news-city{display:inline-flex;align-self:flex-start;width:fit-content;margin:0 0 10px 8px;padding:6px 9px;background:#fff;color:#d7192d;border:2px solid #080808;box-shadow:3px 3px #080808;font:900 10px/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(1deg)}
+#news-list li.featured-news .featured-copy .news-city{font-size:12px;padding:8px 11px;margin-bottom:14px}
 </style></head>
 <body id="inicio">
 <div class="topline"></div>
@@ -1984,7 +1988,7 @@ async function loadNews(){
       var pinned=underoath;
       var li=document.createElement("li"),a=document.createElement("a"),summary=document.createElement("p"),meta=document.createElement("div"),tag=document.createElement("span"),number=document.createElement("span");
       li.className="news-card"+(pinned?" featured-news":"");li.setAttribute("data-number",String(index+1).padStart(2,"0"));
-      tag.className="news-tag";var newsText=(n.titulo+" "+(n.resumen||"")+" "+(n.categoria||"")).toLowerCase();var metalNews=/\b(doro|overkill|vitico)\b|metal|thrash|death|doom|grind|mötley crüe|motley crue|edguy|kreator|tesla|barcelona rock fest|rock fest|heavy metal|power metal|black metal|death metal|anthrax|kerry king|slayer|sacred reich|cursum perficio/.test(newsText);tag.textContent=n.categoria?n.categoria:(metalNews?"METAL":((durum?"METAL / ALTERNATIVA":/ska/i.test(newsText)?"SKA":/hardcore/i.test(newsText)?"HARDCORE":"PUNK / ALTERNATIVA")));
+      tag.className="news-tag";var cityTag=null;if(n.ciudad){cityTag=document.createElement("span");cityTag.className="news-city";cityTag.textContent=n.ciudad;}var newsText=(n.titulo+" "+(n.resumen||"")+" "+(n.categoria||"")).toLowerCase();var metalNews=/\b(doro|overkill|vitico)\b|metal|thrash|death|doom|grind|mötley crüe|motley crue|edguy|kreator|tesla|barcelona rock fest|rock fest|heavy metal|power metal|black metal|death metal|anthrax|kerry king|slayer|sacred reich|cursum perficio/.test(newsText);tag.textContent=n.categoria?n.categoria:(metalNews?"METAL":((durum?"METAL / ALTERNATIVA":/ska/i.test(newsText)?"SKA":/hardcore/i.test(newsText)?"HARDCORE":"PUNK / ALTERNATIVA")));
       a.href=n.url;var external=/^https?:\/\//i.test(a.href);if(external){a.target="_blank";a.rel="noopener noreferrer";}else{a.removeAttribute("target");a.removeAttribute("rel");}a.textContent=n.titulo;
       summary.textContent=n.resumen||"Consulta la información completa en la fuente original.";
       meta.className="small news-meta";meta.textContent=(n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):"Actualidad")+" · Fuente: "+(n.fuente||n._tag||"Fuente original");
@@ -2020,7 +2024,7 @@ async function loadNews(){
         visual.className="featured-visual";
         visual.style.cssText="display:flex;min-height:230px;align-items:center;justify-content:center;padding:22px;background:repeating-linear-gradient(135deg,#181818 0 5px,#080808 5px 12px);border:2px solid #d7192d";
         stamp.textContent="UNDEROATH · MADRID 2027";stamp.style.cssText="padding:12px;background:#d7192d;color:#fff;font:900 30px Anton,Impact,sans-serif;text-align:center";
-        visual.appendChild(stamp);copy.className="featured-copy";copy.appendChild(tag);copy.appendChild(a);copy.appendChild(summary);copy.appendChild(meta);
+        visual.appendChild(stamp);copy.className="featured-copy";copy.appendChild(tag);if(cityTag)copy.appendChild(cityTag);copy.appendChild(a);copy.appendChild(summary);copy.appendChild(meta);
         cta.href=n.url;cta.target="_blank";cta.rel="noopener noreferrer";cta.className="featured-cta";cta.textContent="LEER NOTICIA COMPLETA ↗";copy.appendChild(cta);var featuredBtns=linkButtons(n);if(featuredBtns)copy.appendChild(featuredBtns);
         var vidMatch=String(n.video||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
         if(vidMatch){
@@ -2031,7 +2035,7 @@ async function loadNews(){
           li.appendChild(facade);
         }else if(thumb)li.appendChild(thumb);
         li.appendChild(visual);li.appendChild(copy);
-      }else{li.appendChild(number);li.appendChild(tag);if(thumb)li.appendChild(thumb);li.appendChild(a);li.appendChild(summary);var vid=videoEmbed(n);if(vid)li.appendChild(vid);var btns=linkButtons(n);if(btns)li.appendChild(btns);li.appendChild(meta);}
+      }else{li.appendChild(number);li.appendChild(tag);if(cityTag)li.appendChild(cityTag);if(thumb)li.appendChild(thumb);li.appendChild(a);li.appendChild(summary);var vid=videoEmbed(n);if(vid)li.appendChild(vid);var btns=linkButtons(n);if(btns)li.appendChild(btns);li.appendChild(meta);}
       list.appendChild(li);
     });
     status.textContent=items.length+"/7 noticias · selección equilibrada por género · "+(new Date()).toLocaleDateString("es-ES");
