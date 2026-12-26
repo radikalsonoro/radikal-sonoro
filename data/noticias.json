@@ -1,5 +1,55 @@
 [
   {
+    "titulo": "Agobio, queer crust de Gran Canaria, con «Zombis del drama humano»",
+    "resumen": "Queer crust desde Gran Canaria: Agobio publican Zombis del drama humano, disco completo de 19 temas cortos y directos, en LP vía 1984 Discos y escucha en su Bandcamp. Punk crudo contra el fascismo, el racismo y el machismo, sin maquillaje.",
+    "fecha": "2026-12-26",
+    "fuente": "Radikal Sonoro",
+    "url": "https://www.youtube.com/watch?v=zWjYl7bortE",
+    "categoria": "QUEER CRUST",
+    "video": "https://www.youtube.com/watch?v=zWjYl7bortE",
+    "enlaces": [
+      {
+        "texto": "Escuchar",
+        "url": "https://www.youtube.com/watch?v=zWjYl7bortE"
+      },
+      {
+        "texto": "Bandcamp",
+        "url": "https://losagobio.bandcamp.com/album/zombis-del-drama-humano"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/losagobio/"
+      }
+    ],
+    "imagen": "https://f4.bcbits.com/img/a2753445513_10.jpg",
+    "ciudad": "Gran Canaria"
+  },
+  {
+    "titulo": "Cromo vuelven con «Vol. 4», punk murciano y gira en enero",
+    "resumen": "Punk desde Murcia: Cromo vuelven con Vol. 4, EP de cuatro temas grabado con Marco Velasco en El Miradoor, con «Olla a presión» y videoclip animado de Sr. Kruel. Lo presentan en gira en enero y pasan por Madrid el 23/01 en Wurlitzer Ballroom.",
+    "fecha": "2026-12-26",
+    "fuente": "Radikal Sonoro",
+    "url": "https://www.youtube.com/watch?v=XgG2J1jziu4",
+    "categoria": "PUNK",
+    "video": "https://www.youtube.com/watch?v=XgG2J1jziu4",
+    "enlaces": [
+      {
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=XgG2J1jziu4"
+      },
+      {
+        "texto": "Bandcamp",
+        "url": "https://flexidiscos.bandcamp.com/album/vol-4"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/cromo.punk/"
+      }
+    ],
+    "imagen": "https://i.ytimg.com/vi/XgG2J1jziu4/maxresdefault.jpg",
+    "ciudad": "Murcia"
+  },
+  {
     "titulo": "NOWAR publica «Right Here Right Now», positive hardcore desde Kiel",
     "resumen": "Positive hardcore desde Kiel: NOWAR publican Right Here Right Now, su segundo álbum completo, diez temas vía Audiolith Records contra la guerra, la violencia policial y el populismo de derechas. Hardcore punk de raíz noventera, y ojo: han decidido no subirlo a Spotify.",
     "fecha": "2026-12-26",
