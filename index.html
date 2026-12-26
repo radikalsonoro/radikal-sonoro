@@ -1517,20 +1517,24 @@ main>#contacto{order:10!important}
 .banner-apoya-gif{position:relative;z-index:1;width:100%;height:auto;display:block;border-radius:10px}
 .banner-apoya-inner.gif .banner-apoya-actions{margin-top:0}
 @media(max-width:700px){.banner-apoya-inner.gif .banner-apoya-btn{width:auto;flex:1}}
+.banner-apoya-media{position:relative;display:block}
+.banner-apoya-cuando{position:absolute;top:3.5%;right:2.5%;z-index:2;background:var(--red,#d71920);color:#fff;font:900 clamp(15px,3.4vw,24px)/1 var(--display,sans-serif);letter-spacing:.03em;padding:.42em .65em;border:3px solid #fff;border-radius:10px;transform:rotate(5deg);box-shadow:0 4px 14px rgba(0,0,0,.45);animation:bannerCuando 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes bannerCuando{0%,100%{transform:rotate(5deg) scale(1)}50%{transform:rotate(5deg) scale(1.07)}}
+@media(max-width:700px){.banner-apoya-cuando{border-width:2px}}
 </style>
 <section id="banner-apoya" aria-label="Publicidad · Apoya la escena">
-<div class="banner-apoya-inner gif">
-<a href="https://primeralineavkbar.com/index.php/trinchera/" target="_blank" rel="noopener noreferrer" aria-label="Publicidad · Apoya la escena: Hard Life + Taktel + Golpe Kritiko, sábado 26/12 20:00, La Trinchera, Madrid"><img class="banner-apoya-gif" src="images/banner-trinchera-26dic.svg" alt="Publicidad · Apoya la escena: Hard Life + Taktel + Golpe Kritiko, sábado 26/12 20:00, La Trinchera, Madrid" loading="lazy" width="640" height="267"></a>
-<p class="banner-apoya-text">Mañana, noche en directo en La Trinchera: Hard Life, Taktel y Golpe Kritiko en la misma sala. Apoya la escena y vente.</p>
+<div class="banner-apoya-inner gif" data-banner-fecha="2026-12-26">
+<a href="https://primeralineavkbar.com/index.php/trinchera/" target="_blank" rel="noopener noreferrer" aria-label="Publicidad · Apoya la escena: Hard Life + Taktel + Golpe Kritiko, sábado 26/12 20:00, La Trinchera, Madrid"><span class="banner-apoya-media"><img class="banner-apoya-gif" src="images/banner-trinchera-26dic.svg" alt="Publicidad · Apoya la escena: Hard Life + Taktel + Golpe Kritiko, sábado 26/12 20:00, La Trinchera, Madrid" loading="lazy" width="640" height="267"><span class="banner-apoya-cuando" data-banner-cuando>¡HOY!</span></span></a>
+<p class="banner-apoya-text"><span data-banner-texto>Hoy</span>, noche en directo en La Trinchera: Hard Life, Taktel y Golpe Kritiko en la misma sala. Apoya la escena y vente.</p>
 <div class="banner-apoya-actions">
 <a class="banner-apoya-btn" href="https://primeralineavkbar.com/index.php/trinchera/" target="_blank" rel="noopener noreferrer">Ver concierto ↗</a>
 <a class="banner-apoya-alt" href="#conciertos">o mira toda la agenda</a>
 </div>
 </div>
 </div>
-<div class="banner-apoya-inner gif">
-<a href="https://salaelsol.com/eventos/cerdo-aereo-3/" target="_blank" rel="noopener noreferrer" aria-label="Publicidad · Apoya la escena: Cerdo Aéreo, sábado 26/12 21:00, Sala El Sol, Madrid"><img class="banner-apoya-gif" src="images/banner-cerdo-aereo-26dic.svg" alt="Publicidad · Apoya la escena: Cerdo Aéreo, sábado 26/12 21:00, Sala El Sol, Madrid" loading="lazy" width="640" height="267"></a>
-<p class="banner-apoya-text">Mañana, clásico navideño punkrock: Cerdo Aéreo vuelven a Sala El Sol a repartir amor y punkrock. Apoya la escena y vente.</p>
+<div class="banner-apoya-inner gif" data-banner-fecha="2026-12-26">
+<a href="https://salaelsol.com/eventos/cerdo-aereo-3/" target="_blank" rel="noopener noreferrer" aria-label="Publicidad · Apoya la escena: Cerdo Aéreo, sábado 26/12 21:00, Sala El Sol, Madrid"><span class="banner-apoya-media"><img class="banner-apoya-gif" src="images/banner-cerdo-aereo-26dic.svg" alt="Publicidad · Apoya la escena: Cerdo Aéreo, sábado 26/12 21:00, Sala El Sol, Madrid" loading="lazy" width="640" height="267"><span class="banner-apoya-cuando" data-banner-cuando>¡HOY!</span></span></a>
+<p class="banner-apoya-text"><span data-banner-texto>Hoy</span>, clásico navideño punkrock: Cerdo Aéreo vuelven a Sala El Sol a repartir amor y punkrock. Apoya la escena y vente.</p>
 <div class="banner-apoya-actions">
 <a class="banner-apoya-btn" href="https://salaelsol.com/eventos/cerdo-aereo-3/" target="_blank" rel="noopener noreferrer">Ver concierto ↗</a>
 <a class="banner-apoya-alt" href="#conciertos">o mira toda la agenda</a>
@@ -1538,6 +1542,17 @@ main>#contacto{order:10!important}
 </div>
 </div>
 </section>
+<script>
+(function(){var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+document.querySelectorAll('[data-banner-fecha]').forEach(function(b){var f=b.getAttribute('data-banner-fecha');
+var dias=Math.round((Date.parse(f+'T12:00:00Z')-Date.parse(hoy+'T12:00:00Z'))/86400000);
+if(dias<0){b.style.display='none';return;}
+var p=f.split('-'),fecha=p[2]+'/'+p[1];
+var sticker=dias===0?'\u00a1HOY!':dias===1?'\u00a1MA\u00d1ANA!':fecha;
+var texto=dias===0?'Hoy':dias===1?'Mañana':'El '+fecha;
+var s=b.querySelector('[data-banner-cuando]');if(s)s.textContent=sticker;
+var t=b.querySelector('[data-banner-texto]');if(t)t.textContent=texto;});})();
+</script>
 <section id="noticias"><div class="section-head"><h2>Últimas noticias</h2></div><div id="news-status" role="status" aria-live="polite" style="display:none"></div><ul class="list" id="news-list"></ul>
 <p class="archive-entry"><a href="archivo-noticias.html">VER TODAS LAS NOTICIAS ↗</a></p></section>
 <section id="lanzamientos" aria-labelledby="lanzamientos-title">
