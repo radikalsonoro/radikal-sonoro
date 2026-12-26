@@ -1524,7 +1524,7 @@ main>#contacto{order:10!important}
 </style>
 <section id="banner-apoya" aria-label="Publicidad · Apoya la escena">
 <div class="banner-apoya-inner gif" data-banner-fecha="2026-12-26">
-<a href="https://primeralineavkbar.com/index.php/trinchera/" target="_blank" rel="noopener noreferrer" aria-label="Publicidad · Apoya la escena: Hard Life + Taktel + Golpe Kritiko, sábado 26/12 20:00, La Trinchera, Madrid"><span class="banner-apoya-media"><img class="banner-apoya-gif" src="images/banner-trinchera-26dic.svg" alt="Publicidad · Apoya la escena: Hard Life + Taktel + Golpe Kritiko, sábado 26/12 20:00, La Trinchera, Madrid" loading="lazy" width="640" height="267"><span class="banner-apoya-cuando" data-banner-cuando>¡HOY!</span></span></a>
+<a href="https://primeralineavkbar.com/index.php/trinchera/" target="_blank" rel="noopener noreferrer" aria-label="Publicidad · Apoya la escena: Hard Life + Taktel + Golpe Kritiko, sábado 26/12 20:00, La Trinchera, Madrid"><span class="banner-apoya-media"><img class="banner-apoya-gif" src="images/banner-trinchera-26dic-v117.svg?v=117" alt="Publicidad · Apoya la escena: Hard Life + Taktel + Golpe Kritiko, sábado 26/12 20:00, La Trinchera, Madrid" loading="lazy" width="640" height="267"><span class="banner-apoya-cuando" data-banner-cuando>¡HOY!</span></span></a>
 <p class="banner-apoya-text"><span data-banner-texto>Hoy</span>, noche en directo en La Trinchera: Hard Life, Taktel y Golpe Kritiko en la misma sala. Apoya la escena y vente.</p>
 <div class="banner-apoya-actions">
 <a class="banner-apoya-btn" href="https://primeralineavkbar.com/index.php/trinchera/" target="_blank" rel="noopener noreferrer">Ver concierto ↗</a>
@@ -1533,7 +1533,7 @@ main>#contacto{order:10!important}
 </div>
 </div>
 <div class="banner-apoya-inner gif" data-banner-fecha="2026-12-26">
-<a href="https://salaelsol.com/eventos/cerdo-aereo-3/" target="_blank" rel="noopener noreferrer" aria-label="Publicidad · Apoya la escena: Cerdo Aéreo, sábado 26/12 21:00, Sala El Sol, Madrid"><span class="banner-apoya-media"><img class="banner-apoya-gif" src="images/banner-cerdo-aereo-26dic.svg" alt="Publicidad · Apoya la escena: Cerdo Aéreo, sábado 26/12 21:00, Sala El Sol, Madrid" loading="lazy" width="640" height="267"><span class="banner-apoya-cuando" data-banner-cuando>¡HOY!</span></span></a>
+<a href="https://salaelsol.com/eventos/cerdo-aereo-3/" target="_blank" rel="noopener noreferrer" aria-label="Publicidad · Apoya la escena: Cerdo Aéreo, sábado 26/12 21:00, Sala El Sol, Madrid"><span class="banner-apoya-media"><img class="banner-apoya-gif" src="images/banner-cerdo-aereo-26dic-v117.svg?v=117" alt="Publicidad · Apoya la escena: Cerdo Aéreo, sábado 26/12 21:00, Sala El Sol, Madrid" loading="lazy" width="640" height="267"><span class="banner-apoya-cuando" data-banner-cuando>¡HOY!</span></span></a>
 <p class="banner-apoya-text"><span data-banner-texto>Hoy</span>, clásico navideño punkrock: Cerdo Aéreo vuelven a Sala El Sol a repartir amor y punkrock. Apoya la escena y vente.</p>
 <div class="banner-apoya-actions">
 <a class="banner-apoya-btn" href="https://salaelsol.com/eventos/cerdo-aereo-3/" target="_blank" rel="noopener noreferrer">Ver concierto ↗</a>
@@ -1543,7 +1543,7 @@ main>#contacto{order:10!important}
 </div>
 </section>
 <script>
-(function(){var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+(function(){var _p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){_p[x.type]=x.value;});var hoy=_p.year+'-'+_p.month+'-'+_p.day;
 document.querySelectorAll('[data-banner-fecha]').forEach(function(b){var f=b.getAttribute('data-banner-fecha');
 var dias=Math.round((Date.parse(f+'T12:00:00Z')-Date.parse(hoy+'T12:00:00Z'))/86400000);
 if(dias<0){b.style.display='none';return;}
