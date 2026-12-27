@@ -1,5 +1,161 @@
 [
   {
+    "titulo": "Mučin pide olvidar lo que toca corregir con «Zaborav»",
+    "resumen": "Oi! / post-punk desde Podgorica: Mučin presenta «Zaborav», adelanto de su próximo álbum vía Geenger Records, grabado en su propio estudio. Un tema sobre lo que hay que olvidar y lo que hay que arreglar antes de que acabe el año, con fechas en Zagreb y Rijeka en enero.",
+    "fecha": "2026-12-27",
+    "fuente": "Thoughts Words Action",
+    "url": "https://www.youtube.com/watch?v=N2xtGqakcxs",
+    "categoria": "OI! / POST-PUNK",
+    "video": "https://www.youtube.com/watch?v=N2xtGqakcxs",
+    "enlaces": [
+      {
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=N2xtGqakcxs"
+      },
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/album/5PSyTtHEPe56ckI9b6XeBw"
+      }
+    ],
+    "imagen": "https://i.ytimg.com/vi/N2xtGqakcxs/maxresdefault.jpg",
+    "ciudad": "Podgorica"
+  },
+  {
+    "titulo": "The Flatliners montan «Gush» con versiones de sus seguidores",
+    "resumen": "Punk rock desde Toronto: The Flatliners estrenan videoclip de «Gush», tema de su álbum Cold World, montado con versiones e interpretaciones enviadas por sus seguidores. Una canción sobre el duelo, directa y sin adornos, siete meses después del disco.",
+    "fecha": "2026-12-27",
+    "fuente": "See Rock Live",
+    "url": "https://www.youtube.com/watch?v=3ll--Hpials",
+    "categoria": "PUNK ROCK",
+    "video": "https://www.youtube.com/watch?v=3ll--Hpials",
+    "enlaces": [
+      {
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=3ll--Hpials"
+      },
+      {
+        "texto": "Bandcamp",
+        "url": "https://theflatliners.bandcamp.com/album/cold-world"
+      }
+    ],
+    "imagen": "https://i.ytimg.com/vi/3ll--Hpials/maxresdefault.jpg",
+    "ciudad": "Toronto"
+  },
+  {
+    "titulo": "Nox Infernum celebra la Nochebuena con «Imperium Satanae»",
+    "resumen": "Black metal desde Portugal: Nox Infernum publicó en Nochebuena el single y videoclip «Imperium Satanae», cuarto rito de su próximo álbum Septem Sacrilegia – The Seven Profane Rites, previsto para 2027 vía Prophetical Productions. Sin dioses y sin cadenas.",
+    "fecha": "2026-12-27",
+    "fuente": "Kronos Mortus News",
+    "url": "https://www.youtube.com/watch?v=99ufg0hyOKU",
+    "categoria": "BLACK METAL",
+    "video": "https://www.youtube.com/watch?v=99ufg0hyOKU",
+    "enlaces": [
+      {
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=99ufg0hyOKU"
+      }
+    ],
+    "imagen": "https://i.ytimg.com/vi/99ufg0hyOKU/maxresdefault.jpg",
+    "ciudad": "Portugal"
+  },
+  {
+    "titulo": "Shrouded in Darkness se aferra con «Hold On» camino de «Revelations»",
+    "resumen": "Death-doom metal desde Gotemburgo: Shrouded in Darkness estrena single y lyric video «Hold On», segundo adelanto de su cuarto álbum Revelations, previsto para el 28 de enero de 2027. Doom aplastante, growls y órgano de iglesia.",
+    "fecha": "2026-12-27",
+    "fuente": "Dark Resonance",
+    "url": "https://www.youtube.com/watch?v=pXlezSc_EA4",
+    "categoria": "DEATH-DOOM METAL",
+    "video": "https://www.youtube.com/watch?v=pXlezSc_EA4",
+    "enlaces": [
+      {
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=pXlezSc_EA4"
+      },
+      {
+        "texto": "Bandcamp",
+        "url": "https://shroudedindarkness.bandcamp.com"
+      }
+    ],
+    "imagen": "https://i.ytimg.com/vi/pXlezSc_EA4/maxresdefault.jpg",
+    "ciudad": "Gotemburgo"
+  },
+  {
+    "titulo": "VOLUMIcriminali suelta «Versi e Parole» contra el racismo",
+    "resumen": "Hardcore crossover desde Génova: VOLUMIcriminali estrena single y videoclip «Versi e Parole», también incluido en el recopilatorio FUCK YOUR RACISM! de The Hills Are Dead Records. Crossover de la vieja escuela, directo y sin concesiones.",
+    "fecha": "2026-12-27",
+    "fuente": "The Punk Site",
+    "url": "https://www.youtube.com/watch?v=qI4IZUyn5oQ",
+    "categoria": "HARDCORE CROSSOVER",
+    "video": "https://www.youtube.com/watch?v=qI4IZUyn5oQ",
+    "enlaces": [
+      {
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=qI4IZUyn5oQ"
+      }
+    ],
+    "imagen": "https://i.ytimg.com/vi/qI4IZUyn5oQ/maxresdefault.jpg",
+    "ciudad": "Génova"
+  },
+  {
+    "titulo": "Reach AC vuelve a la carga: el batería de Refused reúne a su banda de juventud",
+    "resumen": "Hardcore punk desde Skellefteå: Jon Brännström, batería de Refused, reúne a Reach AC con sus amigos de juventud y publica el EP Still Up To Us vía Random Bastards, también en casete rojo. Seis temas rápidos y ruidosos, como debe ser.",
+    "fecha": "2026-12-27",
+    "fuente": "Dying Scene",
+    "url": "https://www.youtube.com/watch?v=jFLFgZgvwq8",
+    "categoria": "HARDCORE PUNK",
+    "video": "https://www.youtube.com/watch?v=jFLFgZgvwq8",
+    "enlaces": [
+      {
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=jFLFgZgvwq8"
+      }
+    ],
+    "imagen": "https://i.ytimg.com/vi/jFLFgZgvwq8/maxresdefault.jpg",
+    "ciudad": "Skellefteå"
+  },
+  {
+    "titulo": "North East Ska Jazz Orchestra pasa «Skylark» por el ska jamaicano",
+    "resumen": "Ska jazz desde Italia: North East Ska Jazz Orchestra presenta «Skylark», tercer adelanto de su próximo álbum de estándares de jazz reinterpretados, vía Brixton Records. Arreglo de big band de Max Ravanello y voz de Rosa Mussin, con el espíritu del ska jamaicano clásico.",
+    "fecha": "2026-12-27",
+    "fuente": "Brixton Records",
+    "url": "https://www.youtube.com/watch?v=1L3Jl0BHGiM",
+    "categoria": "SKA JAZZ",
+    "video": "https://www.youtube.com/watch?v=1L3Jl0BHGiM",
+    "enlaces": [
+      {
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=1L3Jl0BHGiM"
+      }
+    ],
+    "imagen": "https://i.ytimg.com/vi/1L3Jl0BHGiM/maxresdefault.jpg",
+    "ciudad": "Italia"
+  },
+  {
+    "titulo": "The Interrupters sueltan «Harboring Vengeance», adelanto de «Battle Scars»",
+    "resumen": "Two-tone ska punk desde Los Ángeles: The Interrupters presentan «Harboring Vengeance», nuevo adelanto de su álbum Battle Scars, previsto para el 29 de enero de 2027 vía Hellcat Records. Vientos al contratiempo y una letra sobre perdonar a quien no pide perdón.",
+    "fecha": "2026-12-27",
+    "fuente": "New Noise Magazine",
+    "url": "https://www.youtube.com/watch?v=ircetomDtEU",
+    "categoria": "TWO-TONE SKA PUNK",
+    "video": "https://www.youtube.com/watch?v=ircetomDtEU",
+    "enlaces": [
+      {
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=ircetomDtEU"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/theinterrupters/"
+      },
+      {
+        "texto": "Web oficial",
+        "url": "https://theinterrupters.com"
+      }
+    ],
+    "imagen": "https://i.ytimg.com/vi/ircetomDtEU/maxresdefault.jpg",
+    "ciudad": "Los Ángeles"
+  },
+  {
     "titulo": "Agobio, queer crust de Gran Canaria, con «Zombis del drama humano»",
     "resumen": "Queer crust desde Gran Canaria: Agobio publican Zombis del drama humano, disco completo de 19 temas cortos y directos, en LP vía 1984 Discos y escucha en su Bandcamp. Punk crudo contra el fascismo, el racismo y el machismo, sin maquillaje.",
     "fecha": "2026-12-26",
