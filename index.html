@@ -1150,6 +1150,38 @@ header .tagline{margin:4px 220px 5px 0!important}
  </div>
  <nav class="escena-strip" aria-label="La escena"><b>Y además, la escena:</b><a href="#noticias">Noticias</a><span aria-hidden="true">·</span><a href="/lanzamientos/">Lanzamientos</a><span aria-hidden="true">·</span><a href="#videos">Bandas Libres</a><span aria-hidden="true">·</span><a href="#newsletter">Newsletter</a></nav>
 </section>
+<section id="vuelta-13" aria-labelledby="vuelta-13-title">
+<style>
+#vuelta-13{order:1!important;grid-column:1/-1;width:100%;box-sizing:border-box;margin:0;padding:clamp(18px,3vw,32px);background:#0a0a0a;border:3px solid #d71920;border-radius:14px;box-shadow:8px 8px #000;color:#fff;text-align:center}
+#vuelta-13 .v13-sticker{display:inline-block;background:#ffd400;color:#000;font-weight:900;letter-spacing:.06em;padding:4px 10px;transform:rotate(-1.5deg);margin-bottom:10px}
+#vuelta-13 h2{margin:0 0 8px;font-size:clamp(34px,6vw,64px);line-height:1;text-transform:uppercase}
+#vuelta-13 h2 span{color:#ffd400}
+#vuelta-13 p{margin:0 0 14px;font-size:clamp(16px,1.8vw,20px)}
+#vuelta-13 .v13-count{font:900 clamp(22px,4vw,38px)/1.2 var(--mono,monospace);color:#ffd400;margin:0 0 16px}
+#vuelta-13 .v13-btn{display:inline-block;background:#d71920;color:#fff;font-weight:900;text-decoration:none;padding:14px 20px;border:3px solid #fff;font-size:17px}
+#vuelta-13 .v13-btn:hover{background:#ffd400;color:#000}
+</style>
+<span class="v13-sticker">SE ACABÓ EL SILENCIO</span>
+<h2 id="vuelta-13-title">Vuelve el <span>13/01</span></h2>
+<p>Miércoles 13 de enero de 2027 · 20:00–22:00 · Ágora Sol Radio. Mientras, escucha los programas anteriores.</p>
+<p class="v13-count" id="vuelta-13-count" role="status">Cuenta atrás…</p>
+<a class="v13-btn" href="https://www.agorasolradio.org/podcast/radikalsonoro/" target="_blank" rel="noopener noreferrer">▶ ESCUCHAR EL PODCAST EN ÁGORA SOL ↗</a>
+<script>
+(function(){
+  var el=document.getElementById('vuelta-13'),c=document.getElementById('vuelta-13-count');
+  var target=new Date('2027-01-13T20:00:00+01:00').getTime();
+  var fin=new Date('2027-01-13T22:00:00+01:00').getTime();
+  function tick(){
+    var now=Date.now();
+    if(now>fin){el.remove();return;}
+    if(now>=target){c.textContent='🔴 EN DIRECTO AHORA · Ágora Sol Radio';return;}
+    var d=target-now,dias=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000);
+    c.textContent='Quedan '+dias+(dias===1?' día':' días')+' · '+h+' h · '+m+' min';
+  }
+  tick();setInterval(tick,30000);
+})();
+</script>
+</section>
 <section id="hoy-escena" aria-labelledby="hoy-escena-title">
 <style>
 #hoy-escena{order:4;grid-column:1/-1;width:100%;box-sizing:border-box;margin:0;padding:clamp(18px,2.5vw,30px);background:#0a0a0a;border:2px solid var(--red,#d71920);border-radius:14px;box-shadow:8px 8px #000;color:#fff}
@@ -1311,7 +1343,7 @@ grid.addEventListener('click',function(e){
   else{var ta=document.createElement('textarea');ta.value=texto;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');listo();}catch(err){}ta.remove();}
  }
 });
-fetch('/data/conciertos.json?v=131',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+fetch('/data/conciertos.json?v=132',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
  conciertos=Array.isArray(d)?d:[];
  if(!filtrados().length&&filtro==='finde'){filtro='mes';document.querySelectorAll('.panel-filtros button').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-filtro')==='mes'));});}
  render();
