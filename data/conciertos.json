@@ -471,26 +471,26 @@
   },
   {
     "fecha": "2027-01-05",
-    "hora": "",
+    "hora": "21:00",
     "evento": "Pogofest IV: Placa + Menerva",
     "artistas": "Pogofest IV: Placa + Menerva",
     "sala": "Wurlitzer Ballroom",
     "ciudad": "Madrid",
     "pais": "España",
-    "url": "https://www.facebook.com/verdaderalocurablog/posts/pfbid02ULXG8Ya8R2pQDcpWAdNFWuAdA25PrzqgoXEM3sXu5TPWL9dwhfE7RakkaPijQexWl",
+    "url": "https://wurlitzerballroom.com/concierto/placa-menerva-2026-01-05",
     "cartel": "images/cartel-pogofest-iv-dia5.svg",
     "fecha_publicacion": "2026-12-13",
     "prioridad_radikal": true
   },
   {
     "fecha": "2027-01-06",
-    "hora": "",
+    "hora": "21:00",
     "evento": "Pogofest IV: Babylon + Marx Ha Muerto",
     "artistas": "Pogofest IV: Babylon + Marx Ha Muerto",
     "sala": "Wurlitzer Ballroom",
     "ciudad": "Madrid",
     "pais": "España",
-    "url": "https://www.facebook.com/verdaderalocurablog/posts/pfbid02ULXG8Ya8R2pQDcpWAdNFWuAdA25PrzqgoXEM3sXu5TPWL9dwhfE7RakkaPijQexWl",
+    "url": "https://wurlitzerballroom.com/concierto/babylon-marx-ha-muerto-2026-01-06",
     "cartel": "images/cartel-pogofest-iv-dia6.svg",
     "fecha_publicacion": "2026-12-13",
     "prioridad_radikal": true
@@ -509,6 +509,19 @@
     "prioridad_radikal": true
   },
   {
+    "fecha": "2027-01-07",
+    "hora": "20:30",
+    "evento": "Spike + Karroña",
+    "artistas": "Spike + Karroña",
+    "sala": "Barracudas Rock Bar",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradium.com/events/spike-karrona",
+    "cartel": "images/cartel-spike-karrona.svg",
+    "fecha_publicacion": "2026-12-28",
+    "prioridad_radikal": true
+  },
+  {
     "fecha": "2027-01-08",
     "hora": "20:00",
     "evento": "Adrian Vandenberg + Tabü — My Whitesnake Years",
@@ -519,6 +532,19 @@
     "url": "https://mutick.com/e/entradas-adrian-vandenberg-en-madrid",
     "cartel": "https://mutick.com/img/eventos/cf6d233f-6eb9-4fd3-bb6f-7f8a950db1a2/cf6d233f-6eb9-4fd3-bb6f-7f8a950db1a2_cartel.png",
     "fecha_publicacion": "2026-12-13"
+  },
+  {
+    "fecha": "2027-01-08",
+    "hora": "21:00",
+    "evento": "Crucifucked + Mutilated Judge + Mörkt",
+    "artistas": "Crucifucked + Mutilated Judge + Mörkt",
+    "sala": "Barracudas Rock Bar",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradium.com/events/08-ene-crucifucked-mutilated-judge-morkt",
+    "cartel": "images/cartel-crucifucked-mutilated-judge-morkt.svg",
+    "fecha_publicacion": "2026-12-28",
+    "prioridad_radikal": true
   },
   {
     "fecha": "2027-01-09",
