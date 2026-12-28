@@ -1254,11 +1254,11 @@ document.getElementById('bruce-play').addEventListener('click',function(){docume
 <div class="panel-filtros" role="group" aria-label="Filtrar conciertos">
 <button type="button" data-filtro="hoy" aria-pressed="false">Hoy</button>
 <button type="button" data-filtro="finde" aria-pressed="true">Este finde</button>
-<button type="button" data-filtro="mes" aria-pressed="false">Este mes</button>
+<button type="button" data-filtro="mes" aria-pressed="false">Próximos 30 días</button>
 <button type="button" data-filtro="marcados" aria-pressed="false">Mis marcados <span id="panel-marcados-n"></span></button>
 </div>
-<p id="panel-resumen">Este finde, sala a sala. Cartel oficial y entradas en cada concierto.</p>
-<div class="panel-grid" id="panel-grid" aria-live="polite"><p class="panel-vacio">Cargando conciertos…</p></div>
+<p id="panel-resumen">Este finde en Madrid · 2 conciertos. Sala a sala, con cartel oficial.</p>
+<div class="panel-grid" id="panel-grid" aria-live="polite"><article class="panel-card"><img src="https://exileshmagazine.com/wp-content/uploads/2026/11/540871793884852-731x1024.jpg" alt="Cartel de Sex Museum" loading="lazy" onerror="this.style.visibility='hidden'"><div class="panel-body"><strong>Sex Museum</strong><span class="panel-sala">Sala El Sol</span><span class="panel-fecha">Sábado 2 de enero · 20:00</span><div class="panel-acciones"><a href="https://roammadrid.com/es/musica-en-directo/salas/sala-el-sol/" target="_blank" rel="noopener noreferrer">Entradas ↗</a></div></div></article><article class="panel-card"><img src="https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/3cb31539e4404ccc5be1f5bce290f5308ebfdcd2/event_m_68580.jpg?v=1796917316" alt="Cartel de Koltán + Fabes con Almejes en Vallekas" loading="lazy" onerror="this.style.visibility='hidden'"><div class="panel-body"><strong>Koltán + Fabes con Almejes en Vallekas</strong><span class="panel-sala">The Godfather (Vallekas)</span><span class="panel-fecha">Sábado 2 de enero · 21:00</span><div class="panel-acciones"><a href="https://entradium.com/events/koltan-fabes-con-almejes-en-vallekas-madrid-godfather-rock-club" target="_blank" rel="noopener noreferrer">Entradas ↗</a></div></div></article></div>
 <div class="panel-pie">
 <button type="button" class="panel-mas" id="panel-mas" hidden>Ver más conciertos</button>
 <a class="finde-more" href="/conciertos-punk-madrid/">Agenda completa →</a>
@@ -1280,7 +1280,7 @@ if(dow===5||dow===6||dow===0){viernes=suma(hoy,-(dow===0?2:dow-5));}else{viernes
 var domingo=suma(viernes,2),inicioFinde=hoy>viernes?hoy:viernes;
 function clave(c){return c.fecha+'|'+c.evento+'|'+c.sala;}
 function sinAcentos(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-var finMes=new Date(hoy.getFullYear(),hoy.getMonth()+1,0,12);
+var finMes=suma(hoy,30);
 function esc(t){return String(t||'').replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function fechaLarga(c){var t=dia(c.fecha).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return t.charAt(0).toUpperCase()+t.slice(1)+(c.hora?' · '+c.hora:'');}
 function filtrados(){
@@ -1300,7 +1300,7 @@ function textoResumen(n){
  if(busqueda)return 'Resultados para «'+busqueda+'» · '+c+'. Próximos primero.';
  if(filtro==='hoy')return 'Hoy en Madrid · '+c+'. Sala a sala, con cartel oficial.';
  if(filtro==='finde'){var a=inicioFinde.toLocaleDateString('es-ES',{weekday:'long',day:'numeric'}),b=domingo.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return 'Este finde ('+a+' a '+b+') · '+c+'.';}
- if(filtro==='mes')return 'Este mes en Madrid · '+c+'. Sala a sala, con cartel oficial.';
+ if(filtro==='mes')return 'Próximos 30 días en Madrid · '+c+'. Sala a sala, con cartel oficial.';
  return n?'Tus conciertos marcados · '+c+'. Se guardan solo en este dispositivo.':'Marca «Voy» o «Me interesa» y aparecerán aquí, solo en este dispositivo.';
 }
 function guardar(){try{localStorage.setItem('radikal-panel-marcas',JSON.stringify(marcas));}catch(e){}actualizaContador();}
@@ -1309,7 +1309,7 @@ function render(){
  var lista=filtrados(),limite=window.matchMedia('(max-width:820px)').matches?4:6;
  var visibles=expandido?lista:lista.slice(0,limite);
  resumen.textContent=textoResumen(lista.length);
- if(!lista.length){grid.innerHTML='<p class="panel-vacio">'+(busqueda?'Sin resultados para «'+esc(busqueda)+'». Prueba otra banda o sala.':(filtro==='marcados'?'Todavía no has marcado ninguno.':'No hay conciertos en este filtro. Prueba «Este mes» o busca una banda o sala.'))+'</p>';}
+ if(!lista.length){grid.innerHTML='<p class="panel-vacio">'+(busqueda?'Sin resultados para «'+esc(busqueda)+'». Prueba otra banda o sala.':(filtro==='marcados'?'Todavía no has marcado ninguno.':'No hay conciertos en este filtro. Prueba «Próximos 30 días» o busca una banda o sala.'))+'</p>';}
  else{
   grid.innerHTML=visibles.map(function(c){
    var k=clave(c),m=marcas[k]||'';
@@ -1355,11 +1355,11 @@ grid.addEventListener('click',function(e){
   else{var ta=document.createElement('textarea');ta.value=texto;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');listo();}catch(err){}ta.remove();}
  }
 });
-fetch('/data/conciertos.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+fetch('/data/conciertos.json?v=130',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
  conciertos=Array.isArray(d)?d:[];
  if(!filtrados().length&&filtro==='finde'){filtro='mes';document.querySelectorAll('.panel-filtros button').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-filtro')==='mes'));});}
  render();
-}).catch(function(){resumen.textContent='Panel de conciertos en Madrid, sala a sala.';grid.innerHTML='<p class="panel-vacio">No se pudo cargar el panel. <a href="/conciertos-punk-madrid/">Ver agenda completa →</a></p>';});
+}).catch(function(){if(!grid.querySelector('.panel-card')){resumen.textContent='Panel de conciertos en Madrid, sala a sala.';grid.innerHTML='<p class="panel-vacio">No se pudo cargar el panel. <a href="/conciertos-punk-madrid/">Ver agenda completa →</a></p>';}});
 var f=document.getElementById('hoy-fecha');if(f){var t=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});f.textContent=t.charAt(0).toUpperCase()+t.slice(1);}
 })();
 </script>
@@ -1422,7 +1422,7 @@ var f=document.getElementById('hoy-fecha');if(f){var t=new Date().toLocaleDateSt
  #radio #agora{padding:17px;box-shadow:5px 5px 0 var(--yellow,#ffd400)}
  #radio .agora-live-btn{padding:17px 10px}
 }
-</style><div class="radio-grid"><div class="radio-card"><h3>Radikal Sonoro · 24h</h3><p>Nuestra señal online. Dale al play y acompaña la resistencia sonora.</p><button id="play" type="button" aria-label="Escuchar Radikal Sonoro 24 horas">▶ Escuchar 24H</button><audio id="audio" preload="none" playsinline></audio><div id="zeno-desktop-player" aria-label="Reproductor oficial de Radikal Sonoro"><iframe src="https://zeno.fm/player/radikal-sonoro-radio" title="Radikal Sonoro Radio en directo" loading="lazy" scrolling="no" frameborder="0" allow="autoplay"></iframe></div><p class="msg" id="msg" role="status"></p></div><div class="radio-card" id="agora"><span class="agora-live-sticker">📻 La casa del programa</span><h3>Ágora Sol Radio · En directo</h3><p>La casa del programa. Directo los miércoles 20:00–22:00; vuelta el 13/01/2027.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><a class="agora-live-btn" href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">▶ Ágora Sol en directo</a></div></div></section>
+</style><div class="radio-grid"><div class="radio-card"><h3>Radikal Sonoro · 24h</h3><p>Nuestra señal online. Dale al play y acompaña la resistencia sonora.</p><button id="play" type="button" aria-label="Escuchar Radikal Sonoro 24 horas">▶ Escuchar 24H</button><p id="sonando-ahora" role="status" style="margin:12px 0 0;font:900 15px/1.4 var(--mono,monospace);color:var(--yellow,#ffd400)">🎵 Sonando ahora: cargando…</p><audio id="audio" preload="none" playsinline></audio><div id="zeno-desktop-player" aria-label="Reproductor oficial de Radikal Sonoro"><iframe src="https://zeno.fm/player/radikal-sonoro-radio" title="Radikal Sonoro Radio en directo" loading="lazy" scrolling="no" frameborder="0" allow="autoplay"></iframe></div><p class="msg" id="msg" role="status"></p></div><div class="radio-card" id="agora"><span class="agora-live-sticker">📻 La casa del programa</span><h3>Ágora Sol Radio · En directo</h3><p>La casa del programa. Directo los miércoles 20:00–22:00; vuelta el 13/01/2027.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><a class="agora-live-btn" href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">▶ Ágora Sol en directo</a></div></div></section>
 
 
 <script>
@@ -2345,6 +2345,23 @@ function startRadio(){
   }
 }
 playButton.addEventListener("click",function(){startRadio();});
+(function(){
+  var el=document.getElementById("sonando-ahora");if(!el||typeof EventSource==="undefined")return;
+  var got=false;
+  function fallback(){if(!got)el.textContent="🎵 Sonando ahora: la señal no da el tema en este momento.";}
+  setTimeout(fallback,9000);
+  try{
+    var es=new EventSource("https://api.zeno.fm/mounts/metadata/subscribe/pxp41f9kwzzuv");
+    es.onmessage=function(ev){
+      try{
+        var d=JSON.parse(ev.data),t=d&&(d.streamTitle||d.title||d.song||"");
+        t=String(t||"").trim();
+        if(t){got=true;el.textContent="🎵 Sonando ahora: "+t;}
+      }catch(e){}
+    };
+    es.onerror=function(){fallback();};
+  }catch(e){fallback();}
+})();
 audio.addEventListener("play",function(){msg.textContent="Sonando en vivo · Radikal Sonoro 24H.";playButton.textContent="Ⅱ Pausar radio";});
 audio.addEventListener("pause",function(){if(!audio.ended){playButton.textContent="▶ Escuchar 24H";msg.textContent="Radio pausada.";}});
 
