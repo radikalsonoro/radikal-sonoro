@@ -1,0 +1,39 @@
+name: radio-ahora
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radio-ahora
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ahora
+
+      - name: Descargar datos de SonoCaster
+        run: |
+          curl -fsSL --retry 3 "https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json" -o ahora.json.tmp
+          python3 -c "import json; d=json.load(open('ahora.json.tmp')); assert d.get('respuesta', {}).get('actual'), 'JSON sin respuesta.actual'"
+          mv ahora.json.tmp ahora.json
+
+      - name: Publicar en la rama ahora
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ahora.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git commit -m "radio-ahora: actualizar ahora.json"
+          git push origin HEAD:ahora
