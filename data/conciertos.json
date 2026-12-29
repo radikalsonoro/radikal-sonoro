@@ -100,17 +100,6 @@
   },
   {
     "fecha": "2026-11-28",
-    "hora": "",
-    "evento": "XXII Feria del Disco de Metal Extremo",
-    "artistas": "Tsjuder + Baxaxaxa + The Great Observer + Regent Death",
-    "sala": "Revi Live",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://conciertos.revi.live/",
-    "cartel": "https://conciertos.revi.live/wp-content/uploads/2026/10/XXII-feria-metal-extremo-225x300.jpg"
-  },
-  {
-    "fecha": "2026-11-28",
     "hora": "21:00",
     "evento": "Zutaten + Urban Cookies + Preachers of Distortion",
     "artistas": "Zutaten + Urban Cookies + Preachers of Distortion",
@@ -130,6 +119,17 @@
     "pais": "España",
     "url": "https://primeralineavkbar.com/index.php/trinchera/",
     "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/11/28.11-sabado-noche-150x150.jpeg"
+  },
+  {
+    "fecha": "2026-11-28",
+    "hora": "",
+    "evento": "XXII Feria del Disco de Metal Extremo",
+    "artistas": "Tsjuder + Baxaxaxa + The Great Observer + Regent Death",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://conciertos.revi.live/",
+    "cartel": "https://conciertos.revi.live/wp-content/uploads/2026/10/XXII-feria-metal-extremo-225x300.jpg"
   },
   {
     "fecha": "2026-11-29",
@@ -467,7 +467,9 @@
     "pais": "España",
     "url": "https://entradium.com/events/koltan-fabes-con-almejes-en-vallekas-madrid-godfather-rock-club",
     "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/3cb31539e4404ccc5be1f5bce290f5308ebfdcd2/event_m_68580.jpg?v=1796917316",
-    "fecha_publicacion": "2026-12-26"
+    "fecha_publicacion": "2026-12-26",
+    "precio": "10€ anticipada",
+    "nota": "Puertas 21:00 · concierto 21:30"
   },
   {
     "fecha": "2027-01-05",
@@ -497,19 +499,6 @@
   },
   {
     "fecha": "2027-01-07",
-    "hora": "",
-    "evento": "Pogofest IV: Pagafantas + Grupo Sorpresa",
-    "artistas": "Pogofest IV: Pagafantas + Grupo Sorpresa",
-    "sala": "Wurlitzer Ballroom",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://www.facebook.com/verdaderalocurablog/posts/pfbid02ULXG8Ya8R2pQDcpWAdNFWuAdA25PrzqgoXEM3sXu5TPWL9dwhfE7RakkaPijQexWl",
-    "cartel": "images/cartel-pogofest-iv-dia7.svg",
-    "fecha_publicacion": "2026-12-13",
-    "prioridad_radikal": true
-  },
-  {
-    "fecha": "2027-01-07",
     "hora": "20:30",
     "evento": "Spike + Karroña",
     "artistas": "Spike + Karroña",
@@ -519,6 +508,19 @@
     "url": "https://entradium.com/events/spike-karrona",
     "cartel": "images/cartel-spike-karrona.svg",
     "fecha_publicacion": "2026-12-28",
+    "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-01-07",
+    "hora": "",
+    "evento": "Pogofest IV: Pagafantas + Grupo Sorpresa",
+    "artistas": "Pogofest IV: Pagafantas + Grupo Sorpresa",
+    "sala": "Wurlitzer Ballroom",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.facebook.com/verdaderalocurablog/posts/pfbid02ULXG8Ya8R2pQDcpWAdNFWuAdA25PrzqgoXEM3sXu5TPWL9dwhfE7RakkaPijQexWl",
+    "cartel": "images/cartel-pogofest-iv-dia7.svg",
+    "fecha_publicacion": "2026-12-13",
     "prioridad_radikal": true
   },
   {
@@ -545,6 +547,20 @@
     "cartel": "images/cartel-crucifucked-mutilated-judge-morkt.svg",
     "fecha_publicacion": "2026-12-28",
     "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-01-08",
+    "hora": "21:00",
+    "evento": "Thrash en el Valle: Subcult + Brea",
+    "artistas": "Subcult + Brea",
+    "sala": "The Godfather (Vallekas)",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.tomaticket.es/es-es/entradas-thrash-en-el-valle-en-madrid",
+    "cartel": "images/cartel-thrash-en-el-valle-godfather.svg",
+    "fecha_publicacion": "2026-12-29",
+    "prioridad_radikal": true,
+    "precio": "6€ anticipada / 8€ taquilla"
   },
   {
     "fecha": "2027-01-09",
@@ -580,7 +596,37 @@
     "pais": "España",
     "url": "https://entradium.com/events/the-krul-hemisphers",
     "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/01efdd6d164791349947a275b7b57241e7480487/event_m_1000105471.jpg?v=1797523145",
-    "fecha_publicacion": "2026-12-26"
+    "fecha_publicacion": "2026-12-26",
+    "precio": "8€ anticipada / 10€ taquilla con consumición",
+    "nota": "Puertas 21:00 · Hemisphers 22:00 · The Krül 23:10"
+  },
+  {
+    "fecha": "2027-01-14",
+    "hora": "21:00",
+    "evento": "Amon Ra Madre + engendro a dúo — «La tiranía del rock»",
+    "artistas": "Amon Ra Madre + engendro a dúo",
+    "sala": "The Godfather (Vallekas)",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://ticketandroll.com/evento/amon-ra-engendro-en-the-godfather-rock-club",
+    "cartel": "images/cartel-amon-ra-madre-godfather.svg",
+    "fecha_publicacion": "2026-12-29",
+    "prioridad_radikal": true,
+    "precio": "7€ anticipada / 10€ taquilla"
+  },
+  {
+    "fecha": "2027-01-15",
+    "hora": "22:00",
+    "evento": "Entrebirras",
+    "artistas": "Entrebirras",
+    "sala": "The Godfather (Vallekas)",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://ticketandroll.com/evento/entrebirras-en-sala-the-godfather-rock-club-madrid-15-Jan",
+    "cartel": "images/cartel-entrebirras-godfather.svg",
+    "fecha_publicacion": "2026-12-29",
+    "prioridad_radikal": true,
+    "precio": "Puertas 21:00 · 7€ anticipada / 10€ taquilla"
   },
   {
     "fecha": "2027-01-15",
@@ -607,6 +653,20 @@
     "prioridad_radikal": true
   },
   {
+    "fecha": "2027-01-16",
+    "hora": "22:00",
+    "evento": "DOXA — presentación de «Entropía»",
+    "artistas": "DOXA",
+    "sala": "The Godfather (Vallekas)",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://ticketandroll.com/evento/concierto-presentacion-del-nuevo-disco-de-doxa",
+    "cartel": "images/cartel-doxa-entropia-godfather.svg",
+    "fecha_publicacion": "2026-12-29",
+    "prioridad_radikal": true,
+    "precio": "Puertas 21:00 · 12€ anticipada / 15€ taquilla"
+  },
+  {
     "fecha": "2027-01-19",
     "hora": "17:00",
     "evento": "Rhapsody of Fire + Serious Black + Sumasq + Aeon Gods + Rock Out",
@@ -618,6 +678,33 @@
     "cartel": "https://www.madnesslive.es/6152-home_default/comprar-entrada-rhapsody-of-fire-serious-black-sumasq-aeon-gods-rock-out-madrid.jpg",
     "fecha_publicacion": "2026-12-03",
     "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2027-01-22",
+    "hora": "21:00",
+    "evento": "BurnoutX + Loops + No Drama",
+    "artistas": "BurnoutX + Loops + No Drama",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradas.tickety.es/en/events/burnoutx-no-drama-sala-la-trinchera-22-enero-27",
+    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/613f39cb4519f922b1617f1afc6af3fa9aa07ac0/event_m_Trinchera__1_.png?v=1795163609",
+    "fecha_publicacion": "2026-12-13",
+    "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-01-22",
+    "hora": "21:30",
+    "evento": "Electric Valley + Sons of the Mountains — presentación de «Echo»",
+    "artistas": "Electric Valley + Sons of the Mountains",
+    "sala": "The Godfather (Vallekas)",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.tomaticket.es/es-es/entradas-22-enero-electric-valley-presentando-su-nuevo-disco-echo-sons-mountains-en-madrid",
+    "cartel": "images/cartel-electric-valley-echo-godfather.svg",
+    "fecha_publicacion": "2026-12-29",
+    "prioridad_radikal": true,
+    "precio": "10€ anticipada / 12€ taquilla"
   },
   {
     "fecha": "2027-01-22",
@@ -644,19 +731,6 @@
     "fecha_publicacion": "2026-12-13"
   },
   {
-    "fecha": "2027-01-22",
-    "hora": "21:00",
-    "evento": "BurnoutX + Loops + No Drama",
-    "artistas": "BurnoutX + Loops + No Drama",
-    "sala": "La Trinchera",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://entradas.tickety.es/en/events/burnoutx-no-drama-sala-la-trinchera-22-enero-27",
-    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/613f39cb4519f922b1617f1afc6af3fa9aa07ac0/event_m_Trinchera__1_.png?v=1795163609",
-    "fecha_publicacion": "2026-12-13",
-    "prioridad_radikal": true
-  },
-  {
     "fecha": "2027-01-23",
     "hora": "19:30",
     "evento": "Astray Valley + Heleven + Kubika",
@@ -679,6 +753,20 @@
     "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/d6031140ecd900a7f85c2666c645be637c12e3ee/event_m_CARTEL2.png?v=1793350597",
     "fecha_publicacion": "2026-12-13",
     "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-01-23",
+    "hora": "21:00",
+    "evento": "Punk B Day: Anti-Idols + Turbofuckers + Monster",
+    "artistas": "Anti-Idols + Turbofuckers + Monster",
+    "sala": "The Godfather (Vallekas)",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.insonoro.com/noticia/128757/punk-b-day-reunira-a-anti-idols--turbofuckers-y-monster-en-vallekas",
+    "cartel": "images/cartel-punk-b-day-godfather.svg",
+    "fecha_publicacion": "2026-12-29",
+    "prioridad_radikal": true,
+    "precio": "12€ · anticipadas 10€ en Potencial Hardcore"
   },
   {
     "fecha": "2027-01-24",
@@ -719,6 +807,20 @@
     "fecha_publicacion": "2026-12-13"
   },
   {
+    "fecha": "2027-01-29",
+    "hora": "22:30",
+    "evento": "Verea — gira «Me sobran las palabras»",
+    "artistas": "Verea",
+    "sala": "The Godfather (Vallekas)",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://verearock.com/",
+    "cartel": "images/cartel-verea-godfather.svg",
+    "fecha_publicacion": "2026-12-29",
+    "prioridad_radikal": true,
+    "precio": "Puertas 21:00 · 12€ anticipada / 15€ taquilla · entradas en Logiticket"
+  },
+  {
     "fecha": "2027-01-30",
     "hora": "20:15",
     "evento": "Salduie — fin de gira DVATOUR",
@@ -731,19 +833,6 @@
   },
   {
     "fecha": "2027-01-31",
-    "hora": "",
-    "evento": "Restraining Order + Triple Amenaza + Frontal",
-    "artistas": "Restraining Order + Triple Amenaza + Frontal",
-    "sala": "Wurlitzer Ballroom",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://www.instagram.com/p/Dgwj0aAMXEU/",
-    "cartel": "https://media.entrees.es/50a5b8fb31d150e9151e26631f9a93ef.jpg?q=f4234c18ac7e73c27a84c26004db5985",
-    "fecha_publicacion": "2026-12-13",
-    "prioridad_radikal": true
-  },
-  {
-    "fecha": "2027-01-31",
     "hora": "12:00",
     "evento": "Sin Propina — sesión vermut",
     "artistas": "Sin Propina",
@@ -752,6 +841,33 @@
     "pais": "España",
     "url": "https://primeralineavkbar.com/index.php/trinchera/",
     "cartel": "https://primeralineavkbar.com/wp-content/uploads/2026/12/31.01-domingo-vermut-150x150-1.jpeg",
+    "fecha_publicacion": "2026-12-13",
+    "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-01-31",
+    "hora": "15:30",
+    "evento": "Madera Gurú (antiguos componentes de Básico)",
+    "artistas": "Madera Gurú",
+    "sala": "The Godfather (Vallekas)",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://radikalsonoro.es/conciertos-punk-madrid/",
+    "cartel": "images/cartel-madera-guru-godfather.svg",
+    "fecha_publicacion": "2026-12-29",
+    "prioridad_radikal": true,
+    "precio": "Sesión vermut · entrada 5€"
+  },
+  {
+    "fecha": "2027-01-31",
+    "hora": "",
+    "evento": "Restraining Order + Triple Amenaza + Frontal",
+    "artistas": "Restraining Order + Triple Amenaza + Frontal",
+    "sala": "Wurlitzer Ballroom",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.instagram.com/p/Dgwj0aAMXEU/",
+    "cartel": "https://media.entrees.es/50a5b8fb31d150e9151e26631f9a93ef.jpg?q=f4234c18ac7e73c27a84c26004db5985",
     "fecha_publicacion": "2026-12-13",
     "prioridad_radikal": true
   },
@@ -770,17 +886,6 @@
   },
   {
     "fecha": "2027-02-05",
-    "hora": "",
-    "evento": "Whitechapel + Sylosis + 200 Stab Wounds + Tribal Gaze",
-    "artistas": "Whitechapel + Sylosis + 200 Stab Wounds + Tribal Gaze",
-    "sala": "Sala Lab / Wagon",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://www.resurrectionfest.es/route/whitechapel-tour-2026",
-    "cartel": "https://www.bringthenoise.events/wp-content/uploads/2026/03/RR27-Whitechapel-Post-1080x1350px.jpg"
-  },
-  {
-    "fecha": "2027-02-05",
     "hora": "20:00",
     "evento": "SLIFT",
     "artistas": "SLIFT",
@@ -791,6 +896,17 @@
     "cartel": "https://www.madnesslive.es/6116-home_default/comprar-entrada-slift-madrid.jpg",
     "fecha_publicacion": "2026-12-03",
     "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2027-02-05",
+    "hora": "",
+    "evento": "Whitechapel + Sylosis + 200 Stab Wounds + Tribal Gaze",
+    "artistas": "Whitechapel + Sylosis + 200 Stab Wounds + Tribal Gaze",
+    "sala": "Sala Lab / Wagon",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.resurrectionfest.es/route/whitechapel-tour-2026",
+    "cartel": "https://www.bringthenoise.events/wp-content/uploads/2026/03/RR27-Whitechapel-Post-1080x1350px.jpg"
   },
   {
     "fecha": "2027-02-06",
@@ -986,18 +1102,6 @@
   },
   {
     "fecha": "2027-03-21",
-    "hora": "",
-    "evento": "Mastodon + Monolord",
-    "artistas": "Mastodon + Monolord",
-    "sala": "La Riviera",
-    "ciudad": "Madrid",
-    "pais": "España",
-    "url": "https://www.resurrectionfest.es/route/mastodon-tour-2027/",
-    "cartel": "https://www.resurrectionfest.es/wp-content/uploads/2026/11/RR27-Mastodon-Post-1080x1350-2.jpg",
-    "fecha_publicacion": "2026-12-13"
-  },
-  {
-    "fecha": "2027-03-21",
     "hora": "19:00",
     "evento": "The Cruel Intentions",
     "artistas": "The Cruel Intentions",
@@ -1006,6 +1110,18 @@
     "pais": "España",
     "url": "https://mariskalrock.com/actualidad/the-cruel-intentions-anuncia-concierto-en-madrid-en-2027-con-el-disco-all-hail-hypocrisy-por-bandera",
     "cartel": "https://www.madnesslive.es/6424-thickbox_default/comprar-entradas-the-cruel-intentions-madrid.jpg",
+    "fecha_publicacion": "2026-12-13"
+  },
+  {
+    "fecha": "2027-03-21",
+    "hora": "",
+    "evento": "Mastodon + Monolord",
+    "artistas": "Mastodon + Monolord",
+    "sala": "La Riviera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.resurrectionfest.es/route/mastodon-tour-2027/",
+    "cartel": "https://www.resurrectionfest.es/wp-content/uploads/2026/11/RR27-Mastodon-Post-1080x1350-2.jpg",
     "fecha_publicacion": "2026-12-13"
   },
   {
@@ -1132,6 +1248,18 @@
   },
   {
     "fecha": "2027-04-30",
+    "hora": "18:00",
+    "evento": "Underoath + Saosin + I Promised The World",
+    "artistas": "Underoath + Saosin + I Promised The World",
+    "pais": "España",
+    "url": "https://www.madnesslive.es/es/pagina/390-underoath-con-la-participacion-de-saosin-y-i-promised-the-world-en-abril-de-2027",
+    "cartel": "https://www.madnesslive.es/img/cms/posters/uo_2027_web.jpg",
+    "sala": "La Riviera",
+    "ciudad": "Madrid",
+    "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-04-30",
     "hora": "",
     "evento": "Wolfbrigade — Howl Across Europe 2027",
     "artistas": "Wolfbrigade",
@@ -1145,18 +1273,6 @@
     "promotor": "HFMN Crew",
     "categoria": "CRUST",
     "cartel_ajuste": "contain"
-  },
-  {
-    "fecha": "2027-04-30",
-    "hora": "18:00",
-    "evento": "Underoath + Saosin + I Promised The World",
-    "artistas": "Underoath + Saosin + I Promised The World",
-    "pais": "España",
-    "url": "https://www.madnesslive.es/es/pagina/390-underoath-con-la-participacion-de-saosin-y-i-promised-the-world-en-abril-de-2027",
-    "cartel": "https://www.madnesslive.es/img/cms/posters/uo_2027_web.jpg",
-    "sala": "La Riviera",
-    "ciudad": "Madrid",
-    "prioridad_radikal": true
   },
   {
     "fecha": "2027-05-06",
@@ -1184,17 +1300,6 @@
   },
   {
     "fecha": "2027-05-21",
-    "hora": "",
-    "evento": "Bilbo'n'Roll: The Interrupters + Pennywise + Descendents + Haywire + End It",
-    "artistas": "The Interrupters + Pennywise + Descendents + Haywire + End It",
-    "sala": "BEC (Bizkaia Arena)",
-    "ciudad": "Barakaldo",
-    "pais": "España",
-    "url": "https://tickets.hfmncrew.com/web/?menu=1162&pagina=&item=63171&siteID=hfmncrew",
-    "cartel": "https://tickets.hfmncrew.com/phpThumb/phpThumb.php?src=%2Fupload%2Fusrs%2F02013%2Fweb%2FBILBONROLL_musikaze.jpg&w=1024&hash=4804ebcb2aa043e72ba18191b91061ce"
-  },
-  {
-    "fecha": "2027-05-21",
     "hora": "18:30",
     "evento": "Nevermore + Rivers Of Nihil + Urne",
     "artistas": "Nevermore + Rivers Of Nihil + Urne",
@@ -1205,6 +1310,17 @@
     "cartel": "https://www.madnesslive.es/6290-home_default/comprar-entrada-nevermore-rivers-of-nihil-urne-madrid.jpg",
     "fecha_publicacion": "2026-12-03",
     "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2027-05-21",
+    "hora": "",
+    "evento": "Bilbo'n'Roll: The Interrupters + Pennywise + Descendents + Haywire + End It",
+    "artistas": "The Interrupters + Pennywise + Descendents + Haywire + End It",
+    "sala": "BEC (Bizkaia Arena)",
+    "ciudad": "Barakaldo",
+    "pais": "España",
+    "url": "https://tickets.hfmncrew.com/web/?menu=1162&pagina=&item=63171&siteID=hfmncrew",
+    "cartel": "https://tickets.hfmncrew.com/phpThumb/phpThumb.php?src=%2Fupload%2Fusrs%2F02013%2Fweb%2FBILBONROLL_musikaze.jpg&w=1024&hash=4804ebcb2aa043e72ba18191b91061ce"
   },
   {
     "fecha": "2027-05-22",

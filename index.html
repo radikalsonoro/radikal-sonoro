@@ -1395,7 +1395,7 @@ grid.addEventListener('click',function(e){
   else{var ta=document.createElement('textarea');ta.value=texto;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');listo();}catch(err){}ta.remove();}
  }
 });
-fetch('/data/conciertos.json?v=133',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+fetch('/data/conciertos.json?v=137',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
  conciertos=Array.isArray(d)?d:[];
  if(!filtrados().length&&filtro==='finde'){filtro='mes';document.querySelectorAll('.panel-filtros button').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-filtro')==='mes'));});}
  render();
