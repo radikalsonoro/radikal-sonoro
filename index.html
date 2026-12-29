@@ -1405,7 +1405,7 @@ function etiquetaSala(sala){if(sala==='Revi Live')return 'ReviRock (Revi Live)';
 function valorSala(sala){if(sala==='Revi Live')return 'ReviRock';if(sala==='Sala El Sol')return 'El Sol';if(sala==='Barracudas Rock Bar')return 'Barracudas';return sala;}
 function poblaSalas(){if(!salaSelect)return;var vistas={},salas=[];conciertos.forEach(function(c){if(c.fecha>=iso(hoy)&&c.cartel&&c.sala&&!vistas[c.sala]){vistas[c.sala]=1;salas.push(c.sala);}});salas.sort(function(x,y){return etiquetaSala(x).localeCompare(etiquetaSala(y),'es');});salaSelect.innerHTML='<option value="">Todas las salas</option>'+salas.map(function(sala){return '<option value="'+esc(valorSala(sala))+'">'+esc(etiquetaSala(sala))+'</option>';}).join('');if(busqueda)salaSelect.value=busqueda;}
 if(salaSelect){salaSelect.addEventListener('change',function(){var v=salaSelect.value;buscar.value=v;busqueda=v;expandido=false;if(limpiar)limpiar.hidden=!v;marcaSala(v);render();});}
-fetch('/data/conciertos.json?v=139',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+fetch('/data/conciertos.json?v=140',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
  conciertos=Array.isArray(d)?d:[];poblaSalas();
  if(!filtrados().length&&filtro==='finde'){filtro='mes';document.querySelectorAll('.panel-filtros button').forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-filtro')==='mes'));});}
  render();
