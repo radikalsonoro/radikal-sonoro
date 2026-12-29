@@ -1257,8 +1257,8 @@ header .tagline{margin:4px 220px 5px 0!important}
 </div>
 <script>
 (function(){
-var paises={"gallows":"Inglaterra","shreds":"Inglaterra","los fastidios":"Italia","talco":"Italia","coleman":"Italia","fleau":"Francia","reach ac":"Suecia","chroma":"Finlandia","gates open":"Finlandia","end of abyss":"Finlandia","cause a riot":"Finlandia","mustang 78":"Argentina","assert":"EE. UU.","rad skulls":"EE. UU.","death cassette":"Canadá","wronkids":"Suiza"};
-var espana=["abismo","adgar","agobio","argion","avalanch","boikot","calathea","celtian","chicarela","dakidarria","delalma","doble esfera","durum","esqtm","flagrum","golpe de gracia","infernal seer","koltan","la perra blanco","leize","leo jimenez","nerium","neus ferri","noir fronterizo","puraposse","quantica","ramonets","reincidentes","reino de hades","saratoga","sujeto k","tassottis","the buzzos","the fox 196","the viboras","totem feral","txintxes","zenobia","radikal sonoro"];
+var paises={"gallows":"Inglaterra","shreds":"Inglaterra","los fastidios":"Italia","talco":"Italia","coleman":"Italia","fleau":"Francia","reach ac":"Suecia","chroma":"Finlandia","gates open":"Finlandia","end of abyss":"Finlandia","cause a riot":"Finlandia","mustang 78":"Argentina","assert":"EE. UU.","rad skulls":"EE. UU.","death cassette":"Canadá","wronkids":"Suiza","juantxo skalari & la rude band":"España","palabras necias":"España","asinus":"España"};
+var espana=["juantxo skalari & la rude band","palabras necias","asinus","abismo","adgar","agobio","argion","avalanch","boikot","calathea","celtian","chicarela","dakidarria","delalma","doble esfera","durum","esqtm","flagrum","golpe de gracia","infernal seer","koltan","la perra blanco","leize","leo jimenez","nerium","neus ferri","noir fronterizo","puraposse","quantica","ramonets","reincidentes","reino de hades","saratoga","sujeto k","tassottis","the buzzos","the fox 196","the viboras","totem feral","txintxes","zenobia","radikal sonoro"];
 espana.forEach(function(a){paises[a]="España";});
 function norm(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
 function pais(a){return paises[norm(a)]||"24/7 · Sin parar";}
@@ -1301,11 +1301,13 @@ function intentos(){
  var fresca=base+"?_="+Date.now(),e=encodeURIComponent(fresca);
  var urls=[
   ["https://raw.githubusercontent.com/radikalsonoro/radikal-sonoro/ahora/ahora.json?_="+Date.now(),8000],
+  ["https://r.jina.ai/"+base,20000],
   ["https://api.allorigins.win/get?url="+e,20000],
   ["https://api.allorigins.win/raw?url="+e,20000],
   [fresca,8000]
  ];
- return urls.map(function(par){return conTimeout(par[0],par[1]).then(function(r){return r.json();}).then(function(d){
+ return urls.map(function(par){return conTimeout(par[0],par[1]).then(function(r){return r.text();}).then(function(t){
+   var d;try{d=JSON.parse(t);}catch(x){var i=t.indexOf("{"),j=t.lastIndexOf("}");if(i<0||j<=i)throw 0;d=JSON.parse(t.slice(i,j+1));}
    if(d&&typeof d.contents==="string")d=JSON.parse(d.contents);
    d=normalizar(d);
    if(!d||!d.respuesta||!d.respuesta.actual)throw 0;
