@@ -1247,7 +1247,54 @@ header .tagline{margin:4px 220px 5px 0!important}
 <p class="rs24-tema" id="rs24-tema">Toca y escucha</p>
 <span class="rs24-pais" id="rs24-pais">24/7</span>
 </div><figure class="rs24-foto" style="margin:0"><img id="rs24-foto" src="https://sonocaster.com/almacen/emisoras/479/logo.webp?v=1798490304" alt="Radikal Sonoro — radio 24 horas" loading="lazy" width="300" height="300"></figure></div>
-<a class="rs24-play" href="https://sonocaster.com/radikalsonoro/" target="_blank" rel="noopener" aria-label="Escuchar Radikal Sonoro 24 horas"><span class="btn" aria-hidden="true">▶</span><strong>Toca y escucha<small>Nuestra radio 24 horas, sin parar ↗</small></strong></a>
+<button type="button" class="rs24-play" id="rs24-play" aria-label="Escuchar Radikal Sonoro 24 horas aquí mismo" style="background:none;border:0;cursor:pointer;text-align:left;width:100%;padding:0"><span class="btn" id="rs24-btn" aria-hidden="true">▶</span><strong><span id="rs24-accion">Toca y escucha</span><small id="rs24-estado">Suena aquí mismo, sin salir de la web</small></strong></button><audio id="rs24-audio" preload="none" playsinline></audio>
+<script>
+(function(){
+var AHORA="https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json";
+var AHORA2="https://sonocaster.com/radikalsonoro/ahora.php";
+var PAISES={"Gallows":"Inglaterra","Los Fastidios":"Italia","Talco":"Italia","Txintxes":"España","Agobio":"España","Golpe de Gracia":"España","Tassottis":"España","ESQTM":"España","FLAGRUM":"España","Koltán":"España","Mustang 78":"Argentina","Reach AC":"Suecia","Fléau":"Francia","The Fox 196":"España","Assert":"EE. UU.","Shreds.":"Reino Unido"};
+var plan=null,playing=false,timer=null;
+var $=function(id){return document.getElementById(id)};
+var audio=$("rs24-audio");
+function abs(u){return u&&u.charAt(0)==="/"?"https://sonocaster.com"+u:u}
+function pintar(){
+ if(!plan||!plan.actual)return;
+ var a=plan.actual,s=plan.siguiente;
+ if(a.tipo==="cuna"){$("rs24-artista").textContent="Radikal Sonoro";$("rs24-tema").textContent="Spot de la casa";}
+ else{$("rs24-artista").textContent=a.artista||"Radikal Sonoro";$("rs24-tema").textContent=a.titulo||"En directo 24/7";}
+ $("rs24-pais").textContent=PAISES[a.artista]||"24/7";
+ $("rs24-despues").innerHTML=s?("<b>Después »</b> "+(s.artista||"")+" · "+(s.titulo||"")):"<b>Después »</b> punk, ska, metal y hardcore sin parar";
+}
+function cargar(){
+ return fetch(AHORA+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+   var resp=j.respuesta||j;var edad=Date.now()/1000-(j.calculada||Date.now()/1000);
+   if(resp.actual&&edad>0&&edad<3600)resp.actual.offset=(resp.actual.offset||0)+edad;
+   plan=resp;pintar();return plan;
+ }).catch(function(){
+   return fetch(AHORA2+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){plan=j;pintar();return plan});
+ });
+}
+function sonar(){
+ if(!plan||!plan.actual)return;
+ var a=plan.actual;
+ audio.src=abs(a.url);
+ audio.onloadedmetadata=function(){try{if(a.offset>0.5&&a.offset<audio.duration-1)audio.currentTime=a.offset}catch(e){} audio.play().catch(function(){$("rs24-estado").textContent="Toca otra vez para escuchar"});};
+ audio.load();
+ clearTimeout(timer);
+ var quedan=(a.quedan!=null?a.quedan:(a.duracion||180)-(a.offset||0));
+ timer=setTimeout(function(){if(playing)cargar().then(sonar)},Math.max(5,quedan)*1000);
+}
+$("rs24-play").addEventListener("click",function(){
+ if(playing){playing=false;audio.pause();$("rs24-btn").textContent="▶";$("rs24-accion").textContent="Toca y escucha";$("rs24-estado").textContent="Suena aquí mismo, sin salir de la web";return;}
+ playing=true;$("rs24-btn").textContent="⏸";$("rs24-accion").textContent="Sonando aquí";$("rs24-estado").textContent="Cargando la señal 24h…";
+ cargar().then(sonar).catch(function(){$("rs24-estado").textContent="No carga ahora, prueba otra vez en un minuto";playing=false;$("rs24-btn").textContent="▶";});
+});
+audio.addEventListener("playing",function(){$("rs24-estado").textContent="En directo 24/7 · punk, ska, metal y hardcore"});
+audio.addEventListener("ended",function(){if(playing)cargar().then(sonar)});
+cargar().catch(function(){});
+setInterval(function(){if(!playing)cargar().catch(function(){})},20000);
+})();
+</script>
 <p class="rs24-despues" id="rs24-despues"><b>Después »</b> punk, ska, metal y hardcore sin parar</p>
 </div>
 <div class="rs24-btns"><a class="mp3" href="#cartel-mp3">¡Mándanos tu MP3!</a><a class="news" href="https://radikalsonororadio.substack.com" target="_blank" rel="noopener">Newsletter gratis</a></div>
