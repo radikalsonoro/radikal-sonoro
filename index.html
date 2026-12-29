@@ -1200,7 +1200,58 @@ header .tagline{margin:4px 220px 5px 0!important}
 <a class="v13-btn" id="v13-calendario" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Radikal+Sonoro%3A+Ruido+en+Directo&amp;dates=20270113T200000%2F20270113T220000&amp;details=Punk+%C2%B7+hardcore+%C2%B7+ska+y+metal+underground.&amp;location=%C3%81gora+Sol+Radio&amp;ctz=Europe%2FMadrid" target="_blank" rel="noopener noreferrer">＋ AÑADIR AL CALENDARIO</a>
 </div>
 <div class="pr-subhead"><h3>📻 Radio en directo</h3><small>Ágora Sol Radio · Radikal Sonoro 24h</small></div>
-<div class="radio-grid"><div class="radio-card"><h3>Radikal Sonoro · 24h</h3><p>Nuestra señal online. Dale al play y acompaña la resistencia sonora.</p><button id="play" type="button" aria-label="Escuchar Radikal Sonoro 24 horas">▶ Escuchar 24H</button><p id="sonando-ahora" role="status" style="margin:12px 0 0;font:900 15px/1.4 var(--mono,monospace);color:var(--yellow,#ffd400)">🎵 Sonando ahora: cargando…</p><audio id="audio" preload="none" playsinline></audio><div id="zeno-desktop-player" aria-label="Reproductor oficial de Radikal Sonoro"><iframe src="https://zeno.fm/player/radikal-sonoro-radio" title="Radikal Sonoro Radio en directo" loading="lazy" scrolling="no" frameborder="0" allow="autoplay"></iframe></div><p class="msg" id="msg" role="status"></p></div><div class="radio-card" id="agora"><span class="agora-live-sticker">📻 La casa del programa</span><h3>Ágora Sol Radio · En directo</h3><p>La casa del programa, en directo.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><a class="agora-live-btn" href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">▶ Ágora Sol en directo</a></div></div>
+<style id="rs24-css">
+#programa-radio .radio-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+.rs24{position:relative;background:#e8e2d4;background-image:radial-gradient(#0003 1px,transparent 1.4px);background-size:14px 14px;color:#111;border:3px solid #080808;box-shadow:7px 7px 0 var(--yellow,#ffd400);padding:18px;box-sizing:border-box;overflow:hidden;text-align:center}
+.rs24 .tape{position:absolute;width:90px;height:24px;background:#d8c690cc;transform:rotate(-4deg);top:6px;left:38%}
+.rs24-stickers{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 12px}
+.rs24-stickers span{font:900 clamp(15px,2.6vw,24px)/1 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;padding:9px 14px;border:2px solid #080808;transform:rotate(-1.5deg)}
+.rs24-stickers .live{background:#d71920;color:#fff}.rs24-stickers .h247{background:#080808;color:#ffd400;transform:rotate(1deg)}.rs24-stickers .diy{background:#fff;color:#d71920}
+.rs24 h3.rs24-title{margin:0;font:900 clamp(42px,7vw,76px)/.95 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;letter-spacing:.01em}
+.rs24-title i{font-style:normal;display:inline-block;padding:2px 10px;margin:2px;border:2px solid #080808;background:#fff;color:#111;transform:rotate(-1deg)}
+.rs24-title i:nth-child(2){background:#080808;color:#fff}.rs24-title i:nth-child(3){background:#d71920;color:#fff}.rs24-title i:nth-child(4){background:#ffd400}.rs24-title i:nth-child(5){color:#d71920}
+.rs24-cinta{display:inline-block;background:#ffd400;color:#111;font:900 clamp(18px,3.4vw,30px)/1 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;padding:10px 18px;margin:12px 0 10px;transform:rotate(-1deg);border:2px solid #080808}
+.rs24-generos{background:#080808;color:#fff;font:900 clamp(15px,2.8vw,24px)/1 var(--display,Anton,Impact,sans-serif);letter-spacing:.06em;padding:11px 8px;text-transform:uppercase}
+.rs24-player{background:#080808;color:#fff;border:3px solid #ffd400;margin-top:14px;padding:16px;text-align:left}
+.rs24-eq{display:flex;align-items:flex-end;gap:4px;height:42px;margin-bottom:10px}
+.rs24-eq i{flex:1;background:#ffd400;min-height:6px}.rs24-eq i:nth-child(3n){background:#d71920}
+.rs24-eq i:nth-child(1){height:30%}.rs24-eq i:nth-child(2){height:70%}.rs24-eq i:nth-child(3){height:45%}.rs24-eq i:nth-child(4){height:90%}.rs24-eq i:nth-child(5){height:55%}.rs24-eq i:nth-child(6){height:100%}.rs24-eq i:nth-child(7){height:40%}.rs24-eq i:nth-child(8){height:80%}.rs24-eq i:nth-child(9){height:60%}.rs24-eq i:nth-child(10){height:95%}.rs24-eq i:nth-child(11){height:50%}.rs24-eq i:nth-child(12){height:75%}
+.rs24-now{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
+.rs24-sonando{color:#ffd400;font:900 15px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+.rs24-artista{font:900 clamp(28px,5vw,46px)/1 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;margin:0}
+.rs24-tema{color:#ff3b47;font:900 clamp(20px,3.6vw,30px)/1.1 var(--display,Anton,Impact,sans-serif);margin:6px 0}
+.rs24-pais{display:inline-block;background:#ffd400;color:#111;font:900 14px/1 var(--mono,monospace);padding:6px 9px;text-transform:uppercase}
+.rs24-foto{position:relative;transform:rotate(2deg);background:#fff;padding:6px;border:2px solid #080808}
+.rs24-foto img{display:block;width:100%;height:150px;object-fit:cover}
+.rs24-play{display:flex;align-items:center;gap:16px;margin-top:16px;text-decoration:none}
+.rs24-play .btn{flex:0 0 auto;width:92px;height:92px;border-radius:50%;background:#d71920;border:5px solid #ffd400;color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:5px 5px 0 #000}
+.rs24-play strong{color:#fff;font:900 clamp(24px,4.5vw,38px)/1 var(--display,Anton,Impact,sans-serif);text-transform:uppercase}
+.rs24-play small{display:block;color:#ffd400;font:700 14px/1.3 var(--sans,system-ui,sans-serif);text-transform:none;margin-top:6px}
+.rs24-despues{background:#fff;color:#111;margin-top:14px;padding:12px;font:900 clamp(15px,2.6vw,20px)/1.25 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;transform:rotate(-.5deg);border:2px solid #080808}
+.rs24-despues b{color:#d71920}
+.rs24-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.rs24-btns a{font:900 16px/1 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;text-decoration:none;padding:14px 18px;border:3px solid #080808}
+.rs24-btns .mp3{background:#ffd400;color:#111;transform:rotate(-1deg)}.rs24-btns .news{background:#fff;color:#111}
+@media(max-width:820px){#programa-radio .radio-grid{grid-template-columns:1fr}.rs24-now{grid-template-columns:minmax(0,1fr) 118px}.rs24-foto img{height:118px}.rs24-play .btn{width:76px;height:76px;font-size:34px}}
+</style>
+<div class="radio-grid"><div class="rs24" id="radio-24h"><span class="tape" aria-hidden="true"></span>
+<div class="rs24-stickers"><span class="live">🔴 En directo</span><span class="h247">24/7 · Sin parar</span><span class="diy">¡Hazlo tú mismo!</span></div>
+<h3 class="rs24-title"><i>R</i><i>A</i><i>D</i><i>I</i><i>O</i> 24 horas</h3>
+<p class="rs24-cinta">¡Se acabó el silencio!</p>
+<p class="rs24-generos">Punk · Ska · Metal · Hardcore</p>
+<div class="rs24-player">
+<div class="rs24-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="rs24-now"><div>
+<p class="rs24-sonando">🎵 Sonando ahora</p>
+<p class="rs24-artista" id="rs24-artista">Radikal Sonoro</p>
+<p class="rs24-tema" id="rs24-tema">Toca y escucha</p>
+<span class="rs24-pais" id="rs24-pais">24/7</span>
+</div><figure class="rs24-foto" style="margin:0"><img id="rs24-foto" src="https://sonocaster.com/almacen/emisoras/479/logo.webp?v=1798490304" alt="Radikal Sonoro — radio 24 horas" loading="lazy" width="300" height="300"></figure></div>
+<a class="rs24-play" href="https://sonocaster.com/radikalsonoro/" target="_blank" rel="noopener" aria-label="Escuchar Radikal Sonoro 24 horas"><span class="btn" aria-hidden="true">▶</span><strong>Toca y escucha<small>Nuestra radio 24 horas, sin parar ↗</small></strong></a>
+<p class="rs24-despues" id="rs24-despues"><b>Después »</b> punk, ska, metal y hardcore sin parar</p>
+</div>
+<div class="rs24-btns"><a class="mp3" href="#cartel-mp3">¡Mándanos tu MP3!</a><a class="news" href="https://radikalsonororadio.substack.com" target="_blank" rel="noopener">Newsletter gratis</a></div>
+</div><div class="radio-card" id="agora"><span class="agora-live-sticker">📻 La casa del programa</span><h3>Ágora Sol Radio · En directo</h3><p>La casa del programa, en directo.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><a class="agora-live-btn" href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">▶ Ágora Sol en directo</a></div></div>
 <span id="spotify"></span>
 <div class="pr-subhead"><h3>Podcast</h3><small>Programas anteriores · Ágora primero</small></div>
 <div class="podcast-buttons">
@@ -2340,7 +2391,7 @@ w.split("").forEach(function(ch){out+='<span aria-hidden="true" class="'+cls[(i+
 t.innerHTML=out;
 }
 
-var audio=document.getElementById("audio"),msg=document.getElementById("msg"),playButton=document.getElementById("play");
+var audio=document.getElementById("audio")||document.createElement("audio"),msg=document.getElementById("msg")||document.createElement("p"),playButton=document.getElementById("play")||document.createElement("button");
 audio.preload="none";audio.setAttribute("playsinline","");
 function prepareRadio(){
   if(!STREAM_URL){msg.textContent="La radio aún no está conectada. Falta la URL de la transmisión.";return false;}
