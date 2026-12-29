@@ -1268,7 +1268,7 @@ function foto(artista,tema,album){
  document.getElementById("rs24-foto").src="images/cartel-programa.svg";
  var q=encodeURIComponent(artista+" "+(album||tema||""));
  var qa=encodeURIComponent(artista);
- function itunes(entidad,consulta){return conTimeout("https://itunes.apple.com/search?term="+consulta+"&entity="+entidad+"&limit=8",6000).then(function(r){return r.json();}).then(function(d){var hit=(d.results||[]).filter(function(x){return mismoArtista(x.artistName,artista)&&x.artworkUrl100;})[0];if(!hit)throw 0;return hit.artworkUrl100.replace("100x100","600x600");});}
+ function itunes(entidad,consulta){return new Promise(function(resolve,reject){var cb="rs24cb"+Math.floor(Math.random()*1e9);var sc=document.createElement("script");var t=setTimeout(function(){limpiar();reject(0);},6000);function limpiar(){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}if(sc.parentNode)sc.parentNode.removeChild(sc);}window[cb]=function(d){limpiar();var hit=((d&&d.results)||[]).filter(function(x){return mismoArtista(x.artistName,artista)&&x.artworkUrl100;})[0];if(hit)resolve(hit.artworkUrl100.replace("100x100","600x600"));else reject(0);};sc.onerror=function(){limpiar();reject(0);};sc.src="https://itunes.apple.com/search?term="+consulta+"&entity="+entidad+"&limit=8&callback="+cb;document.head.appendChild(sc);});}
  function deezer(){return conTimeout("https://api.deezer.com/search?q="+q+"&limit=8",6000).then(function(r){return r.json();}).then(function(d){var hit=(d.data||[]).filter(function(x){return x.artist&&mismoArtista(x.artist.name,artista);})[0];if(!hit)throw 0;return (hit.album&&(hit.album.cover_xl||hit.album.cover_big))||hit.artist.picture_xl||hit.artist.picture_big;});}
  function deezerArtista(){return conTimeout("https://api.deezer.com/search/artist?q="+qa+"&limit=5",6000).then(function(r){return r.json();}).then(function(d){var hit=(d.data||[]).filter(function(x){return mismoArtista(x.name,artista);})[0];if(!hit||!(hit.picture_xl||hit.picture_big))throw 0;return hit.picture_xl||hit.picture_big;});}
  itunes("song",q).catch(function(){return itunes("album",q);}).catch(function(){return deezer();}).catch(function(){return itunes("album",qa);}).catch(function(){return deezerArtista();}).then(function(u){if(fotoActual===key)ponerFoto(u,artista);}).catch(function(){});
@@ -1293,6 +1293,8 @@ function intentos(){
   "https://corsproxy.io/?url="+e,
   "https://cors.isomorphic-git.org/"+fresca,
   "https://test.cors.workers.dev/?"+fresca,
+  "https://proxy.corsfix.com/?"+fresca,
+  "https://cors.eu.org/"+fresca,
   fresca
  ];
  return urls.map(function(u){return conTimeout(u,7000).then(function(r){return r.json();}).then(function(d){
