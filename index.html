@@ -2449,6 +2449,59 @@ async function loadNews(){
     }
     items=balanced.slice().sort(function(a,b){var pA=/^Underoath/i.test(a.titulo||"")?1:0,pB=/^Underoath/i.test(b.titulo||"")?1:0;return pB-pA||dateValue(b)-dateValue(a);});list.innerHTML="";
     if(!items.length){list.innerHTML="<li>No hay noticias verificadas recientes.</li>";status.textContent="0 noticias recientes.";return;}
+
+    function listaSummary(n){
+      var NAME="background:#ffd400;color:#080808;padding:2px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone";
+      var CITY="background:#ffd400;color:#080808;font-weight:900;padding:2px 8px";
+      var box=document.createElement("div");box.className="lista-summary";
+      var blocks=String(n.resumen||"").split(/\n\s*\n/).filter(function(b){return b.trim();});
+      blocks.forEach(function(block,bi){
+        var lines=block.split("\n").filter(function(l){return l.trim();});
+        var m=lines[0]&&lines[0].match(/^(\d+)\.\s+(.+?)\s+«([^»]+)»\s+—\s+(.+?)\s+·\s+(.+)$/);
+        if(!m){
+          var p=document.createElement("p");p.style.margin="10px 0";
+          if(bi===0){var st=document.createElement("strong");st.textContent=block.trim();p.appendChild(st);}
+          else p.textContent=block.trim();
+          box.appendChild(p);return;
+        }
+        var sec=document.createElement("section");
+        sec.style.cssText="border-top:2px solid #d71920;margin-top:18px;padding-top:14px";
+        var h=document.createElement("h3");
+        h.style.cssText="margin:0 0 6px;line-height:1.25;font-size:19px";
+        h.appendChild(document.createTextNode(m[1]+" · "));
+        var name=document.createElement("span");name.style.cssText=NAME;name.textContent=m[2];
+        h.appendChild(name);
+        h.appendChild(document.createTextNode(" — «"+m[3]+"»"));
+        sec.appendChild(h);
+        var meta=document.createElement("p");meta.className="meta";meta.style.margin="0 0 10px";
+        var gen=document.createElement("span");gen.className="news-tag";gen.textContent=m[4];
+        var city=document.createElement("span");city.style.cssText=CITY;city.textContent=m[5].toUpperCase();
+        meta.appendChild(gen);meta.appendChild(document.createTextNode(" "));meta.appendChild(city);
+        sec.appendChild(meta);
+        lines.slice(1).forEach(function(line){
+          var p=document.createElement("p");p.style.margin="4px 0";
+          var im=line.match(/^([^:]+):\s*(.*)$/);
+          if(im){var b=document.createElement("strong");b.textContent=im[1]+":";p.appendChild(b);p.appendChild(document.createTextNode(" "+im[2]));}
+          else p.textContent=line;
+          sec.appendChild(p);
+        });
+        var bandLinks=(Array.isArray(n.enlaces)?n.enlaces:[]).filter(function(l){
+          return l&&l.texto&&l.texto.toLowerCase().indexOf(m[2].toLowerCase()+" · ")===0;
+        });
+        if(bandLinks.length){
+          var actions=document.createElement("div");actions.className="news-actions";
+          bandLinks.forEach(function(l){
+            var a=document.createElement("a");a.href=l.url;a.target="_blank";a.rel="noopener noreferrer";
+            a.textContent=l.texto.split(" · ").pop()+" ↗";
+            a.addEventListener("click",function(e){e.stopPropagation();});
+            actions.appendChild(a);
+          });
+          sec.appendChild(actions);
+        }
+        box.appendChild(sec);
+      });
+      return box;
+    }
     items.forEach(function(n,index){
       var durum=/^DÜRÜM lanza «Francoland»/i.test(n.titulo||"");
       var underoath=/^Underoath/i.test(n.titulo||"");
@@ -2457,7 +2510,9 @@ async function loadNews(){
       li.className="news-card"+(pinned?" featured-news":"");li.setAttribute("data-number",String(index+1).padStart(2,"0"));
       tag.className="news-tag";var cityTag=null;if(n.ciudad){cityTag=document.createElement("span");cityTag.className="news-city";cityTag.textContent=n.ciudad;}var newsText=(n.titulo+" "+(n.resumen||"")+" "+(n.categoria||"")).toLowerCase();var metalNews=/\b(doro|overkill|vitico)\b|metal|thrash|death|doom|grind|mötley crüe|motley crue|edguy|kreator|tesla|barcelona rock fest|rock fest|heavy metal|power metal|black metal|death metal|anthrax|kerry king|slayer|sacred reich|cursum perficio/.test(newsText);tag.textContent=n.categoria?n.categoria:(metalNews?"METAL":((durum?"METAL / ALTERNATIVA":/ska/i.test(newsText)?"SKA":/hardcore/i.test(newsText)?"HARDCORE":"PUNK / ALTERNATIVA")));
       a.href=n.url;var external=/^https?:\/\//i.test(a.href);if(external){a.target="_blank";a.rel="noopener noreferrer";}else{a.removeAttribute("target");a.removeAttribute("rel");}a.textContent=n.titulo;
-      summary.textContent=n.resumen||"Consulta la información completa en la fuente original.";
+      var isLista=/EL (METAL|PUNK) NACIONAL/.test(n.titulo||"");
+      if(isLista){li.className+=" lista-news";li.style.gridColumn="1/-1";summary=listaSummary(n);}
+      else summary.textContent=n.resumen||"Consulta la información completa en la fuente original.";
       meta.className="small news-meta";meta.textContent=(n.fecha?new Date(n.fecha).toLocaleDateString("es-ES"):"Actualidad")+" · Fuente: "+(n.fuente||n._tag||"Fuente original");
       number.className="news-number";number.textContent=String(index+1).padStart(2,"0");
       if(dateValue(n)>now-7*24*60*60*1000){var fresh=document.createElement("span");fresh.className="rs-new-sticker";fresh.textContent="NUEVO";li.appendChild(fresh);}
@@ -2508,7 +2563,7 @@ async function loadNews(){
           li.appendChild(facade);
         }else if(thumb)li.appendChild(thumb);
         li.appendChild(visual);li.appendChild(copy);
-      }else{li.appendChild(number);li.appendChild(tag);if(cityTag)li.appendChild(cityTag);if(thumb)li.appendChild(thumb);li.appendChild(a);li.appendChild(summary);var vid=videoEmbed(n);if(vid)li.appendChild(vid);var btns=linkButtons(n);if(btns)li.appendChild(btns);li.appendChild(meta);}
+      }else{li.appendChild(number);li.appendChild(tag);if(cityTag)li.appendChild(cityTag);if(thumb)li.appendChild(thumb);li.appendChild(a);li.appendChild(summary);var vid=isLista?null:videoEmbed(n);if(vid)li.appendChild(vid);var btns=isLista?null:linkButtons(n);if(btns)li.appendChild(btns);li.appendChild(meta);}
       list.appendChild(li);
     });
     status.textContent=items.length+"/7 noticias · selección equilibrada por género · "+(new Date()).toLocaleDateString("es-ES");
