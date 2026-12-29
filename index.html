@@ -1246,26 +1246,26 @@ header .tagline{margin:4px 220px 5px 0!important}
 <p class="rs24-generos">Punk · Ska · Metal · Hardcore</p>
 <div class="rs24-player">
 <div class="rs24-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="rs24-now"><div><p class="rs24-sonando">🔴 Sonando ahora</p><p class="rs24-artista" id="rs24-artista">Radikal Sonoro</p><p class="rs24-tema" id="rs24-tema">Radio 24 horas</p><span class="rs24-pais" id="rs24-pais">España</span></div>
+<div class="rs24-now"><div><p class="rs24-sonando">🔴 Sonando ahora</p><p class="rs24-artista" id="rs24-artista">Radikal Sonoro</p><p class="rs24-tema" id="rs24-tema">Radio 24 horas</p><span class="rs24-pais" id="rs24-pais">24/7 · Sin parar</span></div>
 <div class="rs24-foto"><img id="rs24-foto" referrerpolicy="no-referrer" src="images/cartel-programa.svg" alt="Foto de la banda o portada del disco que suena" onerror="this.onerror=null;this.src='images/cartel-programa.svg'"></div></div>
 <p class="rs24-despues" id="rs24-despues">Después » cargando…</p>
 <div class="rs24-widget">
 <p class="rs24-play-label">▶ Dale al play y escucha</p>
-<div data-radio="radikalsonoro" data-tipo="compacta" data-titulo="Radikal Sonoro 24 horas en vivo"></div>
+<div data-radio="radikalsonoro" data-tipo="tarjeta" data-estilo="compacta" data-titulo="Radikal Sonoro 24 horas en vivo"></div>
 <script src="https://sonocaster.com/recursos/widget.js" async></script>
 <noscript><p><a href="https://sonocaster.com/radikalsonoro/" target="_blank" rel="noopener" style="color:#ffd400;font-weight:900">▶ Escuchar Radikal Sonoro 24h</a></p></noscript>
 </div>
 </div>
 <script>
 (function(){
-var paises={"gallows":"Inglaterra","shreds":"Inglaterra","los fastidios":"Italia","talco":"Italia","coleman":"Italia","fleau":"Francia","reach ac":"Suecia","chroma":"Finlandia","gates open":"Finlandia","end of abyss":"Finlandia","cause a riot":"Finlandia","mustang 78":"Argentina","assert":"EE. UU.","rad skulls":"EE. UU.","death cassette":"Canadá","wronkids":"Suiza","juantxo skalari & la rude band":"España","palabras necias":"España","asinus":"España"};
+var paises={"gallows":"Inglaterra","shreds":"Inglaterra","los fastidios":"Italia","talco":"Italia","coleman":"Italia","fleau":"Francia","reach ac":"Suecia","chroma":"Finlandia","gates open":"Finlandia","end of abyss":"Finlandia","cause a riot":"Finlandia","mustang 78":"Argentina","assert":"EE. UU.","rad skulls":"EE. UU.","death cassette":"Canadá","wronkids":"Suiza","the mistakes":"Inglaterra","the operators":"EE. UU.","juantxo skalari & la rude band":"España","palabras necias":"España","asinus":"España"};
 var espana=["juantxo skalari & la rude band","palabras necias","asinus","abismo","adgar","agobio","argion","avalanch","boikot","calathea","celtian","chicarela","dakidarria","delalma","doble esfera","durum","esqtm","flagrum","golpe de gracia","infernal seer","koltan","la perra blanco","leize","leo jimenez","nerium","neus ferri","noir fronterizo","puraposse","quantica","ramonets","reincidentes","reino de hades","saratoga","sujeto k","tassottis","the buzzos","the fox 196","the viboras","totem feral","txintxes","zenobia","radikal sonoro"];
 espana.forEach(function(a){paises[a]="España";});
 function norm(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
 function pais(a){return paises[norm(a)]||"24/7 · Sin parar";}
 function conTimeout(url,ms){var c=("AbortController" in window)?new AbortController():null;var t=c?setTimeout(function(){c.abort();},ms):null;return fetch(url,{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r;}).catch(function(e){if(t)clearTimeout(t);throw e;});}
-var fotoCache={},fotoActual="",fotoBuscando="";
-function ponerFoto(u,artista){fotoCache[norm(artista)]=u;var img=document.getElementById("rs24-foto");img.referrerPolicy="no-referrer";img.src=u;img.alt="Foto o portada de "+artista;}
+var fotoCache={},fotoActual="",fotoBuscando="";try{fotoCache=JSON.parse(localStorage.getItem("rs24-fotos")||"{}");}catch(e){fotoCache={};}
+function ponerFoto(u,artista){fotoCache[norm(artista)]=u;try{localStorage.setItem("rs24-fotos",JSON.stringify(fotoCache));}catch(e){}var img=document.getElementById("rs24-foto");img.referrerPolicy="no-referrer";img.src=u;img.alt="Foto o portada de "+artista;}
 function mismoArtista(a,b){a=norm(a);b=norm(b);return a&&b&&(a===b||a.indexOf(b)>-1||b.indexOf(a)>-1);}
 function cargarFoto(u){return new Promise(function(resolve,reject){if(!u)return reject(0);var im=new Image();im.referrerPolicy="no-referrer";var t=setTimeout(function(){reject(0);},8000);im.onload=function(){clearTimeout(t);resolve(u);};im.onerror=function(){clearTimeout(t);reject(0);};im.src=u;});}
 function jsonp(url){return new Promise(function(resolve,reject){var cb="rs24cb"+Math.floor(Math.random()*1e9);var sc=document.createElement("script");var t=setTimeout(function(){limpiar();reject(0);},7000);function limpiar(){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}if(sc.parentNode)sc.parentNode.removeChild(sc);}window[cb]=function(d){limpiar();resolve(d);};sc.onerror=function(){limpiar();reject(0);};sc.src=url+(url.indexOf("?")>-1?"&":"?")+"callback="+cb;document.head.appendChild(sc);});}
@@ -1295,61 +1295,106 @@ function foto(artista,tema,album){
    vias[i]().then(cargarFoto).then(function(u){if(fotoBuscando!==key)return;fotoBuscando="";fotoActual=key;ponerFoto(u,artista);}).catch(function(){siguiente(i+1);});
  })(0);
 }
-function pintar(d){
- var r=d&&d.respuesta;if(!r||!r.actual)return false;
- var a=r.actual,s=r.siguiente;
- document.getElementById("rs24-artista").textContent=a.artista||"Radikal Sonoro";
- document.getElementById("rs24-tema").textContent="«"+(a.titulo||"Radio 24 horas")+"»";
- document.getElementById("rs24-pais").textContent=pais(a.artista);
- document.getElementById("rs24-despues").textContent=s?("Después » "+(s.artista||"Radikal Sonoro")+" · «"+(s.titulo||"")+"» · "+pais(s.artista)):"Después » Radikal Sonoro 24/7";
- foto(a.artista,a.titulo,a.album);
+var base="https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json";
+var plan=null,desfase=0,cargando=false,fallos=0,temporizador=null,ultimoPintado="";
+function ahoraServidor(){return Date.now()/1000+desfase;}
+function segmentos(r){
+ var segs=[];
+ if(r.actual&&r.cambio)segs.push({item:r.actual,hasta:r.cambio});
+ if(r.siguiente&&r.despues&&r.despues.cambio)segs.push({item:r.siguiente,hasta:r.despues.cambio});
+ var tercera=r.despues&&r.despues.siguiente;
+ if(tercera&&r.despues.cambio)segs.push({item:tercera,hasta:r.despues.cambio+(tercera.paso||tercera.duracion||180)});
+ return segs;
+}
+function horizonte(r){var segs=segmentos(r);return segs.length?segs[segs.length-1].hasta:0;}
+function esMusica(it){return it&&it.tipo!=="cuna"&&it.artista;}
+function pintar(){
+ if(!plan)return false;
+ var t=ahoraServidor(),segs=segmentos(plan),i=0;
+ while(i<segs.length&&t>=segs[i].hasta)i++;
+ if(i>=segs.length)return false;
+ var actual=segs[i].item,siguiente=null;
+ for(var j=i+1;j<segs.length;j++){if(esMusica(segs[j].item)){siguiente=segs[j].item;break;}}
+ if(!siguiente&&plan.proxima&&plan.proxima.artista)siguiente=plan.proxima;
+ var clave=(actual.artista||"")+"|"+(actual.titulo||"")+"|"+(siguiente?siguiente.artista:"");
+ if(clave===ultimoPintado)return true;
+ ultimoPintado=clave;
+ if(esMusica(actual)){
+  document.getElementById("rs24-artista").textContent=actual.artista;
+  document.getElementById("rs24-tema").textContent="\u00ab"+(actual.titulo||"")+"\u00bb";
+  document.getElementById("rs24-pais").textContent=pais(actual.artista);
+  foto(actual.artista,actual.titulo,actual.album);
+ }else{
+  document.getElementById("rs24-artista").textContent="Radikal Sonoro";
+  document.getElementById("rs24-tema").textContent="Spot de la casa";
+  document.getElementById("rs24-pais").textContent="España";
+ }
+ document.getElementById("rs24-despues").textContent=siguiente?("Después \u00bb "+siguiente.artista+" \u00b7 \u00ab"+(siguiente.titulo||"")+"\u00bb \u00b7 "+pais(siguiente.artista)):"Después \u00bb Radikal Sonoro 24/7";
  return true;
 }
-var base="https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json";
-function normalizar(d){
- var r=d&&d.respuesta;if(!r||!r.actual||!r.cambio)return d;
- var ahora=Date.now()/1000;
- if(ahora<r.cambio)return d;
- if(r.siguiente&&r.despues&&ahora<r.despues.cambio){r.actual=r.siguiente;r.siguiente=(r.despues&&r.despues.siguiente)||null;return d;}
- var tercera=r.despues&&r.despues.siguiente;
- if(tercera&&r.despues.cambio&&ahora<r.despues.cambio+(tercera.paso||tercera.duracion||0)){r.actual=tercera;r.siguiente=null;return d;}
- return null;
+function aceptar(d){
+ var r=d&&d.respuesta?d.respuesta:d;
+ if(!r||!r.actual||!r.cambio)throw 0;
+ var servidor=r.servidor||d.calculada||0;
+ if(servidor)desfase=servidor-Date.now()/1000;
+ if(horizonte(r)<=ahoraServidor()+5)throw 0;
+ plan=r;fallos=0;ultimoPintado="";
+ try{localStorage.setItem("rs24-plan",JSON.stringify({plan:plan,desfase:desfase}));}catch(e){}
+ pintar();programar();
+}
+function programar(){
+ if(temporizador)clearTimeout(temporizador);
+ if(!plan)return;
+ var quedan=(horizonte(plan)-ahoraServidor()-8)*1000;
+ temporizador=setTimeout(cargar,Math.max(15000,Math.min(quedan,240000)));
 }
 function extraer(t){
  var d;try{d=JSON.parse(t);}catch(x){var i=t.indexOf("{"),j=t.lastIndexOf("}");if(i<0||j<=i)throw 0;d=JSON.parse(t.slice(i,j+1));}
  if(d&&typeof d.contents==="string")return extraer(d.contents);
  if(d&&d.data&&typeof d.data.json==="string")return extraer(d.data.json.replace(/<[^>]*>/g,""));
- if(d&&d.data&&typeof d.data.html==="string")return extraer(d.data.html.replace(/<[^>]*>/g,""));
- d=normalizar(d);
- if(!d||!d.respuesta||!d.respuesta.actual)throw 0;
  return d;
 }
-function fuentes(){
- var fresca=base+"?_="+Date.now(),e=encodeURIComponent(fresca);
- return [
-  ["https://raw.githubusercontent.com/radikalsonoro/radikal-sonoro/ahora/ahora.json?_="+Date.now(),6000],
-  ["https://api.microlink.io?url="+e+"&meta=false&data.json.selector=body&data.json.type=text",15000],
-  ["https://r.jina.ai/"+base,15000],
-  ["https://api.allorigins.win/get?url="+e,15000],
-  ["https://api.allorigins.win/raw?url="+e,15000],
-  [fresca,6000]
- ];
+function viaJsonp(){
+ var fresca=base+"?t="+Date.now();
+ return jsonp("https://json2jsonp.com/?url="+encodeURIComponent(fresca));
 }
-var cargando=false,fallos=0;
+function viaFetch(url,ms){
+ return conTimeout(url,ms).then(function(r){return r.text();}).then(extraer);
+}
 function cargar(){
  if(cargando)return;cargando=true;
- var lista=fuentes(),i=0;
+ var fresca=base+"?t="+Date.now(),e=encodeURIComponent(fresca);
+ var vias=[
+  viaJsonp,
+  function(){return viaFetch("https://api.microlink.io?url="+e+"&meta=false&data.json.selector=body&data.json.type=text",15000);},
+  function(){return viaFetch("https://raw.githubusercontent.com/radikalsonoro/radikal-sonoro/ahora/ahora.json?t="+Date.now(),6000);},
+  function(){return viaFetch("https://api.allorigins.win/get?url="+e,15000);},
+  function(){return viaFetch("https://r.jina.ai/"+base,15000);}
+ ];
+ var i=0;
  function siguiente(){
-  if(i>=lista.length){cargando=false;fallos++;setTimeout(cargar,Math.min(60000,5000*fallos));return;}
-  var par=lista[i++];
-  conTimeout(par[0],par[1]).then(function(r){return r.text();}).then(function(t){
-   pintar(extraer(t));fallos=0;cargando=false;
-  }).catch(siguiente);
+  if(i>=vias.length){
+   cargando=false;fallos++;
+   if(temporizador)clearTimeout(temporizador);
+   temporizador=setTimeout(cargar,Math.min(60000,10000*fallos));
+   return;
+  }
+  vias[i++]().then(function(d){aceptar(d);cargando=false;}).catch(siguiente);
  }
  siguiente();
 }
-cargar();setInterval(cargar,30000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden)cargar();});
+try{
+ var guardado=JSON.parse(localStorage.getItem("rs24-plan")||"null");
+ if(guardado&&guardado.plan){plan=guardado.plan;desfase=guardado.desfase||0;}
+}catch(e){}
+if(plan&&horizonte(plan)>ahoraServidor()+30){pintar();programar();}
+else cargar();
+setInterval(pintar,5000);
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden)return;
+ pintar();
+ if(!plan||horizonte(plan)<=ahoraServidor()+30)cargar();
+});
 })();
 </script>
 <div class="rs24-btns"><a class="mp3" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=radikalsonororadio@gmail.com&amp;su=MP3%20para%20la%20radio%2024h%20de%20Radikal%20Sonoro&amp;body=Hola%2C%20somos%20%5Bbanda%5D.%20Os%20enviamos%202-3%20MP3%20y%20os%20damos%20permiso%20expreso%20para%20emitirlos%20en%20la%20radio%2024h%20de%20Radikal%20Sonoro." target="_blank" rel="noopener noreferrer">✉ ¡Mándanos tu MP3!</a><a class="news" href="https://radikalsonororadio.substack.com/subscribe" target="_blank" rel="noopener noreferrer">🔥 Newsletter gratis</a></div>
