@@ -1258,11 +1258,25 @@ header .tagline{margin:4px 220px 5px 0!important}
 </div>
 <script>
 (function(){
-var paises={"gallows":"Inglaterra","shreds":"Inglaterra","los fastidios":"Italia","talco":"Italia","coleman":"Italia","fleau":"Francia","reach ac":"Suecia","chroma":"Finlandia","gates open":"Finlandia","end of abyss":"Finlandia","cause a riot":"Finlandia","mustang 78":"Argentina","assert":"EE. UU.","rad skulls":"EE. UU.","death cassette":"Canadá","wronkids":"Suiza","the mistakes":"Inglaterra","the operators":"EE. UU.","juantxo skalari & la rude band":"España","palabras necias":"España","asinus":"España","alter atlas":"Argentina","cursed and calling":"Austria"};
-var espana=["juantxo skalari & la rude band","palabras necias","asinus","abismo","adgar","agobio","argion","avalanch","boikot","calathea","celtian","chicarela","dakidarria","delalma","doble esfera","durum","esqtm","flagrum","golpe de gracia","infernal seer","koltan","la perra blanco","leize","leo jimenez","nerium","neus ferri","noir fronterizo","puraposse","quantica","ramonets","reincidentes","reino de hades","saratoga","sujeto k","tassottis","the buzzos","the fox 196","the viboras","totem feral","txintxes","zenobia","radikal sonoro"];
+var paises={"gallows":"Inglaterra","shreds":"Inglaterra","los fastidios":"Italia","talco":"Italia","coleman":"Italia","fleau":"Francia","reach ac":"Suecia","chroma":"Finlandia","gates open":"Finlandia","end of abyss":"Finlandia","cause a riot":"Finlandia","mustang 78":"Argentina","assert":"EE. UU.","rad skulls":"EE. UU.","death cassette":"Canadá","wronkids":"Suiza","the mistakes":"Inglaterra","the operators":"EE. UU.","juantxo skalari & la rude band":"España","palabras necias":"España","asinus":"España","alter atlas":"Argentina","cursed and calling":"Austria","mujeres podridas":"EE. UU.","public acid":"EE. UU.","muro":"Colombia","vidro":"Suecia","intention":"Japón","golpe":"Italia","giufa":"Italia"};
+var espana=["juantxo skalari & la rude band","juantxo skalari","mango wood","smooth beans","palabras necias","asinus","abismo","adgar","agobio","argion","avalanch","boikot","calathea","celtian","chicarela","dakidarria","delalma","doble esfera","durum","esqtm","flagrum","golpe de gracia","infernal seer","koltan","la perra blanco","leize","leo jimenez","nerium","neus ferri","noir fronterizo","puraposse","quantica","ramonets","reincidentes","reino de hades","saratoga","sujeto k","tassottis","the buzzos","the fox 196","the viboras","totem feral","txintxes","zenobia","radikal sonoro"];
 espana.forEach(function(a){paises[a]="España";});
 function norm(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
-function pais(a){return paises[norm(a)]||"24/7 · Sin parar";}
+var paisesNorm={};Object.keys(paises).forEach(function(k){paisesNorm[norm(k)]=paises[k];});
+function pais(a){
+ var n=norm(a);if(!n)return "24/7 · Sin parar";
+ if(paisesNorm[n])return paisesNorm[n];
+ var sinFeat=n.split(/\b(?:feat|ft|featuring)\b/)[0].trim();
+ if(sinFeat&&sinFeat!==n&&paisesNorm[sinFeat])return paisesNorm[sinFeat];
+ var mejor="",mejorPais="";
+ Object.keys(paisesNorm).forEach(function(k){
+  if(k.length<3)return;
+  var dentro=(" "+n+" ").indexOf(" "+k+" ")>-1;
+  var prefijo=k.indexOf(n+" ")===0;
+  if((dentro||prefijo)&&k.length>mejor.length){mejor=k;mejorPais=paisesNorm[k];}
+ });
+ return mejorPais||"24/7 · Sin parar";
+}
 function conTimeout(url,ms){var c=("AbortController" in window)?new AbortController():null;var t=c?setTimeout(function(){c.abort();},ms):null;return fetch(url,{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r;}).catch(function(e){if(t)clearTimeout(t);throw e;});}
 var fotoCache={},fotoActual="",fotoBuscando="";try{fotoCache=JSON.parse(localStorage.getItem("rs24-fotos")||"{}");}catch(e){fotoCache={};}
 function ponerFoto(u,artista){fotoCache[norm(artista)]=u;try{localStorage.setItem("rs24-fotos",JSON.stringify(fotoCache));}catch(e){}var img=document.getElementById("rs24-foto");img.referrerPolicy="no-referrer";img.src=u;img.alt="Foto o portada de "+artista;}
