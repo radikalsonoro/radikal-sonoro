@@ -1,24 +1,32 @@
 [
   {
-    "titulo": "Jornada de Resistencia contra el Desalojo en La Casika: ocho bandas el 16 de enero",
-    "resumen": "Punk en Móstoles: el CSOA La Casika monta el sábado 16 de enero su Jornada de Resistencia contra el Desalojo. 12:00 charla «Okupa y Resiste» en defensa de los CSOA, 14:30 comedor vegano y 16:30 concierto puntual con Oferta Especial, Intoxikazión Mediátika, Caña y Media, Algún Día Seremos Punkis, Mörkt, Retractil, Kable y Poison Pussies. Espacio transfeminista en calle Montero 15. La Casika no se toca.",
-    "fecha": "2026-12-28",
+    "titulo": "Benito Kamelas reviven «Aquellas cosas que solíamos hacer» por sus 30 años",
+    "resumen": "Rock urbano desde València: Benito Kamelas estrenan nueva versión de «Aquellas cosas que solíamos hacer», himno de «Sin trampa ni cartón» (2005), para celebrar 30 años de carrera. Se suman Poncho K, Kosta y Alberto de Boikot, Fernando de Reincidentes, Bode y Pajarillo de Porretas, Agustín de Los de Marras, Lulu de Forraje, Aarón Romero de Linaje y Txema de Doxa. La gira de aniversario pasa por Madrid el 4 de junio de 2027 en La Riviera.",
+    "fecha": "2026-12-29",
     "fuente": "Radikal Sonoro",
-    "url": "https://www.instagram.com/p/DhfeHxWqfwJ/",
-    "categoria": "PUNK",
-    "video": "",
+    "url": "https://www.youtube.com/watch?v=aWrOcuWjdYg",
+    "categoria": "ROCK URBANO",
+    "video": "https://www.youtube.com/watch?v=aWrOcuWjdYg",
     "enlaces": [
       {
-        "texto": "Instagram La Casika",
-        "url": "https://www.instagram.com/lacasika.csoa/"
+        "texto": "Escuchar",
+        "url": "https://orcd.co/benitokamelas_aquellascosasquesoliamoshacer"
       },
       {
-        "texto": "Instagram Intoxikazión Mediátika",
-        "url": "https://www.instagram.com/intoxikazion_mediatika/"
+        "texto": "Videoclip",
+        "url": "https://www.youtube.com/watch?v=aWrOcuWjdYg"
+      },
+      {
+        "texto": "Entradas Madrid",
+        "url": "https://movingtickets.com/?subcategoria=BENITO%20KAMELAS"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/benitokamelasoficial/"
       }
     ],
-    "imagen": "images/cartel-jornada-casika-v135.svg",
-    "ciudad": "Móstoles"
+    "imagen": "https://i.ytimg.com/vi/aWrOcuWjdYg/maxresdefault.jpg",
+    "ciudad": "València"
   },
   {
     "titulo": "Mutiny! brindan por la amistad con «These Days»",
