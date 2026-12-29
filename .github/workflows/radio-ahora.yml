@@ -22,7 +22,11 @@ jobs:
 
       - name: Descargar datos de SonoCaster
         run: |
-          curl -fsSL --retry 3 "https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json" -o ahora.json.tmp
+          curl -fsSL --retry 3 \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" \
+            -H "Accept: application/json" \
+            -e "https://radikalsonoro.es/" \
+            "https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json" -o ahora.json.tmp
           python3 -c "import json; d=json.load(open('ahora.json.tmp')); assert d.get('respuesta', {}).get('actual'), 'JSON sin respuesta.actual'"
           mv ahora.json.tmp ahora.json
 
