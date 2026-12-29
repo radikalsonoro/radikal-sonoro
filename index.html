@@ -1247,7 +1247,7 @@ header .tagline{margin:4px 220px 5px 0!important}
 <div class="rs24-player">
 <div class="rs24-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="rs24-now"><div><p class="rs24-sonando">🔴 Sonando ahora</p><p class="rs24-artista" id="rs24-artista">Radikal Sonoro</p><p class="rs24-tema" id="rs24-tema">Radio 24 horas</p><span class="rs24-pais" id="rs24-pais">España</span></div>
-<div class="rs24-foto"><img id="rs24-foto" src="images/cartel-programa.svg" alt="Foto de la banda o portada del disco que suena" onerror="this.onerror=null;this.src='images/cartel-programa.svg'"></div></div>
+<div class="rs24-foto"><img id="rs24-foto" referrerpolicy="no-referrer" src="images/cartel-programa.svg" alt="Foto de la banda o portada del disco que suena" onerror="this.onerror=null;this.src='images/cartel-programa.svg'"></div></div>
 <p class="rs24-despues" id="rs24-despues">Después » cargando…</p>
 </div>
 <div class="rs24-player rs24-widget">
@@ -1263,19 +1263,36 @@ espana.forEach(function(a){paises[a]="España";});
 function norm(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
 function pais(a){return paises[norm(a)]||"24/7 · Sin parar";}
 function conTimeout(url,ms){var c=("AbortController" in window)?new AbortController():null;var t=c?setTimeout(function(){c.abort();},ms):null;return fetch(url,{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r;}).catch(function(e){if(t)clearTimeout(t);throw e;});}
-var fotoCache={},fotoActual="";
-function ponerFoto(u,artista){if(!u)return;fotoCache[norm(artista)]=u;var img=document.getElementById("rs24-foto");img.src=u;img.alt="Foto o portada de "+artista;}
+var fotoCache={},fotoActual="",fotoBuscando="";
+function ponerFoto(u,artista){fotoCache[norm(artista)]=u;var img=document.getElementById("rs24-foto");img.referrerPolicy="no-referrer";img.src=u;img.alt="Foto o portada de "+artista;}
 function mismoArtista(a,b){a=norm(a);b=norm(b);return a&&b&&(a===b||a.indexOf(b)>-1||b.indexOf(a)>-1);}
+function cargarFoto(u){return new Promise(function(resolve,reject){if(!u)return reject(0);var im=new Image();im.referrerPolicy="no-referrer";var t=setTimeout(function(){reject(0);},8000);im.onload=function(){clearTimeout(t);resolve(u);};im.onerror=function(){clearTimeout(t);reject(0);};im.src=u;});}
+function jsonp(url){return new Promise(function(resolve,reject){var cb="rs24cb"+Math.floor(Math.random()*1e9);var sc=document.createElement("script");var t=setTimeout(function(){limpiar();reject(0);},7000);function limpiar(){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}if(sc.parentNode)sc.parentNode.removeChild(sc);}window[cb]=function(d){limpiar();resolve(d);};sc.onerror=function(){limpiar();reject(0);};sc.src=url+(url.indexOf("?")>-1?"&":"?")+"callback="+cb;document.head.appendChild(sc);});}
+function fotoEnWeb(artista){var key=norm(artista),imgs=document.images;for(var i=0;i<imgs.length;i++){var im=imgs[i];if(im.id==="rs24-foto")continue;var alt=norm(im.alt||"");if(alt&&alt.indexOf(key)>-1&&im.src&&im.src.indexOf("cartel-programa")===-1)return im.src;}return "";}
 function foto(artista,tema,album){
- var key=norm(artista);if(!key||key===fotoActual)return;fotoActual=key;
- if(fotoCache[key]){ponerFoto(fotoCache[key],artista);return;}
- document.getElementById("rs24-foto").src="images/cartel-programa.svg";
+ var key=norm(artista);if(!key||key===fotoActual||key===fotoBuscando)return;fotoBuscando=key;
+ if(fotoCache[key]){fotoActual=key;fotoBuscando="";ponerFoto(fotoCache[key],artista);return;}
+ var enWeb=fotoEnWeb(artista);
  var q=encodeURIComponent(artista+" "+(album||tema||""));
  var qa=encodeURIComponent(artista);
- function itunes(entidad,consulta){return new Promise(function(resolve,reject){var cb="rs24cb"+Math.floor(Math.random()*1e9);var sc=document.createElement("script");var t=setTimeout(function(){limpiar();reject(0);},6000);function limpiar(){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}if(sc.parentNode)sc.parentNode.removeChild(sc);}window[cb]=function(d){limpiar();var hit=((d&&d.results)||[]).filter(function(x){return mismoArtista(x.artistName,artista)&&x.artworkUrl100;})[0];if(hit)resolve(hit.artworkUrl100.replace("100x100","600x600"));else reject(0);};sc.onerror=function(){limpiar();reject(0);};sc.src="https://itunes.apple.com/search?term="+consulta+"&entity="+entidad+"&limit=8&callback="+cb;document.head.appendChild(sc);});}
- function deezer(){return conTimeout("https://api.deezer.com/search?q="+q+"&limit=8",6000).then(function(r){return r.json();}).then(function(d){var hit=(d.data||[]).filter(function(x){return x.artist&&mismoArtista(x.artist.name,artista);})[0];if(!hit)throw 0;return (hit.album&&(hit.album.cover_xl||hit.album.cover_big))||hit.artist.picture_xl||hit.artist.picture_big;});}
- function deezerArtista(){return conTimeout("https://api.deezer.com/search/artist?q="+qa+"&limit=5",6000).then(function(r){return r.json();}).then(function(d){var hit=(d.data||[]).filter(function(x){return mismoArtista(x.name,artista);})[0];if(!hit||!(hit.picture_xl||hit.picture_big))throw 0;return hit.picture_xl||hit.picture_big;});}
- itunes("song",q).catch(function(){return itunes("album",q);}).catch(function(){return deezer();}).catch(function(){return itunes("album",qa);}).catch(function(){return deezerArtista();}).then(function(u){if(fotoActual===key)ponerFoto(u,artista);}).catch(function(){});
+ function itunes(entidad,consulta){return jsonp("https://itunes.apple.com/search?term="+consulta+"&entity="+entidad+"&media=music&country=ES&limit=8").then(function(d){var hit=((d&&d.results)||[]).filter(function(x){return mismoArtista(x.artistName,artista)&&x.artworkUrl100;})[0];if(!hit)throw 0;return hit.artworkUrl100.replace("100x100","600x600");});}
+ function deezer(){return jsonp("https://api.deezer.com/search?q="+q+"&limit=8&output=jsonp").then(function(d){var hit=(d.data||[]).filter(function(x){return x.artist&&mismoArtista(x.artist.name,artista);})[0];if(!hit)throw 0;return (hit.album&&(hit.album.cover_xl||hit.album.cover_big||hit.album.cover_medium))||hit.artist.picture_xl||hit.artist.picture_big;});}
+ function deezerArtista(){return jsonp("https://api.deezer.com/search/artist?q="+qa+"&limit=5&output=jsonp").then(function(d){var hit=(d.data||[]).filter(function(x){return mismoArtista(x.name,artista);})[0];if(!hit||!(hit.picture_xl||hit.picture_big||hit.picture_medium))throw 0;return hit.picture_xl||hit.picture_big||hit.picture_medium;});}
+ function wiki(lang){return conTimeout("https://"+lang+".wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&origin=*&pithumbsize=600&titles="+qa,6000).then(function(r){return r.json();}).then(function(d){var pages=(d.query&&d.query.pages)||{};for(var k in pages){if(pages[k].thumbnail&&pages[k].thumbnail.source)return pages[k].thumbnail.source;}throw 0;});}
+ var vias=[];
+ if(enWeb)vias.push(function(){return Promise.resolve(enWeb);});
+ vias.push(function(){return itunes("song",q);});
+ vias.push(function(){return deezer();});
+ vias.push(function(){return itunes("album",q);});
+ vias.push(function(){return deezerArtista();});
+ vias.push(function(){return itunes("album",qa);});
+ vias.push(function(){return wiki("es");});
+ vias.push(function(){return wiki("en");});
+ (function siguiente(i){
+   if(fotoBuscando!==key)return;
+   if(i>=vias.length){fotoBuscando="";fotoActual="";return;}
+   vias[i]().then(cargarFoto).then(function(u){if(fotoBuscando!==key)return;fotoBuscando="";fotoActual=key;ponerFoto(u,artista);}).catch(function(){siguiente(i+1);});
+ })(0);
 }
 function pintar(d){
  var r=d&&d.respuesta;if(!r||!r.actual)return false;
