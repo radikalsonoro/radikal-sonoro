@@ -1284,21 +1284,26 @@ function pintar(d){
  return true;
 }
 var base="https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json";
+function normalizar(d){
+ var r=d&&d.respuesta;if(!r||!r.actual||!r.cambio)return d;
+ var ahora=Date.now()/1000;
+ if(ahora<r.cambio)return d;
+ if(r.siguiente&&r.despues&&ahora<r.despues.cambio){r.actual=r.siguiente;r.siguiente=(r.despues&&r.despues.siguiente)||null;return d;}
+ var tercera=r.despues&&r.despues.siguiente;
+ if(tercera&&r.despues.cambio&&ahora<r.despues.cambio+(tercera.paso||tercera.duracion||0)){r.actual=tercera;r.siguiente=null;return d;}
+ return null;
+}
 function intentos(){
  var fresca=base+"?_="+Date.now(),e=encodeURIComponent(fresca);
  var urls=[
-  "https://api.codetabs.com/v1/proxy?quest="+e,
-  "https://api.allorigins.win/get?url="+e,
-  "https://api.allorigins.win/raw?url="+e,
-  "https://corsproxy.io/?url="+e,
-  "https://cors.isomorphic-git.org/"+fresca,
-  "https://test.cors.workers.dev/?"+fresca,
-  "https://proxy.corsfix.com/?"+fresca,
-  "https://cors.eu.org/"+fresca,
-  fresca
+  ["https://raw.githubusercontent.com/radikalsonoro/radikal-sonoro/ahora/ahora.json?_="+Date.now(),8000],
+  ["https://api.allorigins.win/get?url="+e,20000],
+  ["https://api.allorigins.win/raw?url="+e,20000],
+  [fresca,8000]
  ];
- return urls.map(function(u){return conTimeout(u,7000).then(function(r){return r.json();}).then(function(d){
+ return urls.map(function(par){return conTimeout(par[0],par[1]).then(function(r){return r.json();}).then(function(d){
    if(d&&typeof d.contents==="string")d=JSON.parse(d.contents);
+   d=normalizar(d);
    if(!d||!d.respuesta||!d.respuesta.actual)throw 0;
    return d;
  });});
