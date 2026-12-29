@@ -1577,6 +1577,25 @@ var texto=dias===0?'Hoy':dias===1?'Mañana':'El '+fecha;
 var s=b.querySelector('[data-banner-cuando]');if(s)s.textContent=sticker;
 var t=b.querySelector('[data-banner-texto]');if(t)t.textContent=texto;});})();
 </script>
+<style id="rs-cartel-mp3-css">
+main>#cartel-mp3{order:7!important}main>#noticias{order:8!important}main>#videos{order:9!important}main>#newsletter{order:10!important}main>#contacto{order:11!important}
+#cartel-mp3{grid-column:1/-1;width:100%;box-sizing:border-box;background:#0a0a0a;border:3px solid var(--yellow,#ffd400);border-radius:14px;padding:clamp(18px,3vw,32px);color:#fff;text-align:center}
+#cartel-mp3 h2{margin:0 0 8px;font:900 clamp(28px,4vw,46px)/1.02 var(--display,sans-serif);text-transform:uppercase}
+#cartel-mp3 h2 span{color:var(--yellow,#ffd400)}
+#cartel-mp3 p{margin:0 auto 18px;max-width:640px;color:#ddd;font-size:clamp(15px,1.6vw,18px);line-height:1.45}
+.cartel-mp3-imgs{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cartel-mp3-imgs img{width:min(400px,100%);height:auto;border:3px solid #fff;border-radius:10px}
+.cartel-mp3-btn{display:inline-flex;margin-top:20px;padding:14px 26px;background:var(--red,#d71920);color:#fff;border-radius:8px;font:900 16px/1 var(--display,sans-serif);letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+</style>
+<section id="cartel-mp3" aria-labelledby="cartel-mp3-title">
+<h2 id="cartel-mp3-title">Radio 24h: <span>¡mándanos tu MP3!</span></h2>
+<p>¿Tienes una banda punk, hardcore, ska o metal? Envíanos 2-3 temas con tu permiso y suena en la radio 24h de Radikal Sonoro. ¡Hazlo tú mismo!</p>
+<div class="cartel-mp3-imgs">
+<img src="images/cartel-mp3-radio24h-es.svg" alt="Cartel Radio 24h Radikal Sonoro: ¿tienes una banda? ¡Mándanos tu MP3!" loading="lazy">
+<img src="images/cartel-mp3-radio24h-en.svg" alt="Radikal Sonoro 24h Radio poster: got a band? Send us your MP3!" loading="lazy">
+</div>
+<a class="cartel-mp3-btn" href="mailto:radikalsonororadio@gmail.com?subject=MP3%20para%20la%20radio%2024h%20de%20Radikal%20Sonoro">✉ Enviar mi MP3</a>
+</section>
 <section id="noticias"><div class="section-head"><h2>Últimas noticias</h2></div><div id="news-status" role="status" aria-live="polite" style="display:none"></div><ul class="list" id="news-list"></ul>
 <p class="archive-entry"><a href="archivo-noticias.html">VER TODAS LAS NOTICIAS ↗</a></p></section>
 <section id="lanzamientos" aria-labelledby="lanzamientos-title">
