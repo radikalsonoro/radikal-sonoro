@@ -1203,7 +1203,7 @@ header .tagline{margin:4px 220px 5px 0!important}
 <style id="rs24-css">
 #programa-radio .radio-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
 .rs24{position:relative;background:#e8e2d4;background-image:radial-gradient(#0003 1px,transparent 1.4px);background-size:14px 14px;color:#111;border:3px solid #080808;box-shadow:7px 7px 0 var(--yellow,#ffd400);padding:18px;box-sizing:border-box;overflow:hidden;text-align:center}
-.rs24 .tape{position:absolute;width:90px;height:24px;background:#d8c690cc;transform:rotate(-4deg);top:6px;left:38%}
+.rs24 .tape{pointer-events:none;position:absolute;width:90px;height:24px;background:#d8c690cc;transform:rotate(-4deg);top:6px;left:38%}
 .rs24-stickers{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 12px}
 .rs24-stickers span{font:900 clamp(15px,2.6vw,24px)/1 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;padding:9px 14px;border:2px solid #080808;transform:rotate(-1.5deg)}
 .rs24-stickers .live{background:#d71920;color:#fff}.rs24-stickers .h247{background:#080808;color:#ffd400;transform:rotate(1deg)}.rs24-stickers .diy{background:#fff;color:#d71920}
@@ -1230,8 +1230,8 @@ header .tagline{margin:4px 220px 5px 0!important}
 .rs24-play small{display:block;color:#ffd400;font:700 14px/1.3 var(--sans,system-ui,sans-serif);text-transform:none;margin-top:6px}
 .rs24-despues{background:#fff;color:#111;margin-top:14px;padding:12px;font:900 clamp(15px,2.6vw,20px)/1.25 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;transform:rotate(-.5deg);border:2px solid #080808}
 .rs24-despues b{color:#d71920}
-.rs24-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
-.rs24-btns a{font:900 16px/1 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;text-decoration:none;padding:14px 18px;border:3px solid #080808}
+.rs24-btns{position:relative;z-index:5;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.rs24-btns a{cursor:pointer;pointer-events:auto;font:900 16px/1 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;text-decoration:none;padding:14px 18px;border:3px solid #080808}
 .rs24-btns .mp3{background:#ffd400;color:#111;transform:rotate(-1deg)}.rs24-btns .news{background:#fff;color:#111}
 #programa-radio .radio-grid{grid-template-areas:"rs24 agora" "rs24 mp3";grid-template-rows:auto 1fr}
 #programa-radio #radio-24h{grid-area:rs24}
@@ -1324,7 +1324,7 @@ cargar();setInterval(cargar,15000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)cargar();});
 })();
 </script>
-<div class="rs24-btns"><a class="mp3" href="#cartel-mp3">¡Mándanos tu MP3!</a><a class="news" href="https://radikalsonororadio.substack.com" target="_blank" rel="noopener">Newsletter gratis</a></div>
+<div class="rs24-btns"><a class="mp3" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=radikalsonororadio@gmail.com&amp;su=MP3%20para%20la%20radio%2024h%20de%20Radikal%20Sonoro&amp;body=Hola%2C%20somos%20%5Bbanda%5D.%20Os%20enviamos%202-3%20MP3%20y%20os%20damos%20permiso%20expreso%20para%20emitirlos%20en%20la%20radio%2024h%20de%20Radikal%20Sonoro." target="_blank" rel="noopener noreferrer">✉ ¡Mándanos tu MP3!</a><a class="news" href="https://radikalsonororadio.substack.com/subscribe" target="_blank" rel="noopener noreferrer">🔥 Newsletter gratis</a></div>
 </div><div class="radio-card" id="agora"><span class="agora-live-sticker">📻 La casa del programa</span><h3>Ágora Sol Radio · En directo</h3><p>La casa del programa, en directo.</p><audio controls preload="none" src="https://cervera.eldialdigital.com:23141/stream">Tu navegador no admite el reproductor de audio.</audio><a class="agora-live-btn" href="https://www.agorasolradio.org/directo/" target="_blank" rel="noopener">▶ Ágora Sol en directo</a></div>
 <style id="rs-cartel-mp3-css">
 main>#noticias{order:8!important}main>#videos{order:9!important}main>#newsletter{order:10!important}main>#contacto{order:11!important}
@@ -1343,7 +1343,7 @@ main>#noticias{order:8!important}main>#videos{order:9!important}main>#newsletter
 <img src="images/cartel-mp3-radio24h-es.svg" alt="Cartel Radio 24h Radikal Sonoro: ¿tienes una banda? ¡Mándanos tu MP3!" loading="lazy">
 <img src="images/cartel-mp3-radio24h-en.svg" alt="Radikal Sonoro 24h Radio poster: got a band? Send us your MP3!" loading="lazy">
 </div>
-<a class="cartel-mp3-btn" href="mailto:radikalsonororadio@gmail.com?subject=MP3%20para%20la%20radio%2024h%20de%20Radikal%20Sonoro">✉ Enviar mi MP3</a>
+<a class="cartel-mp3-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=radikalsonororadio@gmail.com&amp;su=MP3%20para%20la%20radio%2024h%20de%20Radikal%20Sonoro&amp;body=Hola%2C%20somos%20%5Bbanda%5D.%20Os%20enviamos%202-3%20MP3%20y%20os%20damos%20permiso%20expreso%20para%20emitirlos%20en%20la%20radio%2024h%20de%20Radikal%20Sonoro." target="_blank" rel="noopener noreferrer">✉ Enviar mi MP3</a>
 </section>
 </div>
 <span id="spotify"></span>
