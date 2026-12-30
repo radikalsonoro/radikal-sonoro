@@ -1120,6 +1120,9 @@ header .tagline{margin:4px 220px 5px 0!important}
 #videos .band-links a,#news-list .news-actions a,#lanzamientos .launch-card .launch-send{padding:8px 11px!important;border:2px solid #080808!important;border-radius:0!important;background:#111!important;color:#fff!important;font:900 11px var(--mono)!important;text-transform:uppercase;text-decoration:none!important;box-shadow:3px 3px #000}
 #videos .band-links a:first-child,#news-list .news-actions a:first-child,#lanzamientos .launch-card .launch-send:first-of-type{background:#d7192d!important}
 @media(max-width:700px){#videos .band-play,#news-list .nvf-play{width:56px!important;height:56px!important;font-size:22px!important}}
+/* v184 verificacion: fachadas Spotify/Instagram visibles, no colapsan */
+#news-list .news-video.spotify-embed{aspect-ratio:16/9!important}
+#news-list .news-video.spotify-embed .news-video-facade,#news-list .news-video.ig .news-video-facade{min-height:220px!important;height:100%!important}
 </style></head>
 <body id="inicio">
 <div class="topline"></div>
@@ -1393,7 +1396,7 @@ function foto(artista,tema,album){
  })(0);
 }
 var base="https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json";
-var plan=null,desfase=0,cargando=false,fallos=0,temporizador=null,ultimoPintado="";
+var plan=null,desfase=0,cargando=false,fallos=0,temporizador=null,ultimoPintado="",ultimoCargar=0;
 function ahoraServidor(){return Date.now()/1000+desfase;}
 function segmentos(r){
  /* SonoCaster: el fin del tema actual va fuera de "respuesta" (cambio exterior,
@@ -1416,8 +1419,9 @@ function pintar(){
  while(i<segs.length&&t>=segs[i].hasta)i++;
  if(i>=segs.length)return false;
  var actual=segs[i].item,siguiente=null;
- for(var j=i+1;j<segs.length;j++){if(esMusica(segs[j].item)){siguiente=segs[j].item;break;}}
+ for(var j=i+1;j<segs.length;j++){if(esMusica(segs[j].item)&&!(norm(segs[j].item.artista)===norm(actual.artista)&&norm(segs[j].item.titulo)===norm(actual.titulo))){siguiente=segs[j].item;break;}}
  if(!siguiente&&plan.proxima&&plan.proxima.artista)siguiente=plan.proxima;
+ if(!siguiente&&Date.now()-ultimoCargar>30000&&typeof cargar==="function")cargar();
  var clave=(actual.artista||"")+"|"+(actual.titulo||"")+"|"+(siguiente?siguiente.artista:"");
  if(clave===ultimoPintado)return true;
  ultimoPintado=clave;
@@ -1454,7 +1458,7 @@ function programar(){
  if(temporizador)clearTimeout(temporizador);
  if(!plan)return;
  var quedan=(horizonte(plan)-ahoraServidor()-8)*1000;
- temporizador=setTimeout(cargar,Math.max(15000,Math.min(quedan,90000)));
+ temporizador=setTimeout(cargar,Math.max(15000,Math.min(quedan,30000)));
 }
 function extraer(t){
  var d;try{d=JSON.parse(t);}catch(x){var i=t.indexOf("{"),j=t.lastIndexOf("}");if(i<0||j<=i)throw 0;d=JSON.parse(t.slice(i,j+1));}
@@ -1470,7 +1474,7 @@ function viaFetch(url,ms){
  return conTimeout(url,ms).then(function(r){return r.text();}).then(extraer);
 }
 function cargar(){
- if(cargando)return;cargando=true;
+ if(cargando)return;cargando=true;ultimoCargar=Date.now();
  var fresca=base+"?t="+Date.now(),e=encodeURIComponent(fresca);
  var vias=[
   function(){return viaFetch(fresca,8000);},
