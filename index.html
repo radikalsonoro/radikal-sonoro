@@ -1283,6 +1283,9 @@ header .tagline{margin:4px 220px 5px 0!important}
 .rs24-player{border-top:3px solid #080808}
 .rs24-widget{border-top:none}
 .rs24-directo{background:transparent;border:none;color:#ffd400;padding:0;text-align:left}
+/* v182: linea roja fina, spots con logo */
+.rs24{border-top:3px solid #d71920}
+.rs24-foto img.logo-casa{object-fit:contain;background:#fff}
 .rs24-cinta{margin-top:4px}
 .rs24-sub{color:#ddd;font:700 clamp(15px,2.6vw,19px)/1.3 var(--sans,system-ui,sans-serif);margin:10px 0 0}
 .rs24-player{background:#f3ead8;color:#111;border:3px solid #080808;border-top:12px solid #d71920}
@@ -1342,7 +1345,7 @@ function pais(a){
 }
 function conTimeout(url,ms){var c=("AbortController" in window)?new AbortController():null;var t=c?setTimeout(function(){c.abort();},ms):null;return fetch(url,{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r;}).catch(function(e){if(t)clearTimeout(t);throw e;});}
 var fotoCache={},fotoActual="",fotoBuscando="";try{fotoCache=JSON.parse(localStorage.getItem("rs24-fotos")||"{}");}catch(e){fotoCache={};}
-function ponerFoto(u,artista){fotoCache[norm(artista)]=u;try{localStorage.setItem("rs24-fotos",JSON.stringify(fotoCache));}catch(e){}var img=document.getElementById("rs24-foto");img.referrerPolicy="no-referrer";img.src=u;img.alt="Foto o portada de "+artista;}
+function ponerFoto(u,artista){document.getElementById("rs24-foto").classList.remove("logo-casa");fotoCache[norm(artista)]=u;try{localStorage.setItem("rs24-fotos",JSON.stringify(fotoCache));}catch(e){}var img=document.getElementById("rs24-foto");img.referrerPolicy="no-referrer";img.src=u;img.alt="Foto o portada de "+artista;}
 function mismoArtista(a,b){a=norm(a);b=norm(b);return a&&b&&(a===b||a.indexOf(b)>-1||b.indexOf(a)>-1);}
 function cargarFoto(u){return new Promise(function(resolve,reject){if(!u)return reject(0);var im=new Image();im.referrerPolicy="no-referrer";var t=setTimeout(function(){reject(0);},8000);im.onload=function(){clearTimeout(t);resolve(u);};im.onerror=function(){clearTimeout(t);reject(0);};im.src=u;});}
 function jsonp(url){return new Promise(function(resolve,reject){var cb="rs24cb"+Math.floor(Math.random()*1e9);var sc=document.createElement("script");var t=setTimeout(function(){limpiar();reject(0);},7000);function limpiar(){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}if(sc.parentNode)sc.parentNode.removeChild(sc);}window[cb]=function(d){limpiar();resolve(d);};sc.onerror=function(){limpiar();reject(0);};sc.src=url+(url.indexOf("?")>-1?"&":"?")+"callback="+cb;document.head.appendChild(sc);});}
@@ -1410,6 +1413,7 @@ function pintar(){
   document.getElementById("rs24-artista").textContent="Radikal Sonoro";
   document.getElementById("rs24-tema").textContent="Spot de la casa";
   document.getElementById("rs24-pais").textContent="España";
+  var _lg=document.getElementById("rs24-logo"),_im=document.getElementById("rs24-foto");if(_lg&&_lg.src)_im.src=_lg.src;_im.alt="Logo de Radikal Sonoro";_im.classList.add("logo-casa");fotoActual="__spot__";fotoBuscando="";
  }
  document.getElementById("rs24-despues").textContent=siguiente?("Después \u00bb "+siguiente.artista+" \u00b7 \u00ab"+(siguiente.titulo||"")+"\u00bb \u00b7 "+pais(siguiente.artista)):"Después \u00bb Radikal Sonoro 24/7";
  return true;
