@@ -1334,9 +1334,9 @@ header .tagline{margin:4px 220px 5px 0!important}
 <p class="rs24-sub">Sin algoritmo. ¡Se acabó el silencio!</p>
 <div class="rs24-player">
 <div class="rs24-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="rs24-now"><div><p class="rs24-sonando"><span class="rs24-live-dot" aria-hidden="true">🔴</span>Sonando ahora</p><p class="rs24-artista" id="rs24-artista">RadikalRadioWeb</p><p class="rs24-tema" id="rs24-tema">Radio 24 horas</p><span class="rs24-pais" id="rs24-pais">24/7 · Sin parar</span></div>
+<div class="rs24-now"><div><p class="rs24-sonando"><span class="rs24-live-dot" aria-hidden="true">🔴</span>Sonando ahora</p><p class="rs24-artista" id="rs24-artista">RadikalRadioWeb</p><p class="rs24-tema" id="rs24-tema">Radio 24 horas</p><span class="rs24-meta-stickers"><span class="rs24-genero-sticker" id="rs24-genero">Punk · Ska · Hardcore · Metal</span><span class="rs24-pais" id="rs24-pais">24/7 · Sin parar</span></span></div>
 <div class="rs24-foto"><img id="rs24-foto" referrerpolicy="no-referrer" src="images/cartel-programa.svg" alt="Foto de la banda o portada del disco que suena" onerror="this.onerror=null;this.src='images/cartel-programa.svg'" decoding="async"></div></div>
-<p class="rs24-despues" id="rs24-despues">Después » cargando…</p>
+<p class="rs24-despues" id="rs24-despues"><span id="rs24-despues-texto">Después » cargando…</span> <span class="rs24-genero-sticker rs24-genero-siguiente" id="rs24-despues-genero" hidden></span> <span class="rs24-pais-sticker" id="rs24-despues-pais" hidden></span></p>
 <div class="rs24-widget">
 <p class="rs24-play-label"><span class="rs24-play-icon" aria-hidden="true">▶</span>Dale al play y escucha</p>
 <style id="rs24-movil-v192">
@@ -1535,6 +1535,47 @@ function pais(a){
  });
  return mejorPais||"24/7 · Sin parar";
 }
+
+/* v193: sticker de estilo de cada banda, actual y siguiente.
+   Primero el genero ya publicado en su tarjeta de la web; despues
+   diccionario de bandas de la radio. Sin inventar: si no consta, se oculta. */
+var generosRadio={"asinus":"PUNK","abismo":"METAL","adgar":"HEAVY METAL","alter atlas":"METAL","argion":"POWER METAL","assert":"HARDCORE PUNK","anikos":"PUNK","boikot":"PUNK ROCK / SKA","calathea":"METAL","cause a riot":"HARDCORE PUNK","celtian":"FOLK METAL","chroma":"METAL","coleman":"PUNK ROCK","death cassette":"HARDCORE PUNK","delalma":"METAL","doble esfera":"METAL","durum":"METAL / ALTERNATIVA","end of abyss":"METAL","flagrum":"METAL","golpe":"HARDCORE PUNK","golpe de gracia":"PUNK ROCK","herba":"SCREAMO / EMOVIOLENCE","intention":"HARDCORE","juantxo skalari & la rude band":"SKA / REGGAE","juantxo skalari":"SKA / REGGAE","koltan":"PUNK ROCK","la perra blanco":"GARAGE ROCK","leize":"HARD ROCK","leo jimenez":"METAL","mango wood":"SKA / REGGAE","mujeres podridas":"HARDCORE PUNK","muro":"HARDCORE PUNK","neus ferri":"ROCK","noir fronterizo":"ROCK","public acid":"HARDCORE PUNK","puraposse":"PUNK","quantica":"METAL","rad skulls":"PUNK ROCK","ramonets":"PUNK ROCK","reincidentes":"PUNK ROCK","reino de hades":"HEAVY METAL","reversed chakra":"METAL","robert polson project":"ROCK","saratoga":"HEAVY METAL","shreds":"PUNK","smooth beans":"SKA / ROCKSTEADY","sujeto k":"PUNK ROCK / SKA","tassottis":"OI! / STREET PUNK","the buzzos":"ROCK","the mistakes":"PUNK ROCK","the viboras":"PUNK ROCK","totem feral":"METAL","vidro":"HARDCORE PUNK","wronkids":"PUNK ROCK","x-wrays":"GARAGE PUNK / SURF","x wrays":"GARAGE PUNK / SURF","zenobia":"POWER METAL","black notes":"HARD ROCK","el son de la chama":"SKA","rotura":"SKA PUNK","regent death":"DEATH METAL","seznaus":"PUNK","marsteel":"HEAVY METAL","litost":"BLACK METAL","acid gras":"PUNK","yhwh":"METAL","doble fuerza":"PUNK ROCK","physicalist":"HARDCORE PUNK","la denree":"PUNK ROCK","desastre":"PUNK ROCK","reprise":"PUNK ROCK / HARD ROCK","nerium":"HARDCORE NEO-CRUST","attaque 77":"PUNK ROCK","hongo":"CRUST","betume":"PUNK ROCK OI","non servium":"OI! / STREET PUNK","krime":"HARDCORE PUNK","los kultura":"METAL PUNK","benito kamelas":"ROCK URBANO"};
+var generosWeb=null;
+function generoDeTarjetas(){
+ generosWeb={};
+ document.querySelectorAll("#videos .band-card").forEach(function(c){
+  var h=c.querySelector("h3"),g=c.querySelector(".band-genre");
+  if(h&&g&&g.textContent.trim())generosWeb[norm(h.textContent)]=g.textContent.trim().toUpperCase();
+ });
+ document.querySelectorAll("#lanzamientos .launch-card").forEach(function(c){
+  var h=c.querySelector("h3"),g=c.querySelector(".launch-genre-sticker")||c.querySelector(".small");
+  if(h&&g&&g.textContent.trim()&&!generosWeb[norm(h.textContent)])generosWeb[norm(h.textContent)]=g.textContent.split("\u00b7")[0].trim().toUpperCase();
+ });
+}
+function genero(a){
+ var n=norm(a);if(!n)return "";
+ if(!generosWeb)generoDeTarjetas();
+ if(generosWeb[n])return generosWeb[n];
+ var sinFeat=n.split(/\b(?:feat|ft|featuring)\b/)[0].trim();
+ if(sinFeat&&generosWeb[sinFeat])return generosWeb[sinFeat];
+ if(generosRadio[n])return generosRadio[n];
+ if(sinFeat&&generosRadio[sinFeat])return generosRadio[sinFeat];
+ var mejor="",mejorGenero="";
+ [generosWeb,generosRadio].forEach(function(mapa){
+  Object.keys(mapa).forEach(function(k){
+   if(k.length<3)return;
+   var dentro=(" "+n+" ").indexOf(" "+k+" ")>-1;
+   var prefijo=k.indexOf(n+" ")===0;
+   if((dentro||prefijo)&&k.length>mejor.length){mejor=k;mejorGenero=mapa[k];}
+  });
+ });
+ return mejorGenero;
+}
+function ponerGenero(id,artista){
+ var el=document.getElementById(id);if(!el)return;
+ var g=genero(artista);
+ el.textContent=g;el.hidden=!g;
+}
 function conTimeout(url,ms){var c=("AbortController" in window)?new AbortController():null;var t=c?setTimeout(function(){c.abort();},ms):null;return fetch(url,{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r;}).catch(function(e){if(t)clearTimeout(t);throw e;});}
 var fotoCache={},fotoActual="",fotoBuscando="";try{fotoCache=JSON.parse(localStorage.getItem("rs24-fotos")||"{}");}catch(e){fotoCache={};}
 function ponerFoto(u,artista){document.getElementById("rs24-foto").classList.remove("logo-casa");fotoCache[norm(artista)]=u;try{localStorage.setItem("rs24-fotos",JSON.stringify(fotoCache));}catch(e){}var img=document.getElementById("rs24-foto");img.referrerPolicy="no-referrer";img.src=u;img.alt="Foto o portada de "+artista;}
@@ -1600,15 +1641,18 @@ function pintar(){
  if(esMusica(actual)){
   document.getElementById("rs24-artista").textContent=actual.artista;
   document.getElementById("rs24-tema").textContent="\u00ab"+(actual.titulo||"")+"\u00bb";
-  document.getElementById("rs24-pais").textContent=pais(actual.artista);
+  document.getElementById("rs24-pais").textContent=pais(actual.artista);ponerGenero("rs24-genero",actual.artista);
   foto(actual.artista,actual.titulo,actual.album);
  }else{
   document.getElementById("rs24-artista").textContent="Radikal Sonoro";
   document.getElementById("rs24-tema").textContent="Spot de la casa";
-  document.getElementById("rs24-pais").textContent="España";
+  document.getElementById("rs24-pais").textContent="España";var _g=document.getElementById("rs24-genero");if(_g){_g.textContent="SPOT";_g.hidden=false;}
   var _lg=document.getElementById("rs24-logo"),_im=document.getElementById("rs24-foto");if(_lg&&_lg.src)_im.src=_lg.src;_im.alt="Logo de Radikal Sonoro";_im.classList.add("logo-casa");fotoActual="__spot__";fotoBuscando="";
  }
- document.getElementById("rs24-despues").textContent=siguiente?("Después \u00bb "+siguiente.artista+" \u00b7 \u00ab"+(siguiente.titulo||"")+"\u00bb \u00b7 "+pais(siguiente.artista)):"Después \u00bb Radikal Sonoro 24/7";
+ var _dt=document.getElementById("rs24-despues-texto"),_dp=document.getElementById("rs24-despues-pais");
+  if(_dt)_dt.textContent=siguiente?("Después \u00bb "+siguiente.artista+" \u00b7 \u00ab"+(siguiente.titulo||"")+"\u00bb"):"Después \u00bb Radikal Sonoro 24/7";
+  ponerGenero("rs24-despues-genero",siguiente?siguiente.artista:"");
+  if(_dp){var _paisSig=siguiente?pais(siguiente.artista):"";_dp.textContent=_paisSig;_dp.hidden=!_paisSig||_paisSig==="24/7 · Sin parar";}
  return true;
 }
 function aceptar(d){
@@ -3476,4 +3520,44 @@ main:has(#banda-del-mes.rs-revealed) #banda-del-mes-franja{display:none!importan
  .panel-acciones a,.panel-acciones button,.launch-send{min-height:44px;display:inline-flex;align-items:center}
 }
 </style>
+
+<style id="rs-genero-banda-v193">
+/* v193 30/12/2026: sticker de estilo en cada banda.
+   Radio: genero junto al pais, en flujo y con wrap, sin tapar el pais.
+   Tarjetas: Lanzamientos pasa su genero a sticker; Noticias/Bandas Libres
+   ya lo llevan y solo se hace mas legible. */
+.rs24-meta-stickers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.rs24-genero-sticker{display:inline-block;background:#d71920;color:#fff;border:3px solid #111;border-radius:4px;box-shadow:3px 3px 0 #ffd400;padding:7px 11px 6px;font:900 15px/1.15 var(--display,Anton,Impact,sans-serif);letter-spacing:.04em;text-transform:uppercase;transform:rotate(-1.5deg)}
+.rs24-genero-sticker[hidden],.rs24-pais-sticker[hidden]{display:none!important}
+.rs24-meta-stickers .rs24-pais{display:inline-block;background:#ffd400!important;color:#111!important;border:3px solid #111;border-radius:4px;box-shadow:3px 3px 0 #111;padding:7px 11px 6px!important;margin-top:0!important;font:900 15px/1.15 var(--display,Anton,Impact,sans-serif)!important;letter-spacing:.04em;text-transform:uppercase;transform:rotate(1deg)}
+.rs24-despues{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rs24-genero-siguiente{font-size:14px;padding:6px 10px 5px}
+.rs24-pais-sticker{display:inline-block;background:#ffd400;color:#111;border:3px solid #111;border-radius:4px;box-shadow:3px 3px 0 #111;padding:6px 10px 5px;font:900 14px/1.15 var(--display,Anton,Impact,sans-serif);letter-spacing:.04em;text-transform:uppercase;transform:rotate(1deg)}
+#lanzamientos .launch-genre-sticker{position:absolute;left:10px;bottom:10px;z-index:4;pointer-events:none;background:#d71920;color:#fff;border:2px solid #080808;box-shadow:3px 3px #ffd400;padding:6px 9px;font:900 12px/1.25 var(--mono,monospace);letter-spacing:.05em;text-transform:uppercase;transform:rotate(-1.5deg);max-width:calc(100% - 20px)}
+#videos .band-genre{font-size:13px!important;line-height:1.25!important;max-width:calc(100% - 20px)}
+#news-list .news-tag{font-size:12px!important;line-height:1.3!important}
+#conciertos .concert-style-sticker{font-size:11px!important;line-height:1.25!important}
+@media(max-width:760px){
+ .rs24-genero-sticker,.rs24-meta-stickers .rs24-pais{font-size:14px;padding:7px 10px 6px}
+ .rs24-genero-siguiente,.rs24-pais-sticker{font-size:13px}
+ #lanzamientos .launch-genre-sticker,#videos .band-genre{font-size:12px!important}
+}
+</style>
+<script id="rs-genero-banda-v193-js">
+/* Lanzamientos: el genero vivia en texto .small; pasa a sticker sobre la
+   portada, abajo a la izquierda. El pais sigue arriba, sin taparse. */
+(function(){
+ document.querySelectorAll("#lanzamientos .launch-card").forEach(function(c){
+  if(c.querySelector(".launch-genre-sticker"))return;
+  var small=c.querySelector(".small");if(!small)return;
+  var genero=(small.textContent||"").split("\u00b7")[0].trim();
+  if(!genero)return;
+  var st=document.createElement("span");
+  st.className="launch-genre-sticker";st.textContent=genero.toUpperCase();
+  var cover=c.querySelector(".launch-cover");
+  if(cover){cover.style.position="relative";cover.appendChild(st);}
+  else c.appendChild(st);
+ });
+})();
+</script>
 </body></html>
