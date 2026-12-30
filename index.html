@@ -1339,7 +1339,8 @@ header .tagline{margin:4px 220px 5px 0!important}
 <p class="rs24-despues" id="rs24-despues"><span id="rs24-despues-texto">Después » cargando…</span> <span class="rs24-genero-sticker rs24-genero-siguiente" id="rs24-despues-genero" hidden></span> <span class="rs24-pais-sticker" id="rs24-despues-pais" hidden></span></p>
 <div class="rs24-widget">
 <p class="rs24-play-label"><span class="rs24-play-icon" aria-hidden="true">▶</span>Dale al play y escucha</p>
-<div data-radio="radikalsonoro" data-tipo="tarjeta" data-estilo="compacta" data-titulo="RadikalRadioWeb 24 horas en vivo"></div>
+<div data-radio="radikalsonoro" data-tipo="tarjeta" data-estilo="neon" data-titulo="RadikalRadioWeb 24 horas en vivo"></div>
+<div id="rs24-barra" data-radio="radikalsonoro" data-tipo="barra" data-estilo="delgada" data-titulo="RadikalRadioWeb 24 horas en vivo" aria-label="RadikalRadioWeb, barra fija de escucha"></div>
 <script src="https://sonocaster.com/recursos/widget.js" async></script>
 <noscript><p><a href="https://sonocaster.com/radikalsonoro/" target="_blank" rel="noopener" style="color:#ffd400;font-weight:900">▶ Escuchar RadikalRadioWeb 24h</a></p></noscript>
 <script>
@@ -3396,6 +3397,65 @@ main:has(#banda-del-mes.rs-revealed) #banda-del-mes-franja{display:none!importan
   var cover=c.querySelector(".launch-cover");
   if(cover){cover.style.position="relative";cover.appendChild(st);}
   else c.appendChild(st);
+ });
+})();
+</script>
+<style id="rs-neon-barra-v195">
+/* v195 30/12/2026: tarjeta neon + barra fija abajo (data-tipo="barra").
+   La barra va siempre visible; el contenido y los flotantes suben para
+   que no tape nada en movil. */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#rs24-barra{position:fixed;left:0;right:0;bottom:0;z-index:8000;background:#080808;border-top:3px solid #d71920;box-shadow:0 -4px 0 #ffd400;padding:0 0 env(safe-area-inset-bottom,0px);box-sizing:border-box}
+#rs24-barra iframe{display:block;width:100%!important;max-width:100%;margin:0 auto;border:0}
+#back-to-top{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+#vuelta-popup{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+#rs-cookies{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:700px){
+ #back-to-top{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+ #vuelta-popup{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+ #rs-cookies{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+}
+</style>
+<script id="rs-neon-barra-v195-js">
+/* v195: sin duplicar audio. Hay dos reproductores SonoCaster (tarjeta
+   neon y barra fija) pero solo puede sonar uno: al tocar uno, el otro
+   se recarga y queda parado. Un solo script widget.js para ambos. */
+(function(){
+ var barra=document.getElementById("rs24-barra");
+ if(barra&&barra.parentNode!==document.body)document.body.appendChild(barra);
+ function esRadio(x){
+  if(!x||x.tagName!=="IFRAME")return false;
+  var s=x.src||"";
+  return s.indexOf("sonocaster.com")>-1||x.hasAttribute("data-radio-tarjeta")||!!x.closest(".rs24-widget,#rs24-barra");
+ }
+ function prepara(x){
+  if(!esRadio(x)||x.dataset.rs195)return;
+  x.dataset.rs195="1";
+  x.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
+  if(!x.title)x.title="Reproductor RadikalRadioWeb 24 horas en vivo";
+ }
+ function todos(){return Array.prototype.filter.call(document.querySelectorAll("iframe"),esRadio);}
+ function paraOtros(activo){
+  todos().forEach(function(x){
+   if(x===activo||!x.src||x.src==="about:blank")return;
+   var s=x.src;x.src=s;
+  });
+ }
+ document.querySelectorAll("iframe").forEach(prepara);
+ if("MutationObserver" in window)new MutationObserver(function(m){
+  m.forEach(function(n){n.addedNodes.forEach(function(x){
+   if(x.tagName==="IFRAME")prepara(x);
+   else if(x.querySelectorAll)x.querySelectorAll("iframe").forEach(prepara);
+  });});
+ }).observe(document.body,{childList:true,subtree:true});
+ var ultimo=0;
+ window.addEventListener("blur",function(){
+  var a=document.activeElement;
+  if(!esRadio(a))return;
+  var ahora=Date.now();
+  if(ahora-ultimo<600)return;
+  ultimo=ahora;
+  paraOtros(a);
  });
 })();
 </script>
