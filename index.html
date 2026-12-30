@@ -1344,7 +1344,7 @@ header .tagline{margin:4px 220px 5px 0!important}
 </div>
 <script>
 (function(){
-var paises={"gallows":"Inglaterra","shreds":"Inglaterra","los fastidios":"Italia","talco":"Italia","coleman":"Italia","fleau":"Francia","reach ac":"Suecia","chroma":"Finlandia","gates open":"Finlandia","end of abyss":"Finlandia","cause a riot":"Finlandia","mustang 78":"Argentina","assert":"EE. UU.","rad skulls":"EE. UU.","death cassette":"Canadá","wronkids":"Suiza","the mistakes":"Inglaterra","the operators":"EE. UU.","juantxo skalari & la rude band":"España","palabras necias":"España","asinus":"España","alter atlas":"Argentina","cursed and calling":"Austria","mujeres podridas":"EE. UU.","public acid":"EE. UU.","muro":"Colombia","vidro":"Suecia","intention":"Japón","golpe":"Italia","giufa":"Italia","x-wrays":"Francia","x wrays":"Francia","robert polson project":"Argentina"};
+var paises={"gallows":"Inglaterra","shreds":"Inglaterra","los fastidios":"Italia","talco":"Italia","coleman":"Italia","fleau":"Francia","reach ac":"Suecia","chroma":"Finlandia","gates open":"Finlandia","end of abyss":"Finlandia","cause a riot":"Finlandia","mustang 78":"Argentina","assert":"EE. UU.","rad skulls":"EE. UU.","death cassette":"Canadá","wronkids":"Suiza","the mistakes":"Inglaterra","the operators":"EE. UU.","juantxo skalari & la rude band":"España","palabras necias":"España","asinus":"España","alter atlas":"Argentina","cursed and calling":"Austria","mujeres podridas":"EE. UU.","public acid":"EE. UU.","muro":"Colombia","vidro":"Suecia","intention":"Japón","golpe":"Italia","giufa":"Italia","x-wrays":"Francia","x wrays":"Francia","robert polson project":"Argentina","la denree":"Francia","physicalist":"Canadá"};
 var espana=["juantxo skalari & la rude band","juantxo skalari","mango wood","smooth beans","palabras necias","asinus","abismo","adgar","agobio","argion","avalanch","boikot","calathea","celtian","chicarela","dakidarria","delalma","doble esfera","durum","esqtm","flagrum","golpe de gracia","infernal seer","koltan","la perra blanco","leize","leo jimenez","litost","seznaus","black notes","herba","rotura","el son de la chama","cadaver de cabra","regent death","nerium","neus ferri","noir fronterizo","puraposse","quantica","ramonets","reincidentes","reino de hades","saratoga","sujeto k","tassottis","the buzzos","the fox 196","the viboras","totem feral","txintxes","zenobia","radikal sonoro"];
 espana.forEach(function(a){paises[a]="España";});
 function norm(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
@@ -1421,7 +1421,7 @@ function pintar(){
  var actual=segs[i].item,siguiente=null;
  for(var j=i+1;j<segs.length;j++){if(esMusica(segs[j].item)&&!(norm(segs[j].item.artista)===norm(actual.artista)&&norm(segs[j].item.titulo)===norm(actual.titulo))){siguiente=segs[j].item;break;}}
  if(!siguiente&&plan.proxima&&plan.proxima.artista)siguiente=plan.proxima;
- if(!siguiente&&Date.now()-ultimoCargar>30000&&typeof cargar==="function")cargar();
+ if((!siguiente||i>=segs.length-1)&&Date.now()-ultimoCargar>10000&&typeof cargar==="function")cargar();
  var clave=(actual.artista||"")+"|"+(actual.titulo||"")+"|"+(siguiente?siguiente.artista:"");
  if(clave===ultimoPintado)return true;
  ultimoPintado=clave;
@@ -1458,7 +1458,7 @@ function programar(){
  if(temporizador)clearTimeout(temporizador);
  if(!plan)return;
  var quedan=(horizonte(plan)-ahoraServidor()-8)*1000;
- temporizador=setTimeout(cargar,Math.max(15000,Math.min(quedan,30000)));
+ temporizador=setTimeout(cargar,Math.max(8000,Math.min(quedan,20000)));
 }
 function extraer(t){
  var d;try{d=JSON.parse(t);}catch(x){var i=t.indexOf("{"),j=t.lastIndexOf("}");if(i<0||j<=i)throw 0;d=JSON.parse(t.slice(i,j+1));}
@@ -1477,19 +1477,19 @@ function cargar(){
  if(cargando)return;cargando=true;ultimoCargar=Date.now();
  var fresca=base+"?t="+Date.now(),e=encodeURIComponent(fresca);
  var vias=[
-  function(){return viaFetch(fresca,8000);},
+  function(){return viaFetch(fresca,4000);},
   viaJsonp,
-  function(){return viaFetch("https://api.microlink.io?url="+e+"&meta=false&data.json.selector=body&data.json.type=text",15000);},
+  function(){return viaFetch("https://api.microlink.io?url="+e+"&meta=false&data.json.selector=body&data.json.type=text",8000);},
   function(){return viaFetch("https://raw.githubusercontent.com/radikalsonoro/radikal-sonoro/ahora/ahora.json?t="+Date.now(),6000);},
-  function(){return viaFetch("https://api.allorigins.win/get?url="+e,15000);},
-  function(){return viaFetch("https://r.jina.ai/"+base,15000);}
+  function(){return viaFetch("https://api.allorigins.win/get?url="+e,8000);},
+  function(){return viaFetch("https://r.jina.ai/"+base,8000);}
  ];
  var i=0;
  function siguiente(){
   if(i>=vias.length){
    cargando=false;fallos++;
    if(temporizador)clearTimeout(temporizador);
-   temporizador=setTimeout(cargar,Math.min(60000,10000*fallos));
+   temporizador=setTimeout(cargar,Math.min(30000,5000*fallos));
    return;
   }
   vias[i++]().then(function(d){aceptar(d);cargando=false;}).catch(siguiente);
@@ -1502,11 +1502,11 @@ try{
 }catch(e){}
 if(plan&&horizonte(plan)>ahoraServidor()+30){pintar();programar();}
 else cargar();
-setInterval(pintar,5000);
+setInterval(pintar,1000);
 document.addEventListener("visibilitychange",function(){
  if(document.hidden)return;
  pintar();
- if(!plan||horizonte(plan)<=ahoraServidor()+30)cargar();
+ if(!plan||horizonte(plan)<=ahoraServidor()+30||Date.now()-ultimoCargar>15000)cargar();
 });
 })();
 </script>
