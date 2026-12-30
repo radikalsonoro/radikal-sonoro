@@ -1370,7 +1370,7 @@ var fotoCache={},fotoActual="",fotoBuscando="";try{fotoCache=JSON.parse(localSto
 function ponerFoto(u,artista){document.getElementById("rs24-foto").classList.remove("logo-casa");fotoCache[norm(artista)]=u;try{localStorage.setItem("rs24-fotos",JSON.stringify(fotoCache));}catch(e){}var img=document.getElementById("rs24-foto");img.referrerPolicy="no-referrer";img.src=u;img.alt="Foto o portada de "+artista;}
 function mismoArtista(a,b){a=norm(a);b=norm(b);return a&&b&&(a===b||a.indexOf(b)>-1||b.indexOf(a)>-1);}
 function cargarFoto(u){return new Promise(function(resolve,reject){if(!u)return reject(0);var im=new Image();im.referrerPolicy="no-referrer";var t=setTimeout(function(){reject(0);},8000);im.onload=function(){clearTimeout(t);resolve(u);};im.onerror=function(){clearTimeout(t);reject(0);};im.src=u;});}
-function jsonp(url){return new Promise(function(resolve,reject){var cb="rs24cb"+Math.floor(Math.random()*1e9);var sc=document.createElement("script");var t=setTimeout(function(){limpiar();reject(0);},7000);function limpiar(){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}if(sc.parentNode)sc.parentNode.removeChild(sc);}window[cb]=function(d){limpiar();resolve(d);};sc.onerror=function(){limpiar();reject(0);};sc.src=url+(url.indexOf("?")>-1?"&":"?")+"callback="+cb;document.head.appendChild(sc);});}
+function jsonp(url,ms){return new Promise(function(resolve,reject){var cb="rs24cb"+Math.floor(Math.random()*1e9);var sc=document.createElement("script");var t=setTimeout(function(){limpiar();reject(0);},ms||7000);function limpiar(){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}if(sc.parentNode)sc.parentNode.removeChild(sc);}window[cb]=function(d){limpiar();resolve(d);};sc.onerror=function(){limpiar();reject(0);};sc.src=url+(url.indexOf("?")>-1?"&":"?")+"callback="+cb+"&_="+Date.now();document.head.appendChild(sc);});}
 function fotoEnWeb(artista){var key=norm(artista),imgs=document.images;for(var i=0;i<imgs.length;i++){var im=imgs[i];if(im.id==="rs24-foto")continue;var alt=norm(im.alt||"");if(alt&&alt.indexOf(key)>-1&&im.src&&im.src.indexOf("cartel-programa")===-1)return im.src;}return "";}
 function foto(artista,tema,album){
  var key=norm(artista);if(!key||key===fotoActual||key===fotoBuscando)return;fotoBuscando=key;
@@ -1398,7 +1398,7 @@ function foto(artista,tema,album){
  })(0);
 }
 var base="https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json";
-var plan=null,desfase=0,cargando=false,fallos=0,temporizador=null,ultimoPintado="",ultimoCargar=0;
+var plan=null,desfase=0,cargando=false,fallos=0,temporizador=null,ultimoPintado="",ultimoCargar=0,viaOk=-1,refrescoPendiente=false;/* v191 sync inmediato */
 function ahoraServidor(){return Date.now()/1000+desfase;}
 function segmentos(r){
  /* SonoCaster: el fin del tema actual va fuera de "respuesta" (cambio exterior,
@@ -1423,7 +1423,7 @@ function pintar(){
  var actual=segs[i].item,siguiente=null;
  for(var j=i+1;j<segs.length;j++){if(esMusica(segs[j].item)&&!(norm(segs[j].item.artista)===norm(actual.artista)&&norm(segs[j].item.titulo)===norm(actual.titulo))){siguiente=segs[j].item;break;}}
  if(!siguiente&&plan.proxima&&plan.proxima.artista)siguiente=plan.proxima;
- if((!siguiente||i>=segs.length-1)&&Date.now()-ultimoCargar>10000&&typeof cargar==="function")cargar();
+ if(typeof cargar==="function"&&Date.now()-ultimoCargar>8000&&(!siguiente||i>=segs.length-1||segs[i].hasta-t<20))cargar(true);
  var clave=(actual.artista||"")+"|"+(actual.titulo||"")+"|"+(siguiente?siguiente.artista:"");
  if(clave===ultimoPintado)return true;
  ultimoPintado=clave;
@@ -1445,12 +1445,13 @@ function aceptar(d){
  var r=d&&d.respuesta?d.respuesta:d;
  if(!r||!r.actual||!r.cambio)throw 0;
  var servidor=r.servidor||d.calculada||0;
- /* Respuesta vieja de un proxy (cacheada): su hora de calculo queda muy por
-    detras del reloj del visitante; se descarta y se prueba la siguiente via,
-    en vez de pintar un tema que ya no suena. */
- if(servidor&&Math.abs(servidor-Date.now()/1000)>180)throw 0;
- desfase=servidor?servidor-Date.now()/1000:0;
- r._finActual=d.cambio||(servidor&&r.actual&&r.actual.quedan?servidor+r.actual.quedan:0)||r.cambio;
+ /* v191: los cortes (cambio) son horas absolutas. Si un proxy devuelve una
+    respuesta cacheada, su "calculada" es vieja y usarla como desfase
+    retrasaba "Sonando ahora" decenas de segundos. Solo se corrige un
+    desfase pequeno de reloj; el resto se ignora y manda la hora real. */
+ var dif=servidor?servidor-Date.now()/1000:0;
+ desfase=(dif>=-10&&dif<=10)?dif:0;
+ r._finActual=d.cambio||(r.actual&&r.actual.quedan?(Math.abs(dif)<=10?servidor:Date.now()/1000)+r.actual.quedan:0)||r.cambio;
  if(horizonte(r)<=ahoraServidor()+5)throw 0;
  plan=r;fallos=0;ultimoPintado="";
  try{localStorage.setItem("rs24-plan",JSON.stringify({plan:plan,desfase:desfase}));}catch(e){}
@@ -1460,7 +1461,8 @@ function programar(){
  if(temporizador)clearTimeout(temporizador);
  if(!plan)return;
  var quedan=(horizonte(plan)-ahoraServidor()-8)*1000;
- temporizador=setTimeout(cargar,Math.max(8000,Math.min(quedan,20000)));
+ /* v191: recarga corta (5-12s) sin saturar: en rutina va una sola via */
+ temporizador=setTimeout(function(){cargar(false);},Math.max(5000,Math.min(quedan,12000)));
 }
 function extraer(t){
  var d;try{d=JSON.parse(t);}catch(x){var i=t.indexOf("{"),j=t.lastIndexOf("}");if(i<0||j<=i)throw 0;d=JSON.parse(t.slice(i,j+1));}
@@ -1468,47 +1470,87 @@ function extraer(t){
  if(d&&d.data&&typeof d.data.json==="string")return extraer(d.data.json.replace(/<[^>]*>/g,""));
  return d;
 }
-function viaJsonp(){
- var fresca=base+"?t="+Date.now();
- return jsonp("https://json2jsonp.com/?url="+encodeURIComponent(fresca));
-}
 function viaFetch(url,ms){
  return conTimeout(url,ms).then(function(r){return r.text();}).then(extraer);
 }
-function cargar(){
- if(cargando)return;cargando=true;ultimoCargar=Date.now();
+function cargar(forzar){
+ if(cargando){if(forzar)refrescoPendiente=true;return;}
+ cargando=true;ultimoCargar=Date.now();
  var fresca=base+"?t="+Date.now(),e=encodeURIComponent(fresca);
+ /* cache no-store en fetch (conTimeout) y t unico en cada via, tambien JSONP */
  var vias=[
-  function(){return viaFetch(fresca,4000);},
-  viaJsonp,
-  function(){return viaFetch("https://api.microlink.io?url="+e+"&meta=false&data.json.selector=body&data.json.type=text",8000);},
-  function(){return viaFetch("https://raw.githubusercontent.com/radikalsonoro/radikal-sonoro/ahora/ahora.json?t="+Date.now(),6000);},
-  function(){return viaFetch("https://api.allorigins.win/get?url="+e,8000);},
-  function(){return viaFetch("https://r.jina.ai/"+base,8000);}
+  function(){return viaFetch(fresca,2500);},
+  function(){return jsonp("https://json2jsonp.com/?url="+encodeURIComponent(base+"?t="+Date.now()),4000);},
+  function(){return viaFetch("https://api.microlink.io?url="+e+"&meta=false&data.json.selector=body&data.json.type=text",5000);},
+  function(){return viaFetch("https://raw.githubusercontent.com/radikalsonoro/radikal-sonoro/ahora/ahora.json?t="+Date.now(),4000);},
+  function(){return viaFetch("https://api.allorigins.win/get?url="+e,5000);},
+  function(){return viaFetch("https://r.jina.ai/"+fresca,5000);}
  ];
- var i=0;
- function siguiente(){
-  if(i>=vias.length){
-   cargando=false;fallos++;
-   if(temporizador)clearTimeout(temporizador);
-   temporizador=setTimeout(cargar,Math.min(30000,5000*fallos));
-   return;
-  }
-  vias[i++]().then(function(d){aceptar(d);cargando=false;}).catch(siguiente);
+ var orden=vias.map(function(_,i){return i;});
+ if(viaOk>=0){orden.splice(orden.indexOf(viaOk),1);orden.unshift(viaOk);}
+ var hecho=false;
+ function exito(idx,d){
+  if(hecho)return;
+  try{aceptar(d);}catch(x){return false;}
+  hecho=true;viaOk=idx;cargando=false;
+  if(refrescoPendiente){refrescoPendiente=false;cargar(true);}
+  return true;
  }
- siguiente();
+ function fracasoTotal(){
+  if(hecho)return;hecho=true;cargando=false;fallos++;
+  if(temporizador)clearTimeout(temporizador);
+  temporizador=setTimeout(function(){cargar(false);},Math.min(20000,4000*fallos));
+ }
+ if(forzar){
+  /* Refresco inmediato (play/visibilidad/transicion): 3 vias en paralelo,
+     gana la primera valida; antes iban en serie y sumaban decenas de s. */
+  var grupos=[orden.slice(0,3),orden.slice(3)],g=0;
+  (function grupo(){
+   if(hecho)return;
+   if(g>=grupos.length){fracasoTotal();return;}
+   var quedan=grupos[g++].length;
+   if(!quedan){grupo();return;}
+   grupos[g-1].forEach(function(idx){
+    vias[idx]().then(function(d){if(!exito(idx,d)&&--quedan===0)grupo();})
+              .catch(function(){if(--quedan===0)grupo();});
+   });
+  })();
+ }else{
+  var i=0;
+  (function siguiente(){
+   if(hecho)return;
+   if(i>=orden.length){fracasoTotal();return;}
+   var idx=orden[i++];
+   vias[idx]().then(function(d){if(!exito(idx,d))siguiente();}).catch(siguiente);
+  })();
+ }
+}
+function refrescar(){
+ pintar();
+ if(Date.now()-ultimoCargar>2000)cargar(true);else refrescoPendiente=true;
 }
 try{
  var guardado=JSON.parse(localStorage.getItem("rs24-plan")||"null");
- if(guardado&&guardado.plan){plan=guardado.plan;desfase=guardado.desfase||0;}
+ if(guardado&&guardado.plan){plan=guardado.plan;var dg=guardado.desfase||0;desfase=(dg>=-10&&dg<=10)?dg:0;}
 }catch(e){}
-if(plan&&horizonte(plan)>ahoraServidor()+30){pintar();programar();}
-else cargar();
-setInterval(pintar,1000);
-document.addEventListener("visibilitychange",function(){
- if(document.hidden)return;
- pintar();
- if(!plan||horizonte(plan)<=ahoraServidor()+30||Date.now()-ultimoCargar>15000)cargar();
+if(plan&&horizonte(plan)>ahoraServidor())pintar();
+cargar(true);
+setInterval(pintar,500);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)refrescar();});
+window.addEventListener("pageshow",refrescar);
+window.addEventListener("focus",refrescar);
+window.addEventListener("online",refrescar);
+document.addEventListener("play",refrescar,true);
+var widget=document.querySelector(".rs24-widget");
+if(widget){
+ widget.addEventListener("pointerdown",refrescar,true);
+ widget.addEventListener("click",refrescar,true);
+}
+/* El play del widget puede vivir en un iframe: el clic no llega aqui,
+   pero la ventana pierde el foco y el iframe queda como activo. */
+window.addEventListener("blur",function(){
+ var a=document.activeElement;
+ if(a&&widget&&widget.contains(a))refrescar();
 });
 })();
 </script>
