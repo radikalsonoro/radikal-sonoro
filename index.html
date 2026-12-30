@@ -1328,7 +1328,7 @@ header .tagline{margin:4px 220px 5px 0!important}
 <div class="rs24-stickers"><span class="live"><span class="rs24-live-dot" aria-hidden="true">🔴</span>En directo 24h</span><span class="prueba">En periodo de prueba</span><span class="h247">24/7 · Sin parar</span><span class="diy">¡Hazlo tú mismo!</span></div>
 </div><img class="rs24-logo" id="rs24-logo" alt="Logo de Radikal Sonoro" width="150" height="150"></div>
 <script>(function(){var l=document.querySelector("header .logo img"),d=document.getElementById("rs24-logo");if(l&&d)d.src=l.src;})();</script>
-<p class="rs24-generos">Punk · Hardcore · Ska · Metal</p>
+<div class="rs24-generos-stickers" aria-label="Punk, ska, hardcore y metal"><span class="g-punk">Punk</span><span class="g-ska">Ska</span><span class="g-hardcore">Hardcore</span><span class="g-metal">Metal</span></div>
 <p class="rs24-sub">Sin algoritmo. ¡Se acabó el silencio!</p>
 <div class="rs24-player">
 <div class="rs24-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -3285,5 +3285,15 @@ header .tagline{font-size:12px!important;margin-right:230px!important}
 .rs24-stickers{align-items:center!important}
 .rs24-stickers .prueba{display:inline-block!important;background:#ffd400!important;color:#111111!important;border:3px solid #111111!important;border-radius:4px!important;padding:7px 12px 6px!important;font-size:17px!important;font-weight:900!important;line-height:1.15!important;letter-spacing:.03em!important;text-transform:uppercase!important;transform:rotate(-2deg)!important;box-shadow:4px 4px 0 #d71920!important;white-space:normal!important;opacity:1!important}
 @media(max-width:760px){.rs24-stickers .prueba{font-size:16px!important;padding:7px 11px 6px!important}}
+</style>
+<style id="rs-generos-sticker-v188">
+/* v188 30/12/2026: Punk Ska Hardcore Metal como stickers legibles, sin saturar */
+.rs24-generos-stickers{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;align-items:center;margin:10px 0 12px}
+.rs24-generos-stickers span{display:inline-block;font-family:var(--display,Anton,Impact,sans-serif);font-size:17px;font-weight:900;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;padding:7px 12px 6px;border:3px solid #111;border-radius:4px;box-shadow:3px 3px 0 #111;opacity:1}
+.rs24-generos-stickers .g-punk{background:#d71920;color:#fff;transform:rotate(-1.5deg)}
+.rs24-generos-stickers .g-ska{background:#ffd400;color:#111;transform:rotate(1.5deg)}
+.rs24-generos-stickers .g-hardcore{background:#111;color:#fff;box-shadow:3px 3px 0 #d71920;transform:rotate(-1deg)}
+.rs24-generos-stickers .g-metal{background:#fff;color:#111;transform:rotate(1deg)}
+@media(max-width:760px){.rs24-generos-stickers{gap:7px}.rs24-generos-stickers span{font-size:16px;padding:7px 11px 6px}}
 </style>
 </body></html>
