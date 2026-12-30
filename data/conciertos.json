@@ -167,6 +167,18 @@
     "fecha_publicacion": "2026-12-29"
   },
   {
+    "fecha": "2027-01-09",
+    "hora": "22:00",
+    "evento": "Konato",
+    "artistas": "Konato",
+    "sala": "Barracudas Rock Bar",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://barracudasrockbar.com/event/konato-3/",
+    "cartel": "https://barracudasrockbar.com/wp-content/uploads/KONATO.jpg",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
     "fecha": "2027-01-14",
     "hora": "21:00",
     "evento": "Amon Ra Madre + engendro a dúo — «La tiranía del rock»",
@@ -220,6 +232,30 @@
   },
   {
     "fecha": "2027-01-16",
+    "hora": "19:00",
+    "evento": "Gusa",
+    "artistas": "Gusa",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradium.com/events/gusa",
+    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/53e7bfe395f808e9785dacaeac55706d72209262/event_m_WhatsApp_Image_2026-12-22_at_20.25.11.jpeg?v=1797971442",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
+    "fecha": "2027-01-16",
+    "hora": "20:30",
+    "evento": "Reprise + Titular Mads",
+    "artistas": "Reprise + Titular Mads",
+    "sala": "Sala Starving",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradium.com/events/reprise-titular-mads-sala-starving-16-enero-2027",
+    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/05a649713d440ef9e1b0bcfc04975f8c0ed1fa05/event_m_CARTEL.jpeg?v=1796899170",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
+    "fecha": "2027-01-16",
     "hora": "22:00",
     "evento": "DOXA — presentación de «Entropía»",
     "artistas": "DOXA",
@@ -233,6 +269,18 @@
     "precio": "Puertas 21:00 · 12€ anticipada / 15€ taquilla"
   },
   {
+    "fecha": "2027-01-17",
+    "hora": "12:30",
+    "evento": "Monstruo Final + BouBous + MalaBrava",
+    "artistas": "Monstruo Final + BouBous + MalaBrava",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradium.com/events/colera-primate-monstruo-final-boubous-malabrava",
+    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/1a6575323fc991eff22687a82b689be2173b8914/event_m_1000299019.jpg?v=1797539907",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
     "fecha": "2027-01-19",
     "hora": "17:00",
     "evento": "Rhapsody of Fire + Serious Black + Sumasq + Aeon Gods + Rock Out",
@@ -244,6 +292,18 @@
     "cartel": "https://www.madnesslive.es/6152-home_default/comprar-entrada-rhapsody-of-fire-serious-black-sumasq-aeon-gods-rock-out-madrid.jpg",
     "fecha_publicacion": "2026-12-03",
     "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2027-01-19",
+    "hora": "20:00",
+    "evento": "Dynamite Shakers",
+    "artistas": "Dynamite Shakers",
+    "sala": "Sala El Sol",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://salaelsol.com/eventos/dynamite-shakers/",
+    "cartel": "https://salaelsol.com/wp-content/uploads/2026/11/DYNAMITE-SHAKERS-en-Madrid.jpeg",
+    "fecha_publicacion": "2026-12-30"
   },
   {
     "fecha": "2027-01-22",
@@ -335,6 +395,18 @@
     "precio": "12€ · anticipadas 10€ en Potencial Hardcore"
   },
   {
+    "fecha": "2027-01-23",
+    "hora": "21:00",
+    "evento": "Disgob + Hydra + Flagellum",
+    "artistas": "Disgob + Hydra + Flagellum",
+    "sala": "Barracudas Rock Bar",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://barracudasrockbar.com/event/disgob-hydra-flagellum/",
+    "cartel": "https://barracudasrockbar.com/wp-content/uploads/DISGOB-HYDRA-FLAGELLUM.jpg",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
     "fecha": "2027-01-24",
     "hora": "19:00",
     "evento": "U.D.O. + Striker",
@@ -385,6 +457,18 @@
     "fecha_publicacion": "2026-12-29",
     "prioridad_radikal": true,
     "precio": "Puertas 21:00 · 12€ anticipada / 15€ taquilla · entradas en Logiticket"
+  },
+  {
+    "fecha": "2027-01-30",
+    "hora": "20:00",
+    "evento": "Ktulu — 30 aniversario «Confrontación»",
+    "artistas": "Ktulu",
+    "sala": "Sala Nazca",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.ticketmaster.es/event/ktulu-entradas/1960241368",
+    "cartel": "https://www.ktulu.es/wp-content/uploads/2026/12/938366546_1213093401240481_4776516458177323709_n-710x1024.jpeg",
+    "fecha_publicacion": "2026-12-30"
   },
   {
     "fecha": "2027-01-30",
@@ -488,6 +572,18 @@
     "promotor": "Madness Live"
   },
   {
+    "fecha": "2027-02-06",
+    "hora": "19:45",
+    "evento": "Streamer + Löanshark",
+    "artistas": "Streamer + Löanshark",
+    "sala": "Barracudas Rock Bar",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradium.com/events/streamer-loanshark-en-madrid-madrid",
+    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/10fa26fd364a3408df5e9b91aec647ecacd0108a/event_m_Madrid_a3.jpg?v=1797681745",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
     "fecha": "2027-02-10",
     "hora": "17:30",
     "evento": "Amorphis + Insomnium + Unto Others",
@@ -528,6 +624,18 @@
   },
   {
     "fecha": "2027-02-13",
+    "hora": "19:00",
+    "evento": "Mezcla Metal Fest: Lethargus + South Gate + Karku",
+    "artistas": "Lethargus + South Gate + Karku",
+    "sala": "Sala Uni",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradium.com/events/lethargus-south-gate-y-karku-sala-uni",
+    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/0aca8c5ee7b74be0a9d58a08cc2c34a24e2526fd/event_m_IMG-20261109-WA0003.jpg?v=1795127597",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
+    "fecha": "2027-02-13",
     "hora": "20:00",
     "evento": "Hamlet — Gira 35 Aniversario, «El Inferno» íntegro + invitados especiales",
     "artistas": "Hamlet",
@@ -564,6 +672,30 @@
     "fecha_publicacion": "2026-12-13"
   },
   {
+    "fecha": "2027-02-20",
+    "hora": "",
+    "evento": "Lagwagon",
+    "artistas": "Lagwagon",
+    "sala": "Sala Lab / Wagon",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.hfmncrew.cat/es/tickets/lagwagon-20-02-2027-madrid/",
+    "cartel": "https://tickets.hfmncrew.com/phpThumb/phpThumb.php?src=%2Fupload%2Fusrs%2F02013%2Fweb%2Flagwagon_musikaze_99fd.jpg&w=1024&hash=351a52ebe6dfca1034c4e0a266b02597",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
+    "fecha": "2027-02-20",
+    "hora": "12:30",
+    "evento": "Los Suble + Ruido del Malo",
+    "artistas": "Los Suble + Ruido del Malo",
+    "sala": "La Trinchera",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradium.com/events/los-suble-ruido-del-malo",
+    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/a0cecef1aa6d07fed6b083074f32813476b3ffad/event_m_Cartel_Suble_y_Ruido_del_Malo.jpeg?v=1798028061",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
     "fecha": "2027-02-24",
     "hora": "",
     "evento": "Spanish Love Songs + Terrible Idea Co.",
@@ -575,6 +707,18 @@
     "cartel": "https://media.entrees.es/80993ff625094135c2dc2e2e3ceb4a5a.jpg?q=50c5d57e3f0442342265f0b1776e4ffd",
     "fecha_publicacion": "2026-12-13",
     "prioridad_radikal": true
+  },
+  {
+    "fecha": "2027-02-25",
+    "hora": "",
+    "evento": "Samiam + Fragile",
+    "artistas": "Samiam + Fragile",
+    "sala": "Sala Nazca",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "http://www.musikaze.com/es/musica/promotoras/concierto.php?cod=4469&crt=133368",
+    "cartel": "http://www.musikaze.com/phpThumb/phpThumb.php?src=%2Fupload%2Fusrs%2Fa%2Fprd_004469%2F%2Fconciertos%2Fsamian_musikaze_b67a.jpg&w=250&h=159&hash=2e5daadd616ead70d957bb1f157ee132",
+    "fecha_publicacion": "2026-12-30"
   },
   {
     "fecha": "2027-02-26",
@@ -600,6 +744,18 @@
     "url": "https://www.themetalcircus.com/giras/the-halo-effect-gira-espana-2027/",
     "cartel": "https://www.resurrectionfest.es/wp-content/uploads/2026/04/d9dfff82-b26d-ca14-409b-b2db4e6df553.jpg",
     "fecha_publicacion": "2026-12-13"
+  },
+  {
+    "fecha": "2027-03-06",
+    "hora": "21:30",
+    "evento": "Terminal Violence + Radity",
+    "artistas": "Terminal Violence + Radity",
+    "sala": "Barracudas Rock Bar",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://entradium.com/events/terminal-violence-radity-en-madrid-thrash-brotherhood-tour-2027",
+    "cartel": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/c2e4e667683746b852ebe05785f735372fb19188/event_m_WhatsApp_Image_2026-11-11_at_11.05.27.jpeg?v=1794422387",
+    "fecha_publicacion": "2026-12-30"
   },
   {
     "fecha": "2027-03-11",
