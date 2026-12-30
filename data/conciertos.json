@@ -746,6 +746,18 @@
     "fecha_publicacion": "2026-12-13"
   },
   {
+    "fecha": "2027-03-05",
+    "hora": "",
+    "evento": "Melrose Avenue + Arankai + Call Me Amour",
+    "artistas": "Melrose Avenue + Arankai + Call Me Amour",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.resurrectionfest.es/route/melrose-avenue-tour-2027/",
+    "cartel": "https://www.resurrectionfest.es/wp-content/uploads/2026/06/RR27-Melrose-Avenue-Post-1080x1350-1-819x1024.jpg",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
     "fecha": "2027-03-06",
     "hora": "21:30",
     "evento": "Terminal Violence + Radity",
@@ -912,6 +924,18 @@
     "promotor": "Madness Live"
   },
   {
+    "fecha": "2027-04-12",
+    "hora": "",
+    "evento": "Megadeth + Black Label Society + Testament",
+    "artistas": "Megadeth + Black Label Society + Testament",
+    "sala": "Movistar Arena",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.resurrectionfest.es/route/megadeth-tour-2027/",
+    "cartel": "https://www.resurrectionfest.es/wp-content/uploads/2026/07/RR27-Megadeth-Post-1080x1350px-819x1024.jpg",
+    "fecha_publicacion": "2026-12-30"
+  },
+  {
     "fecha": "2027-04-14",
     "hora": "",
     "evento": "Ministry + Die Krupps — gira de despedida",
@@ -1008,6 +1032,18 @@
     "cartel": "https://www.madnesslive.es/6295-home_default/comprar-entrada-hippotraktor-cobra-the-impaler-madrid.jpg",
     "fecha_publicacion": "2026-12-03",
     "promotor": "Madness Live"
+  },
+  {
+    "fecha": "2027-05-11",
+    "hora": "18:30",
+    "evento": "Carach Angren + Ex Deo + Ignea",
+    "artistas": "Carach Angren + Ex Deo + Ignea",
+    "sala": "Revi Live",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "url": "https://www.madnesslive.es/es/conciertos-en-madrid/2122-comprar-entrada-carach-angren-ex-deo-ignea-madrid.html",
+    "cartel": "https://www.madnesslive.es/6457-large_default/comprar-entrada-carach-angren-ex-deo-ignea-madrid.jpg",
+    "fecha_publicacion": "2026-12-30"
   },
   {
     "fecha": "2027-05-17",
