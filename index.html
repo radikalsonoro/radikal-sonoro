@@ -1339,9 +1339,179 @@ header .tagline{margin:4px 220px 5px 0!important}
 <p class="rs24-despues" id="rs24-despues">Después » cargando…</p>
 <div class="rs24-widget">
 <p class="rs24-play-label"><span class="rs24-play-icon" aria-hidden="true">▶</span>Dale al play y escucha</p>
+<style id="rs24-movil-v192">
+.rs24-bigplay{display:none}
+.rs24-play-status{color:#fff;font:700 15px/1.35 var(--sans,system-ui,sans-serif);margin:10px 0 0;text-align:center}
+.rs24-direct{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;padding:12px 18px;color:#ffd400;font:900 16px/1.2 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;touch-action:manipulation}
+.rs24-widget iframe{min-height:130px;touch-action:manipulation}
+@media(max-width:820px){
+ .rs24-bigplay{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:80px;padding:18px 14px;background:#d71920;color:#fff;border:4px solid #fff;border-radius:14px;font:900 24px/1.1 var(--display,Anton,Impact,sans-serif);text-transform:uppercase;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 0 #000}
+ .rs24-bigplay:active{transform:translateY(3px);box-shadow:0 3px 0 #000}
+ .rs24-bigplay[aria-pressed="true"]{background:#080808;color:#ffd400;border-color:#ffd400}
+ .rs24-play-status{font-size:16px}
+ .rs24-direct{display:flex;width:100%;box-sizing:border-box;min-height:60px;background:#ffd400;color:#111;border:3px solid #111;border-radius:12px;text-decoration:none;font-size:19px}
+ .rs24-widget:not(.rs24-fallback) [data-radio],.rs24-widget:not(.rs24-fallback) iframe{display:none!important}
+ .rs24-widget.rs24-fallback iframe{display:block!important;margin-top:14px}
+}
+</style>
+<button class="rs24-bigplay" id="rs24-bigplay" type="button" aria-pressed="false">▶ Escuchar ahora</button>
+<audio id="rs24-audio" preload="metadata" playsinline></audio>
+<p class="rs24-play-status" id="rs24-play-status" role="status" aria-live="polite">En el móvil, toca el botón rojo y suena aquí mismo.</p>
 <div data-radio="radikalsonoro" data-tipo="tarjeta" data-estilo="compacta" data-titulo="RadikalRadioWeb 24 horas en vivo"></div>
 <script src="https://sonocaster.com/recursos/widget.js" async></script>
+<p><a class="rs24-direct" href="https://sonocaster.com/radikalsonoro/" target="_blank" rel="noopener">Si no suena, radio directa ↗</a></p>
 <noscript><p><a href="https://sonocaster.com/radikalsonoro/" target="_blank" rel="noopener" style="color:#ffd400;font-weight:900">▶ Escuchar RadikalRadioWeb 24h</a></p></noscript>
+<script>
+/* v192 movil: el play del iframe de SonoCaster no sonaba en el movil de
+   Radikal (en PC si). En movil manda un boton grande propio con <audio>
+   nativo: el toque del usuario desbloquea el audio sin depender de la
+   politica de autoplay del iframe. El widget queda de reserva y el
+   enlace directo siempre visible. */
+(function(){
+var btn=document.getElementById("rs24-bigplay"),audio=document.getElementById("rs24-audio"),
+    status=document.getElementById("rs24-play-status"),widget=document.querySelector(".rs24-widget");
+if(!btn||!audio||!widget)return;
+var base="https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json";
+var srcActual="",finActual=0,pauseAt=0,timer=null,timeoutFallo=null,quiereSonar=false;
+function decir(t){if(status)status.textContent=t;}
+function revelarWidget(){widget.classList.add("rs24-fallback");}
+function fallo(){
+ quiereSonar=false;btn.setAttribute("aria-pressed","false");btn.textContent="▶ Escuchar ahora";
+ decir("Aquí no ha podido sonar. Toca «Si no suena, radio directa».");
+ revelarWidget();
+}
+function extraer(t){
+ var d;try{d=JSON.parse(t);}catch(x){var i=t.indexOf("{"),j=t.lastIndexOf("}");if(i<0||j<=i)throw 0;d=JSON.parse(t.slice(i,j+1));}
+ if(d&&typeof d.contents==="string")return extraer(d.contents);
+ return d;
+}
+function viaFetch(url,ms){
+ var c=("AbortController" in window)?new AbortController():null;
+ var t=c?setTimeout(function(){c.abort();},ms):null;
+ return fetch(url,{cache:"no-store",signal:c?c.signal:undefined})
+  .then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r.text();})
+  .then(extraer).catch(function(e){if(t)clearTimeout(t);throw e;});
+}
+function jsonp(url,ms){
+ return new Promise(function(resolve,reject){
+  var cb="rs192cb"+Math.floor(Math.random()*1e9),sc=document.createElement("script");
+  var t=setTimeout(function(){limpiar();reject(0);},ms||5000);
+  function limpiar(){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}if(sc.parentNode)sc.parentNode.removeChild(sc);}
+  window[cb]=function(d){limpiar();resolve(d);};
+  sc.onerror=function(){limpiar();reject(0);};
+  sc.src=url+(url.indexOf("?")>-1?"&":"?")+"callback="+cb+"&_="+Date.now();
+  document.head.appendChild(sc);
+ });
+}
+function pedirPlan(){
+ var fresca=base+"?t="+Date.now(),e=encodeURIComponent(fresca);
+ var vias=[
+  function(){return viaFetch(fresca,3500);},
+  function(){return jsonp("https://json2jsonp.com/?url="+encodeURIComponent(base+"?t="+Date.now()),5000);},
+  function(){return viaFetch("https://api.allorigins.win/get?url="+e,6000);}
+ ];
+ return new Promise(function(resolve,reject){
+  var quedan=vias.length,hecho=false;
+  vias.forEach(function(via){
+   via().then(function(d){
+    var r=d&&d.respuesta?d.respuesta:d;
+    if(!hecho&&r&&r.actual&&r.actual.url){hecho=true;resolve(d);}
+    else if(--quedan===0&&!hecho)reject(0);
+   }).catch(function(){if(--quedan===0&&!hecho)reject(0);});
+  });
+ });
+}
+function aplicar(d,sonar){
+ var r=d&&d.respuesta?d.respuesta:d,actual=r&&r.actual;
+ if(!actual||!actual.url)throw 0;
+ var offset=actual.offset||0,ahora=Date.now()/1000;
+ if(d.calculada&&Math.abs(ahora-d.calculada)<180)offset+=ahora-d.calculada;
+ if(actual.duracion)offset=Math.max(0,Math.min(offset,actual.duracion-1));
+ finActual=ahora+Math.max(5,(actual.quedan||actual.duracion||180));
+ var src=actual.url.indexOf("http")===0?actual.url:"https://sonocaster.com"+actual.url;
+ if(src!==srcActual){srcActual=src;audio.src=src;audio.preload="auto";}
+ function buscar(){
+  try{if(Math.abs(audio.currentTime-offset)>3)audio.currentTime=offset;}catch(e){}
+ }
+ if(audio.readyState>=1)buscar();
+ else audio.addEventListener("loadedmetadata",buscar,{once:true});
+ if(timer)clearTimeout(timer);
+ timer=setTimeout(function(){if(quiereSonar)refrescar(true);},Math.max(8000,(finActual-ahora+2)*1000));
+ if(sonar)return audio.play();
+ return Promise.resolve();
+}
+function refrescar(sonar){
+ return pedirPlan().then(function(d){return aplicar(d,sonar);});
+}
+btn.addEventListener("pointerdown",function(){
+ /* Calienta el plan antes del clic para que el play sea inmediato. */
+ if(!quiereSonar&&(!srcActual||Date.now()/1000>finActual-15))refrescar(false).catch(function(){});
+},{passive:true});
+btn.addEventListener("click",function(){
+ if(quiereSonar&&!audio.paused){
+  quiereSonar=false;pauseAt=Date.now();audio.pause();
+  btn.setAttribute("aria-pressed","false");btn.textContent="▶ Escuchar ahora";
+  decir("Parado. Toca el botón rojo para seguir escuchando.");
+  return;
+ }
+ quiereSonar=true;
+ btn.setAttribute("aria-pressed","true");btn.textContent="⏳ Cargando…";
+ decir("Cargando la radio… sube el volumen.");
+ /* Play sincrono dentro del toque: desbloquea el audio en el movil
+    aunque el plan fresco tarde un poco en llegar. */
+ if(srcActual&&Date.now()-pauseAt<20000){
+  var p=audio.play();if(p&&p.catch)p.catch(function(){});
+ }
+ if(timeoutFallo)clearTimeout(timeoutFallo);
+ timeoutFallo=setTimeout(function(){
+  if(quiereSonar&&(audio.paused||audio.readyState<2))fallo();
+ },12000);
+ refrescar(true).then(function(){
+  if(timeoutFallo)clearTimeout(timeoutFallo);
+ }).catch(function(){
+  if(audio.paused)fallo();
+ });
+});
+audio.addEventListener("playing",function(){
+ if(timeoutFallo)clearTimeout(timeoutFallo);
+ btn.setAttribute("aria-pressed","true");btn.textContent="⏸ Parar";
+ decir("🔴 Sonando RadikalRadioWeb. Toca «Parar» para silenciar.");
+});
+audio.addEventListener("waiting",function(){if(quiereSonar)decir("Cargando la radio…");});
+audio.addEventListener("ended",function(){if(quiereSonar)refrescar(true).catch(fallo);});
+audio.addEventListener("error",function(){if(quiereSonar&&srcActual)fallo();});
+/* Iframe del widget con permiso de autoplay explicito: sin allow, el
+   navegador movil puede bloquear el audio dentro del iframe aunque el
+   usuario toque su play. Se recarga una vez al insertarse, antes de
+   cualquier toque, para que el permiso entre en vigor. */
+function arreglarIframe(f){
+ if(!f||f.dataset.rs192)return;
+ f.dataset.rs192="1";
+ f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
+ f.setAttribute("title","Reproductor RadikalRadioWeb 24 horas en vivo");
+ f.setAttribute("loading","eager");
+ if(f.src&&f.src.indexOf("about:")!==0){
+  var s=f.src;f.src="about:blank";
+  setTimeout(function(){f.src=s;},0);
+ }
+}
+widget.querySelectorAll("iframe").forEach(arreglarIframe);
+if("MutationObserver" in window){
+ new MutationObserver(function(muts){
+  muts.forEach(function(m){
+   m.addedNodes.forEach(function(n){
+    if(n.tagName==="IFRAME")arreglarIframe(n);
+    else if(n.querySelectorAll)n.querySelectorAll("iframe").forEach(arreglarIframe);
+   });
+  });
+ }).observe(widget,{childList:true,subtree:true});
+}
+/* En movil se precarga el tema actual para que el primer toque suene ya. */
+if(window.matchMedia&&window.matchMedia("(max-width:820px)").matches){
+ refrescar(false).catch(function(){});
+}
+})();
+</script>
 </div>
 </div>
 <script>
