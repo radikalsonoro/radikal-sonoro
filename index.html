@@ -3403,4 +3403,20 @@ main:has(#banda-del-mes.rs-revealed) #banda-del-mes-franja{display:none!importan
  });
 })();
 </script>
+<style id="rs-pc-v205">/* v205 31/12/2026 PC: noticias sin hueco blanco, listas en rejilla, imagenes acotadas. Movil intacto. */
+@media(min-width:1024px){
+#news-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start}
+#news-list>li{min-width:0}
+#news-list>li.lista-news{grid-column:span 2!important}
+#news-list .lista-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+#news-list .lista-summary>p{grid-column:1/-1}
+#news-list .lista-summary>section{min-width:0}
+#news-list>li.lista-news .news-video,#news-list>li.lista-news .news-thumb{max-width:640px!important;max-height:360px!important}
+#news-list .news-card .news-video,#news-list .news-card .news-thumb{max-height:240px!important}
+#news-list .news-card img{max-height:240px!important;object-fit:cover!important}
+#lanzamientos .launch-card .launch-cover,#videos .band-media{max-height:240px!important}
+#lanzamientos .launch-card .launch-cover img,#videos .band-media img{max-height:240px!important;object-fit:cover!important}
+}
+@media(min-width:1500px){#news-list .lista-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </body></html>
