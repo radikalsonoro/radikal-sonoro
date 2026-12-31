@@ -1448,7 +1448,7 @@ function foto(artista,tema,album){
  })(0);
 }
 var base="https://sonocaster.com/almacen/emisoras/479/ahora-1c9f77ae3b3aa10b.json";
-var plan=null,desfase=0,cargando=false,fallos=0,temporizador=null,ultimoPintado="",ultimoCargar=0,viaOk=-1,refrescoPendiente=false;/* v191 sync inmediato */
+var plan=null,desfase=0,cargando=false,fallos=0,temporizador=null,ultimoPintado="",ultimoCargar=0,viaOk=-1,refrescoPendiente=false,ultimaCalculada=0;/* v191 sync inmediato, v201 anti-cache */
 function ahoraServidor(){return Date.now()/1000+desfase;}
 function segmentos(r){
  /* SonoCaster: el fin del tema actual va fuera de "respuesta" (cambio exterior,
@@ -1460,7 +1460,8 @@ function segmentos(r){
  if(r.siguiente&&r.cambio&&r.cambio>finActual)segs.push({item:r.siguiente,hasta:r.cambio});
  var tercera=r.despues&&r.despues.siguiente;
  if(tercera&&r.cambio)segs.push({item:tercera,hasta:r.cambio+(tercera.paso||tercera.duracion||180)});
- if(r.proxima&&r.proxima.artista&&segs.length)segs.push({item:r.proxima,hasta:segs[segs.length-1].hasta+(r.proxima.paso||r.proxima.duracion||180)});
+ var cuarta=(r.despues&&r.despues.proxima)||r.proxima; /* v201: proxima va dentro de despues */
+ if(cuarta&&cuarta.artista&&segs.length)segs.push({item:cuarta,hasta:segs[segs.length-1].hasta+(cuarta.paso||cuarta.duracion||180)});
  return segs;
 }
 function horizonte(r){var segs=segmentos(r);return segs.length?segs[segs.length-1].hasta:0;}
@@ -1475,7 +1476,7 @@ function pintar(){
  if(!siguiente&&plan.proxima&&plan.proxima.artista)siguiente=plan.proxima;
  if(typeof cargar==="function"&&Date.now()-ultimoCargar>8000&&(!siguiente||i>=segs.length-1||segs[i].hasta-t<20))cargar(true);
  var clave=(actual.artista||"")+"|"+(actual.titulo||"")+"|"+(siguiente?siguiente.artista:"");
- if(clave===ultimoPintado)return true;
+ if(clave===ultimoPintado)return !!siguiente; /* v201 */
  ultimoPintado=clave;
  if(esMusica(actual)){
   document.getElementById("rs24-artista").textContent=actual.artista;
@@ -1492,7 +1493,7 @@ function pintar(){
   if(_dt)_dt.textContent=siguiente?("Después \u00bb "+siguiente.artista+" \u00b7 \u00ab"+(siguiente.titulo||"")+"\u00bb"):"Después \u00bb Radikal Sonoro 24/7";
   ponerGenero("rs24-despues-genero",siguiente?siguiente.artista:"");
   if(_dp){var _paisSig=siguiente?pais(siguiente.artista):"";_dp.textContent=_paisSig;_dp.hidden=!_paisSig||_paisSig==="24/7 · Sin parar";}
- return true;
+ return !!siguiente; /* v201: sin siguiente no es exito, se prueban otras vias */
 }
 function aceptar(d){
  var r=d&&d.respuesta?d.respuesta:d;
@@ -1502,13 +1503,15 @@ function aceptar(d){
     respuesta cacheada, su "calculada" es vieja y usarla como desfase
     retrasaba "Sonando ahora" decenas de segundos. Solo se corrige un
     desfase pequeno de reloj; el resto se ignora y manda la hora real. */
+ var calc=d.calculada||r.servidor||0;
+ if(calc&&calc<ultimaCalculada-5)throw 0; /* v201: proxy cacheado, no retroceder */
  var dif=servidor?servidor-Date.now()/1000:0;
  desfase=(dif>=-10&&dif<=10)?dif:0;
  r._finActual=d.cambio||(r.actual&&r.actual.quedan?(Math.abs(dif)<=10?servidor:Date.now()/1000)+r.actual.quedan:0)||r.cambio;
  if(horizonte(r)<=ahoraServidor()+5)throw 0;
- plan=r;fallos=0;ultimoPintado="";
+ plan=r;fallos=0;ultimoPintado="";if(calc)ultimaCalculada=Math.max(ultimaCalculada,calc);
  try{localStorage.setItem("rs24-plan",JSON.stringify({plan:plan,desfase:desfase}));}catch(e){}
- pintar();programar();
+ var completo=pintar();programar();return completo!==false;
 }
 function programar(){
  if(temporizador)clearTimeout(temporizador);
@@ -1544,7 +1547,7 @@ function cargar(forzar){
  var hecho=false;
  function exito(idx,d){
   if(hecho)return;
-  try{aceptar(d);}catch(x){return false;}
+  try{if(aceptar(d)===false)return false;}catch(x){return false;} /* v201 */
   hecho=true;viaOk=idx;cargando=false;
   if(refrescoPendiente){refrescoPendiente=false;cargar(true);}
   return true;
