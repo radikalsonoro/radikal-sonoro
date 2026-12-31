@@ -1,5 +1,38 @@
 [
   {
+    "titulo": "X-WRAYS: garage, surf y punk sin pulir desde el sur de Francia",
+    "resumen": "Trío de los Pirineos Orientales formado por Freddy, Stéphane y Antaun. Garage primitivo, surf y punk crudo grabado a la vieja usanza, en multipistas de casete. «Bang Bang» y «Gimme Your Car» ya suenan en RadikalRadioWeb, la radio 24h de Radikal Sonoro.",
+    "fecha": "2026-12-31",
+    "fuente": "Radikal Sonoro",
+    "url": "https://www.youtube.com/watch?v=LhA5m2ZbHic",
+    "categoria": "GARAGE / SURF / PUNK",
+    "video": "https://www.youtube.com/watch?v=LhA5m2ZbHic",
+    "enlaces": [
+      {
+        "texto": "Bandcamp",
+        "url": "https://x-wrays.bandcamp.com/"
+      },
+      {
+        "texto": "Spotify",
+        "url": "https://open.spotify.com/album/45JvrnSuLIQN4Jx1ADKHoS"
+      },
+      {
+        "texto": "Instagram",
+        "url": "https://www.instagram.com/xwrays/"
+      },
+      {
+        "texto": "Facebook",
+        "url": "https://www.facebook.com/profile.php?id=61578658037492"
+      },
+      {
+        "texto": "YouTube",
+        "url": "https://www.youtube.com/@X-WRAYS"
+      }
+    ],
+    "imagen": "https://radikalsonoro.es/images/foto-x-wrays-banda.svg",
+    "ciudad": "Perpignan, Francia"
+  },
+  {
     "titulo": "Antimums estrenan «Ya no pintas nada, chaval», primer videoclip de «Ni joder ni jodar»",
     "resumen": "Punk desde Vigo: Antimums estrenan el videoclip de «Ya no pintas nada, chaval», primer adelanto audiovisual de su segundo álbum, «Ni joder ni jodar». Rodado por Alberto Lozano y montado por Isa Mariño, el tema carga contra los viejos roqueros que critican a los nuevos y contra los jóvenes sabidillos.",
     "fecha": "2026-12-30",
